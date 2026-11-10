@@ -44,7 +44,8 @@ class Dashboard {
 	public function get_optimization_stats( $request = null ) {
 		// Allow the Thumbnails page to force a fresh thumbnail count on load so it
 		// never shows a stale cached value before the user runs a regeneration.
-		if ( $request && $request->get_param( 'refresh' ) ) {
+		// Before the scan a fresh count walks every image's metadata, so keep the cache.
+		if ( $request && $request->get_param( 'refresh' ) && Hash_Index::is_ready() ) {
 			$this->delete_cache( 'stat_total_thumbnails' );
 		}
 

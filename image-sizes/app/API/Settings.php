@@ -113,12 +113,11 @@ class Settings {
 			if ( is_multisite() && $this->is_apache() ) {
 				// Earlier versions wrote this site's block into the shared root file.
 				$this->remove_legacy_root_rules();
+			}
 
-				// And left an uploads block without the subsite exclusion. Refresh it, since the
-				// branch above only writes when the toggle flips.
-				if ( $hotlink_protection && (bool) $previous === (bool) $hotlink_protection ) {
-					$this->add_uploads_htaccess();
-				}
+			// Files from earlier versions lack later rule fixes; the branch above only writes on a flip.
+			if ( $this->is_apache() && $hotlink_protection && (bool) $previous === (bool) $hotlink_protection ) {
+				$this->add_uploads_htaccess();
 			}
 		}
 
@@ -306,6 +305,8 @@ class Settings {
 		$rules    = "# BEGIN ThumbPress Hotlink Protection\n";
 		$rules   .= "<IfModule mod_rewrite.c>\n";
 		$rules   .= "RewriteEngine On\n";
+		// Without it, this file replaces every parent rewrite rule for uploads (e.g. WebP delivery).
+		$rules   .= "RewriteOptions Inherit\n";
 		$rules   .= "RewriteCond %{HTTP_REFERER} !^\$\n";
 		$rules   .= 'RewriteCond %{HTTP_REFERER} !^https?://(www\\.)?' . preg_quote( $site_url, '/' ) . " [NC]\n";
 		// The main site's uploads folder is the parent of uploads/sites/N/, so its rules

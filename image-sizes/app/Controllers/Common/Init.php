@@ -232,9 +232,8 @@ class Init {
 			$last = $id;
 			++$processed;
 
-			if ( ! empty( $hash ) ) {
-				$rows[] = array_merge( array( $id, $hash, (int) $size, Hash_Index::count_sizes( wp_get_attachment_metadata( $id ) ) ), Hash_Index::flags( $id ) );
-			}
+			// Unhashable images still count their thumbnails; rebuild_groups() skips an empty hash.
+			$rows[] = array_merge( array( $id, (string) $hash, (int) $size, Hash_Index::count_sizes( wp_get_attachment_metadata( $id ) ) ), Hash_Index::flags( $id ) );
 
 			// Checked after the first image, so a batch always advances the watermark.
 			if ( microtime( true ) >= $deadline ) {

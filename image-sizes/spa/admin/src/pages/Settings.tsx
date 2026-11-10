@@ -123,7 +123,7 @@ export default function Settings() {
 	};
 
 	const allToggleable = Object.keys(thumbnailSizes).filter((n) => n !== 'full');
-	const allEnabled = allToggleable.length > 0 && allToggleable.every((n) => !disabledSizes.includes(n));
+	const anyEnabled = allToggleable.some((n) => !disabledSizes.includes(n));
 
 	// Pro registers the real CDN tab (same 'cdn' slug) through
 	// thumbpress_settings_tabs once the license is active, so the free promo tab
@@ -153,7 +153,7 @@ export default function Settings() {
 			tooltip: __( 'Disable thumbnail generation for specific image sizes', 'image-sizes' ),
 			headerAction: allToggleable.length > 0 ? (
 				<Switch
-					checked={allEnabled}
+					checked={anyEnabled}
 					onCheckedChange={(checked) =>
 						setDisabledSizes(checked ? [] : allToggleable)
 					}

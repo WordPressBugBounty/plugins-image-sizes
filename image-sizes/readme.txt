@@ -4,7 +4,7 @@ Tags: image optimization, compress images, thumbnail manager, WebP converter, im
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 6.10.1
+Stable tag: 6.10.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -328,6 +328,13 @@ ThumbPress may connect to the WordPress.org API (api.wordpress.org) to check for
 The plugin links to thumbpress.co for Pro upgrade information. No data is sent automatically; links only open when the user clicks them.
 
 == Changelog ==
+
+= 6.10.2 - 2026-11-10 =
+* [fix] Hotlink Protection no longer stops other rules for the uploads folder from working, such as WebP delivery set up by another image plugin. Sites that already have protection on get the fix the next time settings are saved
+* [fix] Total Thumbnails no longer drops after a library scan when some image files cannot be read, such as offloaded media
+* [fix] The Thumbnail Generation switch now shows ON while any image size is enabled, instead of OFF as soon as one size is turned off
+* [imp] ThumbPress pages now show the ThumbPress version in the admin footer
+* [perf] The Thumbnails page no longer recounts every image's thumbnails on each visit before the library has been scanned
 
 = 6.10.1 - 2026-11-02 =
 * [fix] Hotlink Protection on multisite no longer lets one site's setting block or unblock images on the other sites in the network. Each site now keeps its rules in its own uploads folder

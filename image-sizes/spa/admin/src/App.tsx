@@ -82,7 +82,7 @@ const defaultNavItems: NavItemData[] = [
 	{ to: '/convert-to-webp', label: 'Convert to WebP', icon: 'ConvertToWebPIcon' },
 	{ to: '/convert-to-avif', label: 'Convert to AVIF', icon: 'ConvertToAvifIcon', pro: true },
 	{ to: '/cdn', label: 'CDN', icon: 'CdnIcon', pro: true, isNew: true },
-	{ to: '/trashed-files', label: "Trashed Files", icon: 'TrashIcon', pro: true },
+	{ to: '/trashed-files', label: 'Trashed Images', icon: 'TrashIcon', pro: true },
 	{ to: '/settings', label: 'Settings', icon: 'SettingsIcon' },
 	{ to: '/pro?src=sidebar', label: 'Pro', icon: 'ProIcon' },
 ];

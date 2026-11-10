@@ -20,6 +20,24 @@ class Menu {
 		$this->action( 'admin_enqueue_scripts', array( $this, 'add_assets' ) );
 		$this->action( 'admin_menu', array( $this, 'register' ) );
 		$this->filter( 'plugin_action_links_' . plugin_basename( THUMBPRESS_FILE ), array( $this, 'action_links' ) );
+		$this->filter( 'update_footer', array( $this, 'footer_version' ), 11 );
+	}
+
+	/**
+	 * Shows the ThumbPress version instead of WordPress's in the footer of the plugin's pages.
+	 *
+	 * @param string $content
+	 * @return string
+	 */
+	public function footer_version( $content ) {
+		$screen = get_current_screen();
+
+		if ( ! $screen || false === strpos( $screen->base, 'thumbpress' ) ) {
+			return $content;
+		}
+
+		/* translators: %s: plugin version */
+		return esc_html( sprintf( __( 'ThumbPress %s', 'image-sizes' ), THUMBPRESS_VERSION ) );
 	}
 
 	/**
