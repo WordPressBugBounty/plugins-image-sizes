@@ -290,6 +290,11 @@ export interface ScanProgress {
 	percent: number;
 	indexed: number;
 	completed_at: number;
+	foreground: boolean;
+	failed: boolean;
+	error: string;
+	usage_active: boolean;
+	ran?: boolean;
 }
 
 export function startScan() {

@@ -20,7 +20,12 @@ class Lazy_Load {
 	const CHROME_MAX_SIZE = 100;
 
 	/**
-	 * Opt-out markers agreed between lazy-load plugins, plus other loaders' own attributes.
+	 * Filter asking for a decision measured on real visits ('eager', 'lazy' or 'high'); ThumbPress Pro answers it.
+	 */
+	const MEASURED_FILTER = 'thumbpress_lazy_load_measured';
+
+	/**
+	 * Opt-out markers, other optimizers' own attributes, and core's never-lazy logo class.
 	 */
 	const EXCLUSIONS = array(
 		'skip-lazy',           // Cross-plugin convention, also matches data-skip-lazy.
@@ -34,6 +39,8 @@ class Lazy_Load {
 		'jetpack-lazy-image',
 		'data-bg',             // WP Rocket background images.
 		'data-opt-src',        // Optimole.
+		'data-od-removed-loading', // Image Prioritizer measured it in the initial viewport.
+		'custom-logo',             // Core never lazy-loads the site logo.
 	);
 
 	public function __construct() {
@@ -100,7 +107,56 @@ class Lazy_Load {
 			return;
 		}
 
+		$this->filter( 'wp_get_loading_optimization_attributes', array( $this, 'keep_core_eager' ), 10, 4 );
+
+		// WordPress 6.9+ holds the whole page in one unflushable buffer, inside Optimization Detective's.
+		if ( function_exists( 'wp_start_template_enhancement_output_buffer' ) ) {
+			$this->filter( 'wp_template_enhancement_output_buffer', array( $this, 'process_html' ) );
+			$this->action( 'wp_before_include_template', array( $this, 'start_own_buffer' ), 1001 );
+			return;
+		}
+
 		ob_start( array( $this, 'process_html' ) );
+	}
+
+	/**
+	 * Open our own buffer when another plugin stopped core's from starting.
+	 */
+	public function start_own_buffer() {
+		if ( ! did_action( 'wp_template_enhancement_output_buffer_started' ) ) {
+			ob_start( array( $this, 'process_html' ) );
+		}
+	}
+
+	/**
+	 * Make core's in-viewport decision explicit, so the buffer never lazy-loads an image core kept eager.
+	 *
+	 * @param array  $loading_attrs Loading optimization attributes core chose.
+	 * @param string $tag_name      Tag name.
+	 * @param array  $attr          Attributes of the tag.
+	 * @param string $context       Context core judged the tag in.
+	 * @return array
+	 */
+	public function keep_core_eager( $loading_attrs, $tag_name, $attr, $context ) {
+		// Core sets decoding only past its early exits, and judges the viewport only with both dimensions.
+		if ( 'img' !== $tag_name || ! is_array( $loading_attrs ) || isset( $loading_attrs['loading'] ) || ! isset( $loading_attrs['decoding'], $attr['width'], $attr['height'] ) ) {
+			return $loading_attrs;
+		}
+
+		$priority = isset( $loading_attrs['fetchpriority'] ) ? $loading_attrs['fetchpriority'] : '';
+
+		if ( in_array( $priority, array( 'low', 'auto' ), true ) || ! wp_lazy_loading_enabled( $tag_name, $context ) ) {
+			return $loading_attrs;
+		}
+
+		// Only the caller's own choice (the logo passes loading=false) and core's count of the first content images.
+		if ( ! isset( $attr['loading'] ) && ! ( in_the_loop() && is_main_query() ) ) {
+			return $loading_attrs;
+		}
+
+		$loading_attrs['loading'] = 'eager';
+
+		return $loading_attrs;
 	}
 
 	/**
@@ -138,35 +194,65 @@ class Lazy_Load {
 		// Defer to core's own LCP judgement rather than second-guessing it.
 		$default = function_exists( 'wp_omit_loading_attr_threshold' ) ? wp_omit_loading_attr_threshold() : self::SKIP_IMAGES;
 		$skip    = (int) apply_filters( 'thumbpress_lazy_load_skip_images', $default );
-		$seen    = 0;
 		$source  = $html;
+		$low     = (bool) apply_filters( 'thumbpress_lazy_load_low_priority_menus', true );
+		$measure = has_filter( self::MEASURED_FILTER );
+		$seen    = array(
+			'nav'     => 0,
+			'content' => 0,
+		);
 
 		// Text the browser does not read as markup: an <img> in there is data, and an appended attribute breaks it.
 		// Another loader's <noscript> copies would also spend the budget meant for real images.
-		$stash = array();
-		$html  = $this->stash_blocks( $html, $stash );
+		$stash   = array();
+		$html    = $this->stash_blocks( $html, $stash );
+		$regions = $this->regions( $html );
 
 		// A quote is only read as one when it closes before the next tag, so a stray one cannot swallow what follows.
 		$html = preg_replace_callback(
 			'/<img\b((?:[^>"\']++|"[^"<]*+"|\'[^\'<]*+\')*+)>/i',
-			function ( $match ) use ( $skip, &$seen ) {
+			function ( $match ) use ( $skip, &$seen, $regions, $low, $measure ) {
+				$tag        = $match[0][0];
+				$attributes = $match[1][0];
+
 				// Markup escaped for a JS or JSON string (\") is that string's content, not a tag of the page.
-				if ( preg_match( '/\\\\["\']/', $match[1] ) ) {
-					return $match[0];
+				if ( preg_match( '/\\\\["\']/', $attributes ) ) {
+					return $tag;
 				}
 
-				// A logo or avatar must not spend the budget meant for the LCP image.
-				if ( $this->is_lcp_candidate( $match[1] ) ) {
-					++$seen;
+				// A visit saw the viewport, which the server cannot; tags that already chose are still left alone.
+				$measured = $measure ? (string) apply_filters( self::MEASURED_FILTER, '', $attributes ) : '';
 
-					if ( $seen <= $skip ) {
-						return $match[0];
+				if ( 'eager' === $measured ) {
+					return $tag;
+				}
+
+				if ( 'lazy' === $measured || 'high' === $measured ) {
+					return $this->add_loading_attr( $tag, $attributes, 'high' === $measured ? 'fetchpriority="high"' : 'loading="lazy"' );
+				}
+
+				$region = $this->region_of( $match[0][1], $regions );
+
+				// Before the main content is the site header, which core never lazy-loads either.
+				if ( 'header' === $region ) {
+					return $low && $this->in_nav( $match[0][1], $regions['nav'] ) ? $this->deprioritize( $tag, $attributes ) : $tag;
+				}
+
+				// Menus on a page without main keep their own leading images, so they cannot cost the hero its slot.
+				if ( $seen[ $region ] < $skip && $this->spends_budget( $attributes ) ) {
+					++$seen[ $region ];
+
+					if ( $seen[ $region ] <= $skip ) {
+						return $low && 'nav' === $region ? $this->deprioritize( $tag, $attributes ) : $tag;
 					}
 				}
 
-				return $this->add_loading_attr( $match[0], $match[1] );
+				return $this->add_loading_attr( $tag, $attributes );
 			},
-			$html
+			$html,
+			-1,
+			$count,
+			PREG_OFFSET_CAPTURE
 		);
 
 		// A failed pattern returns null; serve the page as it was rather than an empty one.
@@ -230,6 +316,124 @@ class Lazy_Load {
 	}
 
 	/**
+	 * Offset where the main content starts, and the ranges of closed nav blocks.
+	 *
+	 * @param string $html Buffered page HTML, inert blocks already stashed.
+	 * @return array
+	 */
+	private function regions( $html ) {
+		$regions = array(
+			'main' => false,
+			'nav'  => array(),
+		);
+
+		if ( preg_match( '/<main(?=[\s\/>])/i', $html, $found, PREG_OFFSET_CAPTURE ) ) {
+			$regions['main'] = $found[0][1];
+		} else {
+			$regions['main'] = $this->content_start( $html );
+		}
+
+		if ( preg_match_all( '#<(/?)nav(?=[\s/>])[^>]*>#i', $html, $found, PREG_SET_ORDER | PREG_OFFSET_CAPTURE ) ) {
+			$depth = 0;
+			$start = 0;
+
+			foreach ( $found as $tag ) {
+				if ( '' === $tag[1][0] ) {
+					if ( 0 === $depth ) {
+						$start = $tag[0][1];
+					}
+					++$depth;
+				} elseif ( $depth > 0 ) {
+					--$depth;
+
+					if ( 0 === $depth ) {
+						$regions['nav'][] = array( $start, $tag[0][1] );
+					}
+				}
+			}
+		}
+
+		return $regions;
+	}
+
+	/**
+	 * Where the content starts on a page without main: after the site header, or at the theme's content area.
+	 *
+	 * @param string $html Buffered page HTML, inert blocks already stashed.
+	 * @return int|false
+	 */
+	private function content_start( $html ) {
+		$start = false;
+
+		if ( preg_match_all( '#<(/?)header(?=[\s/>])[^>]*>#i', $html, $found, PREG_SET_ORDER | PREG_OFFSET_CAPTURE ) ) {
+			$depth = 0;
+
+			foreach ( $found as $tag ) {
+				if ( '' === $tag[1][0] ) {
+					++$depth;
+				} elseif ( $depth > 0 && 0 === --$depth ) {
+					$start = $tag[0][1];
+					break;
+				}
+			}
+		}
+
+		// role="main", Divi's #main-content, or the #main Enfold and The7 wrap their content in.
+		if ( preg_match( '#<[a-z][a-z0-9-]*\s[^>]*?(?<=\s)(?:role\s*=\s*(["\']?)main\1|id\s*=\s*(["\']?)main(?:-content)?\2)(?=[\s/>])#i', $html, $found, PREG_OFFSET_CAPTURE ) ) {
+			$start = max( (int) $start, $found[0][1] );
+		}
+
+		return $start;
+	}
+
+	/**
+	 * Whether an offset falls in the site header (before main), in a menu on a page without main, or in the content.
+	 *
+	 * @param int   $offset  Offset of the tag in the stashed HTML.
+	 * @param array $regions Result of regions().
+	 * @return string
+	 */
+	private function region_of( $offset, array $regions ) {
+		if ( false !== $regions['main'] ) {
+			return $offset < $regions['main'] ? 'header' : 'content';
+		}
+
+		return $this->in_nav( $offset, $regions['nav'] ) ? 'nav' : 'content';
+	}
+
+	/**
+	 * Whether an offset falls inside a closed nav block.
+	 *
+	 * @param int   $offset Offset of the tag in the stashed HTML.
+	 * @param array $ranges Closed nav blocks, each [ start, end ].
+	 * @return bool
+	 */
+	private function in_nav( $offset, array $ranges ) {
+		foreach ( $ranges as $range ) {
+			if ( $offset > $range[0] && $offset < $range[1] ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * Mark an eager menu image low priority, as Chrome advises for a hidden mega menu, so it cannot slow the hero.
+	 *
+	 * @param string $tag        Full img tag.
+	 * @param string $attributes Attribute string of the tag.
+	 * @return string
+	 */
+	private function deprioritize( $tag, $attributes ) {
+		if ( false !== stripos( $attributes, 'logo' ) ) {
+			return $tag;
+		}
+
+		return $this->add_loading_attr( $tag, $attributes, 'fetchpriority="low"' );
+	}
+
+	/**
 	 * Whether the author opted this tag out, or another lazy loader already claimed it.
 	 *
 	 * @param string $attributes Attribute string of the tag.
@@ -246,6 +450,21 @@ class Lazy_Load {
 	}
 
 	/**
+	 * Whether a tag paints first and is big enough to be the LCP image, so it may spend the skip budget.
+	 *
+	 * @param string $attributes Attribute string of the tag.
+	 * @return bool
+	 */
+	private function spends_budget( $attributes ) {
+		if ( ! $this->is_lcp_candidate( $attributes ) ) {
+			return false;
+		}
+
+		return ! preg_match( '/(?<![\w-])(?:loading\s*=\s*["\']?\s*lazy|fetchpriority\s*=\s*["\']?\s*(?:low|auto))/i', $attributes )
+			&& ! $this->is_excluded( $attributes );
+	}
+
+	/**
 	 * Whether a tag is big enough to be the LCP image, so it can spend the skip budget.
 	 *
 	 * @param string $attributes Attribute string of the tag.
@@ -258,8 +477,8 @@ class Lazy_Load {
 
 		$max = (int) apply_filters( 'thumbpress_lazy_load_chrome_max_size', self::CHROME_MAX_SIZE );
 
-		if ( preg_match_all( '/\b(?:width|height)\s*=\s*["\']?(\d+)/i', $attributes, $sizes ) ) {
-			foreach ( $sizes[1] as $size ) {
+		if ( preg_match_all( '/(?<![\w-])(?:width|height)\s*=\s*(["\']?)(\d+)\1(?![\w%.])/i', $attributes, $sizes ) ) {
+			foreach ( $sizes[2] as $size ) {
 				if ( (int) $size < $max ) {
 					return false;
 				}
@@ -270,13 +489,14 @@ class Lazy_Load {
 	}
 
 	/**
-	 * Add loading="lazy" to one img tag unless it opts out or already declares one.
+	 * Append loading="lazy", or the given attribute, to one img tag unless it opts out or already declares a loading choice.
 	 *
 	 * @param string $tag        Full img tag.
 	 * @param string $attributes Attribute string of the tag.
+	 * @param string $attribute  Attribute to append.
 	 * @return string
 	 */
-	private function add_loading_attr( $tag, $attributes ) {
+	private function add_loading_attr( $tag, $attributes, $attribute = 'loading="lazy"' ) {
 		if ( false === stripos( $attributes, 'src' ) ) {
 			return $tag;
 		}
@@ -298,6 +518,6 @@ class Lazy_Load {
 			$self_closer = ' /';
 		}
 
-		return '<img' . $attributes . ' loading="lazy"' . $self_closer . '>';
+		return '<img' . $attributes . ' ' . $attribute . $self_closer . '>';
 	}
 }

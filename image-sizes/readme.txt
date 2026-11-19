@@ -4,7 +4,7 @@ Tags: image optimization, compress images, thumbnail manager, WebP converter, im
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 6.10.2
+Stable tag: 6.10.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -328,6 +328,16 @@ ThumbPress may connect to the WordPress.org API (api.wordpress.org) to check for
 The plugin links to thumbpress.co for Pro upgrade information. No data is sent automatically; links only open when the user clicks them.
 
 == Changelog ==
+
+= 6.10.3 - 2026-11-19 =
+* [fix] Lazy Load no longer lazy-loads the site logo, the hero image or anything else in the site header, or images WordPress itself keeps loading straight away, so the first images visitors see are no longer delayed. This now also works on themes that do not use a `<main>` element, such as Divi, Enfold and The7
+* [imp] Lazy Load gives images in header menus, such as a mega menu, a low download priority, so they no longer compete with the main image
+* [imp] Lazy Load no longer overrides Image Prioritizer (Optimization Detective): images it measured in view stay eager. On WordPress 6.9 and newer it also uses WordPress's own page buffer where available, so a page flushed partway through is still handled as one
+* [fix] The library scan now runs on sites that block background tasks, such as sites behind Cloudflare bot protection, a firewall or password-protected staging. It used to sit at 0% forever; the open dashboard now runs the scan itself and asks you to keep the page open
+* [fix] A scan that stops partway now says why and can be started again, instead of showing "Scanning" forever or going back to "Library not scanned yet"
+* [fix] One image with damaged details can no longer stop the library scan
+* [fix] Deleting and reinstalling ThumbPress no longer brings back a stuck scan
+* [perf] The library scan uses far less memory on sites where plugins store a lot of image data, so it no longer runs out of memory on smaller hosting plans
 
 = 6.10.2 - 2026-11-10 =
 * [fix] Hotlink Protection no longer stops other rules for the uploads folder from working, such as WebP delivery set up by another image plugin. Sites that already have protection on get the fix the next time settings are saved

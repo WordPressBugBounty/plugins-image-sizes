@@ -44,6 +44,15 @@ foreach ( [ 'hashes', 'hash_groups' ] as $table ) {
 }
 delete_option( 'thumbpress_hash_index_version' );
 
+// A queued scan or usage batch would bring a reinstall straight back to a scan in progress.
+foreach ( [ 'thumbpress_scan_total', 'thumbpress_scan_processed', 'thumbpress_scan_completed_at', 'thumbpress_scan_cancelled', 'thumbpress_scan_foreground' ] as $option ) {
+    delete_option( $option );
+}
+$as_actions = $wpdb->prefix . 'actionscheduler_actions';
+if ( $as_actions === $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $as_actions ) ) ) ) {
+    $wpdb->query( "UPDATE {$as_actions} SET status = 'canceled' WHERE hook IN ( 'thumbpress_generate_image_hashes', 'thumbpress_scan_image_usage' ) AND status IN ( 'pending', 'in-progress' )" ); // phpcs:ignore WordPress.DB
+}
+
 // Compression check: its result, any unfinished run, and the folder of preview copies.
 $check_dir = get_option( 'thumbpress_compression_check_dir' );
 if ( is_string( $check_dir ) && preg_match( '/^thumbpress-check-[A-Za-z0-9]{20}$/', $check_dir ) ) {

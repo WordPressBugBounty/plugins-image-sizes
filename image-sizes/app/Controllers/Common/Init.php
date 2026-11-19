@@ -37,6 +37,11 @@ class Init {
 	const BATCH_TIME_BUDGET = 15;
 
 	/**
+	 * Images whose meta a batch holds in memory at once.
+	 */
+	const META_SLICE = 500;
+
+	/**
 	 * Set before the queue is cleared so an executing batch stops re-scheduling.
 	 */
 	const CANCEL_OPTION = 'thumbpress_scan_cancelled';
@@ -102,6 +107,13 @@ class Init {
 	 */
 	protected function batch_time_budget() {
 		return self::BATCH_TIME_BUDGET;
+	}
+
+	/**
+	 * Images whose meta this batch holds in memory at once.
+	 */
+	protected function meta_slice() {
+		return self::META_SLICE;
 	}
 
 	/**
@@ -206,34 +218,47 @@ class Init {
 			return;
 		}
 
-		// One query for the batch's meta, so an already-hashed image costs a lookup, not a read.
-		update_meta_cache( 'post', $ids );
-
 		$deadline  = microtime( true ) + $this->batch_time_budget();
 		$last      = $offset;
 		$processed = 0;
 		$rows      = array();
+		$slice     = $this->meta_slice();
 
 		// Per image this drops the duplicate cache once per row, so the count is never warm.
 		self::$suspend_file_meta_cache_clear = true;
 
-		foreach ( $ids as $id ) {
+		foreach ( $ids as $i => $id ) {
+			// One query per slice of the batch's meta, so an already-hashed image costs a lookup and memory stays flat however much meta an image carries.
+			if ( 0 === $i % $slice ) {
+				if ( $i > 0 ) {
+					wp_cache_delete_multiple( array_slice( $ids, $i - $slice, $slice ), 'post_meta' );
+				}
+
+				update_meta_cache( 'post', array_slice( $ids, $i, $slice ) );
+			}
+
 			$id   = (int) $id;
 			$hash = get_post_meta( $id, Utility::HASH_META_KEY, true );
 			$size = get_post_meta( $id, Utility::SIZE_META_KEY, true );
 
-			// Never hashed: read the file once, the expensive case the time budget bounds.
-			if ( empty( $hash ) || '' === $size ) {
-				Utility::refresh_file_meta( $id );
-				$hash = get_post_meta( $id, Utility::HASH_META_KEY, true );
-				$size = get_post_meta( $id, Utility::SIZE_META_KEY, true );
+			try {
+				// Never hashed: read the file once, the expensive case the time budget bounds.
+				if ( empty( $hash ) || '' === $size ) {
+					Utility::refresh_file_meta( $id );
+					$hash = get_post_meta( $id, Utility::HASH_META_KEY, true );
+					$size = get_post_meta( $id, Utility::SIZE_META_KEY, true );
+				}
+
+				// Unhashable images still count their thumbnails; rebuild_groups() skips an empty hash.
+				$row = array_merge( array( $id, (string) $hash, (int) $size, Hash_Index::count_sizes( wp_get_attachment_metadata( $id ) ) ), Hash_Index::flags( $id ) );
+			} catch ( \Throwable $e ) {
+				// Meta or a filter that throws must not stop the walk; the image is indexed with what could be read.
+				$row = array( $id, (string) $hash, (int) $size, 0, 0, 0, '' );
 			}
 
-			$last = $id;
+			$last   = $id;
+			$rows[] = $row;
 			++$processed;
-
-			// Unhashable images still count their thumbnails; rebuild_groups() skips an empty hash.
-			$rows[] = array_merge( array( $id, (string) $hash, (int) $size, Hash_Index::count_sizes( wp_get_attachment_metadata( $id ) ) ), Hash_Index::flags( $id ) );
 
 			// Checked after the first image, so a batch always advances the watermark.
 			if ( microtime( true ) >= $deadline ) {

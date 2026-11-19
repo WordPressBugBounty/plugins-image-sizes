@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
-import { Check, RefreshCw, Search } from 'lucide-react';
+import { AlertTriangle, Check, RefreshCw, Search } from 'lucide-react';
 import { toast } from 'sonner';
 import { cancelScan, getScanProgress, startScan, type ScanProgress } from '../../api';
 import { dateFormat, numberFormat } from '../../lib/i18n';
@@ -17,6 +17,7 @@ export function useScan({ onComplete, onState }: { onComplete?: () => void; onSt
 	const [progress, setProgress] = useState<ScanProgress | null>(null);
 	const [busy, setBusy] = useState(false);
 	const wasRunning = useRef(false);
+	const wasCounting = useRef(false);
 
 	const read = async () => {
 		try {
@@ -25,11 +26,15 @@ export function useScan({ onComplete, onState }: { onComplete?: () => void; onSt
 				setProgress(res.data);
 				onState?.(res.data);
 
-				if (wasRunning.current && !res.data.is_running) {
+				const counting = !!(res.data.foreground && res.data.usage_active);
+				const ranLast = !!res.data.ran && !res.data.is_running && !counting;
+
+				if ((wasRunning.current && !res.data.is_running) || (wasCounting.current && !counting) || ranLast) {
 					onComplete?.();
 				}
 
 				wasRunning.current = res.data.is_running;
+				wasCounting.current = counting;
 			}
 		} catch {
 			// A failed poll is not worth a toast; the next one will tell the same story.
@@ -49,14 +54,17 @@ export function useScan({ onComplete, onState }: { onComplete?: () => void; onSt
 		return () => window.removeEventListener('thumbpress:scan-started', onStarted);
 	}, []);
 
+	// Where the page runs the batches itself, it also runs the likely-unused pass that follows the scan.
+	const polling = !!progress?.is_running || !!(progress?.foreground && progress?.usage_active);
+
 	useEffect(() => {
-		if (!progress?.is_running) {
+		if (!polling) {
 			return;
 		}
 
 		const timer = setInterval(read, POLL_MS);
 		return () => clearInterval(timer);
-	}, [progress?.is_running]);
+	}, [polling]);
 
 	const run = async () => {
 		setBusy(true);
@@ -107,29 +115,38 @@ export function ScanBar({ scan, imageCount = 0 }: { scan: Scan; imageCount?: num
 	const linkClass = 'font-medium text-[13px] whitespace-nowrap text-thumbpress-primary bg-transparent border-0 p-0 cursor-pointer disabled:opacity-50';
 	const iconClass = 'w-6 h-6 rounded-full flex items-center justify-center shrink-0';
 	const running = progress.is_running;
+	const failed = !running && progress.failed;
 
 	return (
 		<section aria-label={__('Library scan', 'image-sizes')} className="bg-white border border-[#E2E8F0] rounded-xl px-5 py-3.5 flex flex-col gap-2.5">
 			<div className="flex items-center gap-3">
 				{running
 					? <span className={`${iconClass} bg-[#F0EBFF] text-thumbpress-primary`}><RefreshCw size={14} strokeWidth={1.75} aria-hidden="true" /></span>
-					: <span className={`${iconClass} bg-slate-100 text-[#64748B]`}><Search size={14} strokeWidth={1.75} aria-hidden="true" /></span>}
+					: failed
+						? <span className={`${iconClass} bg-[#FEF3C7] text-[#B45309]`}><AlertTriangle size={14} strokeWidth={1.75} aria-hidden="true" /></span>
+						: <span className={`${iconClass} bg-slate-100 text-[#64748B]`}><Search size={14} strokeWidth={1.75} aria-hidden="true" /></span>}
 				<div className="grow flex flex-wrap gap-x-2.5 gap-y-1 items-baseline">
-					<span className="font-semibold text-thumbpress-title">{running ? __('Scanning your library', 'image-sizes') : __('Library not scanned yet', 'image-sizes')}</span>
+					<span className="font-semibold text-thumbpress-title">{running ? __('Scanning your library', 'image-sizes') : failed ? __('Scan stopped', 'image-sizes') : __('Library not scanned yet', 'image-sizes')}</span>
 					<span className="text-[13px] text-[#64748B] tabular-nums">
 						{running
 							? sprintf(
-								/* translators: 1: images checked, 2: images in the library, 3: percent done. */
-								__('%1$s of %2$s images · %3$s%% · safe to leave this page', 'image-sizes'),
+								progress.foreground
+									/* translators: 1: images checked, 2: images in the library, 3: percent done. */
+									? __('%1$s of %2$s images · %3$s%% · keep this page open, this site is not running background tasks', 'image-sizes')
+									/* translators: 1: images checked, 2: images in the library, 3: percent done. */
+									: __('%1$s of %2$s images · %3$s%% · safe to leave this page', 'image-sizes'),
 								numberFormat(progress.processed),
 								numberFormat(progress.total),
 								numberFormat(progress.percent),
 							)
-							: sprintf(
-								/* translators: %s: number of images in the library. */
-								__('%s images found. Grades and counts need one pass over your library. Nothing is scanned until you ask.', 'image-sizes'),
-								numberFormat(imageCount),
-							)}
+							: failed
+								/* translators: %s: the error the server reported, e.g. "Allowed memory size exhausted". */
+								? sprintf(__('It stopped before finishing. Running it again is quick for images it already read. Reason: %s', 'image-sizes'), progress.error)
+								: sprintf(
+									/* translators: %s: number of images in the library. */
+									__('%s images found. Grades and counts need one pass over your library. Nothing is scanned until you ask.', 'image-sizes'),
+									numberFormat(imageCount),
+								)}
 					</span>
 				</div>
 				<button onClick={running ? stop : run} disabled={busy} className={linkClass}>
@@ -177,6 +194,7 @@ export function ScanFooter({ scan }: { scan: Scan }) {
 						numberFormat(progress.indexed),
 					)}
 			</span>
+			{progress.foreground && progress.usage_active && <span>{__('· checking which images are in use, keep this page open', 'image-sizes')}</span>}
 			<button onClick={run} disabled={busy} className="font-medium text-thumbpress-primary bg-transparent border-0 p-0 cursor-pointer disabled:opacity-50">
 				{__('Scan again', 'image-sizes')}
 			</button>
