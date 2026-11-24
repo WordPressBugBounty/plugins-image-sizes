@@ -2,11 +2,11 @@ import React, { useState, useEffect, useRef } from 'react';
 import { __ } from '@wordpress/i18n';
 import { numberFormat, percentFormat, formatBytes } from '../lib/i18n';
 import { useNavigate } from 'react-router-dom';
-import { Image } from 'lucide-react';
+import { Image, RefreshCw } from 'lucide-react';
 import SettingsButton from '../components/ui/settings-button';
 import ScanActionButton from '../components/ui/scan-action-button';
 import { Checkbox } from '../components/ui/checkbox';
-import ConfirmOriginalsModal from '../components/ui/confirm-originals-modal';
+import ConfirmPopup from '../components/ui/confirm-popup';
 import {
 	convertNow,
 	convertBackground,
@@ -467,9 +467,12 @@ export default function ConvertToWebP({ tooltip }: { tooltip?: string } = {}) {
 					)}
 				</Card>
 			</PluginPage>
-			<ConfirmOriginalsModal
+			<ConfirmPopup
 				open={pendingRun !== null}
-				confirmLabel={__('Convert and delete originals', 'image-sizes')}
+				title={__('Original files will be replaced', 'image-sizes')}
+				description={__('Each image is replaced by its converted copy, including every thumbnail size. This can\'t be undone. Back up your uploads folder before you continue.', 'image-sizes')}
+				confirmLabel={__('Convert and replace originals', 'image-sizes')}
+				icon={<RefreshCw size={64} strokeWidth={1.5} />}
 				onCancel={() => setPendingRun(null)}
 				onConfirm={() => {
 					const run = pendingRun;

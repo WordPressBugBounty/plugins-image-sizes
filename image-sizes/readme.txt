@@ -4,7 +4,7 @@ Tags: image optimization, compress images, thumbnail manager, WebP converter, im
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 6.10.3
+Stable tag: 6.10.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -328,6 +328,14 @@ ThumbPress may connect to the WordPress.org API (api.wordpress.org) to check for
 The plugin links to thumbpress.co for Pro upgrade information. No data is sent automatically; links only open when the user clicks them.
 
 == Changelog ==
+
+= 6.10.4 - 2026-11-24 =
+* [imp] Converting images now asks for confirmation in the same popup everywhere, including single-image conversion in the Media Library and the convert-on-upload switches, and the popup says the original files will be replaced
+* [fix] Large images with an uppercase file extension (such as IMG.JPG) are no longer reported as not found when converting to WebP or AVIF
+* [perf] Hotlink Protection no longer sends every image on your pages through PHP when its .htaccess rules are in place, so image-heavy pages load faster and no longer overload busy hosting
+* [security] Hotlink Protection no longer lets a site whose address merely starts with your domain (such as yoursite.com.example.net) load your images
+* [fix] Turning Hotlink Protection on or off no longer fails on sites where WordPress saves files over FTP
+* [fix] Deactivating or deleting ThumbPress no longer fails on sites where WordPress saves files over FTP
 
 = 6.10.3 - 2026-11-19 =
 * [fix] Lazy Load no longer lazy-loads the site logo, the hero image or anything else in the site header, or images WordPress itself keeps loading straight away, so the first images visitors see are no longer delayed. This now also works on themes that do not use a `<main>` element, such as Divi, Enfold and The7

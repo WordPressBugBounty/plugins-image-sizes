@@ -30,9 +30,11 @@ class Convert_Avif {
 			return $this->response_error( __( 'Source image file not found.', 'image-sizes' ) );
 		}
 
-		$file_info = pathinfo( $main_img );
-		$extension = strtolower( $file_info['extension'] ?? '' );
-		$main_img  = str_replace( "-scaled.{$extension}", ".{$extension}", $main_img );
+		$attached_file = $main_img;
+		$original      = wp_get_original_image_path( $img_id );
+		if ( $original && pathinfo( $attached_file, PATHINFO_FILENAME ) === pathinfo( $original, PATHINFO_FILENAME ) . '-scaled' ) {
+			$main_img = $original;
+		}
 
 		if ( ! file_exists( $main_img ) ) {
 			return $this->response_error( __( 'Source image file not found.', 'image-sizes' ) );
@@ -124,7 +126,7 @@ class Convert_Avif {
 			$wpdb->prepare(
 				"SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_attached_file' AND meta_value IN ( %s, %s ) AND post_id <> %d LIMIT 1",
 				$shared_rel,
-				str_replace( ".{$extension}", "-scaled.{$extension}", $shared_rel ),
+				_wp_relative_upload_path( $attached_file ),
 				$img_id
 			)
 		);
@@ -144,7 +146,7 @@ class Convert_Avif {
 		if ( ! $shared && file_exists( $main_img ) ) {
 			wp_delete_file( $main_img );
 		}
-		$scaled_path = str_replace( ".{$extension}", "-scaled.{$extension}", $main_img );
+		$scaled_path = $attached_file;
 		if ( ! $shared && $scaled_path !== $main_img && file_exists( $scaled_path ) ) {
 			wp_delete_file( $scaled_path );
 		}
@@ -152,7 +154,7 @@ class Convert_Avif {
 		Utility::refresh_file_meta( $img_id, $avif_file_path );
 
 		// Repoint stored URLs (post content, meta, options) at the new file.
-		Utility::replace_attachment_urls( $img_id, $main_img, $old_metadata );
+		Utility::replace_attachment_urls( $img_id, $attached_file, $old_metadata );
 
 		$new_size         = file_exists( $avif_file_path ) ? filesize( $avif_file_path ) : 0;
 		$updated_metadata = wp_get_attachment_metadata( $img_id );

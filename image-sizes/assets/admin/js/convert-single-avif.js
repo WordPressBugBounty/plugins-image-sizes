@@ -9,8 +9,22 @@
 		if (!imageId) return;
 
 		var confirmText = btn.getAttribute('data-confirm');
-		if (confirmText && !window.confirm(confirmText)) return;
+		var ask = confirmText
+			? thumbpressConfirm({
+				icon: 'convert',
+				title: btn.getAttribute('data-confirm-title'),
+				text: confirmText,
+				confirm: btn.getAttribute('data-confirm-yes'),
+				cancel: btn.getAttribute('data-confirm-no'),
+			})
+			: Promise.resolve(true);
 
+		ask.then(function (ok) {
+			if (ok) convert(btn, imageId);
+		});
+	});
+
+	function convert(btn, imageId) {
 		var originalText = btn.innerHTML;
 		btn.innerHTML = '<b>Converting...</b>';
 		btn.disabled = true;
@@ -39,5 +53,5 @@
 				btn.disabled = false;
 				thumbpressToast(true, 'An error occurred while converting the image to AVIF.', 'error');
 			});
-	});
+	}
 })();

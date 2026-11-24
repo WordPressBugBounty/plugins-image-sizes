@@ -12,12 +12,17 @@ foreach ( $deletable_options as $option ) {
 $software = isset( $_SERVER['SERVER_SOFTWARE'] ) ? strtolower( $_SERVER['SERVER_SOFTWARE'] ) : '';
 if ( false !== strpos( $software, 'apache' ) ) {
     require_once ABSPATH . 'wp-admin/includes/file.php';
-    WP_Filesystem();
     global $wp_filesystem;
+    $core_filesystem = $wp_filesystem;
+    $connected       = WP_Filesystem();
+    if ( ! $connected ) {
+        // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- put back the FTP connection core deletes the plugin files with.
+        $wp_filesystem = $core_filesystem;
+    }
 
     $uploads = wp_get_upload_dir();
     foreach ( [ ABSPATH . '.htaccess', trailingslashit( $uploads['basedir'] ) . '.htaccess' ] as $htaccess ) {
-        if ( ! $wp_filesystem || ! $wp_filesystem->exists( $htaccess ) || ! $wp_filesystem->is_writable( $htaccess ) ) {
+        if ( ! $connected || ! $wp_filesystem || ! $wp_filesystem->exists( $htaccess ) || ! $wp_filesystem->is_writable( $htaccess ) ) {
             continue;
         }
 

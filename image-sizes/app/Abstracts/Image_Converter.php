@@ -282,12 +282,15 @@ abstract class Image_Converter {
 		}
 
 		$html = sprintf(
-			'<button id="%1$s" data-image_id="%2$s" data-confirm="%5$s" class="button thumbpress_img_btn" type="button">%3$s%4$s</button>',
+			'<button id="%1$s" data-image_id="%2$s" data-confirm="%5$s" data-confirm-title="%6$s" data-confirm-yes="%7$s" data-confirm-no="%8$s" class="button thumbpress_img_btn" type="button">%3$s%4$s</button>',
 			esc_attr( $config['button_id'] ),
 			$post->ID,
 			$config['button_icon'],
 			$config['button_label'],
-			esc_attr( __( 'Converting replaces this image with the converted file and deletes the original files, including every thumbnail size. This can\'t be undone, so back up your uploads first. Continue?', 'image-sizes' ) )
+			esc_attr( __( 'This image is replaced by its converted copy, including every thumbnail size. This can\'t be undone. Back up your uploads folder before you continue.', 'image-sizes' ) ),
+			esc_attr__( 'Original files will be replaced', 'image-sizes' ),
+			esc_attr__( 'Convert and replace originals', 'image-sizes' ),
+			esc_attr__( 'No, Keep Original', 'image-sizes' )
 		);
 
 		$form_fields[ $config['button_field'] ] = array(

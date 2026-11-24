@@ -234,7 +234,7 @@ class Settings {
 	/**
 	 * Initialise and return the WP_Filesystem instance.
 	 *
-	 * @return \WP_Filesystem_Base|null
+	 * @return \WP_Filesystem_Base|false
 	 */
 	private function filesystem() {
 		global $wp_filesystem;
@@ -243,7 +243,9 @@ class Settings {
 			require_once ABSPATH . 'wp-admin/includes/file.php';
 		}
 
-		WP_Filesystem();
+		if ( ! WP_Filesystem() ) {
+			return false;
+		}
 
 		return $wp_filesystem;
 	}
@@ -266,9 +268,9 @@ class Settings {
 		$rules   .= "<IfModule mod_rewrite.c>\n";
 		$rules   .= "RewriteEngine On\n";
 		$rules   .= "RewriteCond %{HTTP_REFERER} !^\$\n";
-		$rules   .= 'RewriteCond %{HTTP_REFERER} !^https?://(www\\.)?' . preg_quote( $site_url, '/' ) . " [NC]\n";
+		$rules   .= 'RewriteCond %{HTTP_REFERER} !^https?://(www\\.)?' . preg_quote( $site_url, '/' ) . "(:[0-9]+)?(/|\$) [NC]\n";
 		$rules   .= "RewriteCond %{REQUEST_URI} ^/wp-content/uploads/ [NC]\n";
-		$rules   .= "RewriteRule \\.(jpg|jpeg|png|gif|webp|avif|svg)$ - [F,NC,L]\n";
+		$rules   .= "RewriteRule \\.(jpg|jpeg|png|gif|bmp|webp|avif|svg)$ - [F,NC,L]\n";
 		$rules   .= "</IfModule>\n";
 		$rules   .= "# END ThumbPress Hotlink Protection\n";
 
@@ -308,13 +310,13 @@ class Settings {
 		// Without it, this file replaces every parent rewrite rule for uploads (e.g. WebP delivery).
 		$rules   .= "RewriteOptions Inherit\n";
 		$rules   .= "RewriteCond %{HTTP_REFERER} !^\$\n";
-		$rules   .= 'RewriteCond %{HTTP_REFERER} !^https?://(www\\.)?' . preg_quote( $site_url, '/' ) . " [NC]\n";
+		$rules   .= 'RewriteCond %{HTTP_REFERER} !^https?://(www\\.)?' . preg_quote( $site_url, '/' ) . "(:[0-9]+)?(/|\$) [NC]\n";
 		// The main site's uploads folder is the parent of uploads/sites/N/, so its rules
 		// would also cover every subsite and block them for any other host.
 		if ( is_multisite() && is_main_site() ) {
 			$rules .= "RewriteCond %{REQUEST_URI} !/uploads/sites/ [NC]\n";
 		}
-		$rules   .= "RewriteRule \\.(jpg|jpeg|png|gif|webp|avif|svg)$ - [F,NC,L]\n";
+		$rules   .= "RewriteRule \\.(jpg|jpeg|png|gif|bmp|webp|avif|svg)$ - [F,NC,L]\n";
 		$rules   .= "</IfModule>\n";
 		$rules   .= "# END ThumbPress Hotlink Protection\n";
 

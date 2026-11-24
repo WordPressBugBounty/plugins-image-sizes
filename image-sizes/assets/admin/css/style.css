@@ -74,3 +74,77 @@ input.tp-max-size-input {
 #thumbpress-toast.thumbpress-toast--visible { opacity: 1; pointer-events: auto; }
 #thumbpress-toast.thumbpress-toast--success { background: #22c55e; }
 #thumbpress-toast.thumbpress-toast--error   { background: #ef4444; }
+
+/* ThumbPress Confirm (same design as the SPA's ConfirmPopup) */
+.thumbpress-confirm {
+	position: fixed;
+	inset: 0;
+	z-index: 170000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 16px;
+}
+.thumbpress-confirm-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); }
+.thumbpress-confirm-box {
+	position: relative;
+	width: 100%;
+	max-width: 480px;
+	background: #fff;
+	border-radius: 16px;
+	box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+.thumbpress-confirm-x {
+	position: absolute;
+	top: -20px;
+	right: -20px;
+	z-index: 1;
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: #1B2538;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	transition: background-color 0.15s;
+}
+.thumbpress-confirm-x:hover { background: #FF3A52; }
+.thumbpress-confirm-head {
+	height: 220px;
+	background: #F5F3FF;
+	border-radius: 16px 16px 0 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.thumbpress-confirm-head span {
+	width: 120px;
+	height: 120px;
+	border-radius: 12px;
+	background: #fff;
+	color: #40189D;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.thumbpress-confirm-body { padding: 32px; }
+.thumbpress-confirm-body h4 { margin: 0 0 4px; font-size: 20px; line-height: 28px; font-weight: 500; color: #121216; text-align: center; }
+.thumbpress-confirm-body p { margin: 0 0 24px; font-size: 14px; line-height: 20px; color: #3C3C42; text-align: center; }
+.thumbpress-confirm-actions { display: flex; gap: 16px; }
+.thumbpress-confirm-actions button {
+	flex: 1;
+	padding: 10px 16px;
+	white-space: nowrap;
+	border-radius: 8px;
+	font-size: 14px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: background-color 0.15s;
+}
+.thumbpress-confirm-no { border: 1px solid #1B2538; background: #fff; color: #1B2538; }
+.thumbpress-confirm-no:hover { background: #F9FAFB; }
+.thumbpress-confirm-yes { border: 1px solid #FF3A52; background: #FF3A52; color: #fff; }
+.thumbpress-confirm-yes:hover { background: #6B21A8; border-color: #6B21A8; }

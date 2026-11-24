@@ -202,9 +202,11 @@ class Convert_Webp extends Image_Converter {
 				continue;
 			}
 
-			$file_info = pathinfo( $main_img );
-			$extension = strtolower( $file_info['extension'] ?? '' );
-			$main_img  = str_replace( "-scaled.{$extension}", ".{$extension}", $main_img );
+			$attached_file = $main_img;
+			$original      = wp_get_original_image_path( $img_id );
+			if ( $original && pathinfo( $attached_file, PATHINFO_FILENAME ) === pathinfo( $original, PATHINFO_FILENAME ) . '-scaled' ) {
+				$main_img = $original;
+			}
 
 			if ( ! file_exists( $main_img ) ) {
 				$batch_not_found++;
@@ -312,7 +314,7 @@ class Convert_Webp extends Image_Converter {
 				$wpdb->prepare(
 					"SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_attached_file' AND meta_value IN ( %s, %s ) AND post_id <> %d LIMIT 1",
 					$shared_rel,
-					str_replace( ".{$extension}", "-scaled.{$extension}", $shared_rel ),
+					_wp_relative_upload_path( $attached_file ),
 					$img_id
 				)
 			);
@@ -329,7 +331,7 @@ class Convert_Webp extends Image_Converter {
 			if ( ! $shared && file_exists( $main_img ) ) {
 				wp_delete_file( $main_img );
 			}
-			$scaled_path = str_replace( ".{$extension}", "-scaled.{$extension}", $main_img );
+			$scaled_path = $attached_file;
 			if ( ! $shared && $scaled_path !== $main_img && file_exists( $scaled_path ) ) {
 				wp_delete_file( $scaled_path );
 			}
@@ -340,7 +342,7 @@ class Convert_Webp extends Image_Converter {
 			// AS batch is 3 table scans total, not 3 unindexed LIKE scans per image (#385).
 			$url_rewrites[] = array(
 				'attachment_id' => $img_id,
-				'old_main_path' => $main_img,
+				'old_main_path' => $attached_file,
 				'old_metadata'  => $old_metadata,
 			);
 			update_option( self::PENDING_REWRITES_OPTION, $url_rewrites, false );

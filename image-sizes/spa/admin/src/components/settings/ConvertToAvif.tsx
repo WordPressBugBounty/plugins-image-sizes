@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { toast } from 'sonner';
 import { Switch } from '../ui/switch';
-import ConfirmOriginalsModal, { OriginalsInlineWarning } from '../ui/confirm-originals-modal';
+import { RefreshCw } from 'lucide-react';
+import ConfirmPopup from '../ui/confirm-popup';
 import { PluginSettings, savePluginSettings } from '../../api';
 
 interface ConvertToAvifProps {
@@ -52,7 +53,6 @@ export default function ConvertToAvif({ settings, onSave }: ConvertToAvifProps) 
 					<p className="2xl:text-sm lg:text-xs text-[#64748B] mt-1">
 						{__('Automatically convert images to AVIF when they are uploaded.', 'image-sizes')}
 					</p>
-					<OriginalsInlineWarning />
 				</div>
 				<Switch
 					checked={avifOnUpload}
@@ -89,9 +89,13 @@ export default function ConvertToAvif({ settings, onSave }: ConvertToAvifProps) 
 					{__('Save Changes', 'image-sizes')}
 				</button>
 			</div>
-			<ConfirmOriginalsModal
+			<ConfirmPopup
 				open={confirmOnUpload}
+				title={__('Original files will be replaced', 'image-sizes')}
+				description={__('Each image is replaced by its converted copy, including every thumbnail size. This can\'t be undone. Back up your uploads folder before you continue.', 'image-sizes')}
 				confirmLabel={__('I understand, turn on', 'image-sizes')}
+				cancelLabel={__('Cancel', 'image-sizes')}
+				icon={<RefreshCw size={64} strokeWidth={1.5} />}
 				onCancel={() => setConfirmOnUpload(false)}
 				onConfirm={() => {
 					setAvifOnUpload(true);

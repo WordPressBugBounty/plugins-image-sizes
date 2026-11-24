@@ -9,6 +9,13 @@ class Hotlink_Protection {
 
 	use Hook;
 
+	/**
+	 * Image extensions the page rewrite sends to the proxy.
+	 */
+	const TYPES = array( 'jpg', 'jpeg', 'png', 'gif', 'webp', 'avif', 'bmp' );
+
+	private $types = self::TYPES;
+
 	public function __construct() {
 		// Register rewrite rule for /thumbpress-image/ (Apache .htaccess + WordPress internal routing).
 		$this->action( 'init', array( $this, 'register_rewrite' ) );
@@ -145,7 +152,29 @@ class Hotlink_Protection {
 		if ( is_admin() ) {
 			return;
 		}
+
+		$this->types = $this->unblocked_types();
+		if ( ! $this->types ) {
+			return;
+		}
+
 		ob_start( array( $this, 'rewrite_image_urls' ) );
+	}
+
+	/**
+	 * Image types this site's uploads .htaccess rules do not block, so they still need the proxy.
+	 */
+	private function unblocked_types() {
+		$upload_dir = wp_get_upload_dir();
+		$htaccess   = trailingslashit( $upload_dir['basedir'] ) . '.htaccess';
+		$content    = is_readable( $htaccess ) ? (string) file_get_contents( $htaccess ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local file; WP_Filesystem can need credentials on the front end.
+
+		if ( ! preg_match( '/# BEGIN ThumbPress Hotlink Protection(.*?)# END ThumbPress Hotlink Protection/s', $content, $block )
+			|| ! preg_match( '/RewriteRule \\\\\.\(([a-z|]+)\)\$/i', $block[1], $rule ) ) {
+			return self::TYPES;
+		}
+
+		return array_values( array_diff( self::TYPES, explode( '|', strtolower( $rule[1] ) ) ) );
 	}
 
 	/**
@@ -165,7 +194,7 @@ class Hotlink_Protection {
 		$upload_url_alt = preg_replace( '/^https?/', 'http' === wp_parse_url( $upload_url, PHP_URL_SCHEME ) ? 'https' : 'http', $upload_url );
 
 		$bases   = array_unique( array( $upload_url, $upload_url_alt ) );
-		$pattern = '~(?:' . implode( '|', array_map( 'preg_quote', $bases, array_fill( 0, count( $bases ), '~' ) ) ) . ')/([^\s"\'<>()]*?\.(?:jpe?g|png|gif|webp|avif|bmp))(?![\w.%-])~i';
+		$pattern = '~(?:' . implode( '|', array_map( 'preg_quote', $bases, array_fill( 0, count( $bases ), '~' ) ) ) . ')/([^\s"\'<>()]*?\.(?:' . implode( '|', $this->types ) . '))(?![\w.%-])~i';
 
 		return preg_replace_callback(
 			$pattern,

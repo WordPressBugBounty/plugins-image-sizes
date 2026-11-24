@@ -47,7 +47,9 @@ class Uninstaller {
 			require_once ABSPATH . 'wp-admin/includes/file.php';
 		}
 
-		WP_Filesystem();
+		if ( ! WP_Filesystem() ) {
+			return;
+		}
 
 		global $wp_filesystem;
 
