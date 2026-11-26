@@ -121,3 +121,41 @@ function thumbpress_promo_active() {
 
 	return (bool) apply_filters( 'thumbpress_promo_active', $active );
 }
+
+/**
+ * The instant the BFCM phase of the promo ends, as a UTC Unix timestamp.
+ *
+ * The sale runs in two phases: BFCM until this moment, then the extended
+ * holiday sale until {@see thumbpress_promo_end_timestamp()}. Sourced from the
+ * `thumbpress_promo_phase_end_date` option (a `Y-m-d H:i:s` string interpreted as
+ * UTC), falling back to `2026-12-01 00:00:00 UTC` (end of Cyber Monday, 30 Nov)
+ * when unset or malformed.
+ *
+ * @return int UTC Unix timestamp at which the BFCM phase ends.
+ */
+function thumbpress_promo_phase_end_timestamp() {
+	$default = '2026-12-01 00:00:00';
+	$end     = (string) get_option( 'thumbpress_promo_phase_end_date', $default );
+
+	$timestamp = strtotime( $end . ' UTC' );
+	if ( false === $timestamp ) {
+		$timestamp = strtotime( $default . ' UTC' );
+	}
+
+	return (int) $timestamp;
+}
+
+/**
+ * Which phase of the promo is running: `bfcm`, `holiday`, or an empty string
+ * when the promo is not active. A phase end at or after the promo end leaves
+ * the whole promo as `bfcm`.
+ *
+ * @return string
+ */
+function thumbpress_promo_phase() {
+	if ( ! thumbpress_promo_active() ) {
+		return '';
+	}
+
+	return time() < thumbpress_promo_phase_end_timestamp() ? 'bfcm' : 'holiday';
+}

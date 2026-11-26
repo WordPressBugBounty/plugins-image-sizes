@@ -58,6 +58,10 @@ declare global {
 			promo_active?: boolean;
 			/** UTC Unix timestamp (seconds) when the promo ends. */
 			promo_end?: number;
+			/** Which promo phase is running: BFCM, then the extended holiday sale. Empty when no promo. */
+			promo_phase?: 'bfcm' | 'holiday' | '';
+			/** UTC Unix timestamp (seconds) when the BFCM phase ends. */
+			promo_phase_end?: number;
 			/** Whether the Pro page BFCM banner was dismissed within the last 7 days (server-computed). */
 			bfcm_banner_hidden?: boolean;
 			menus?: Record<string, unknown>;

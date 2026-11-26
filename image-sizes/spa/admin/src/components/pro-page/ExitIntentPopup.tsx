@@ -1,14 +1,32 @@
 import React, { useState, useEffect } from 'react';
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { X, Tag, Clock } from 'lucide-react';
 import { toast } from 'sonner';
 
-// Offer deadline sourced from the server promo gate (UTC seconds) so the
-// countdown stays in sync with PHP; falls back to the campaign's end boundary
-// (2026-12-11 00:00:00 UTC — promo runs through 2026-12-10 23:59:59 UTC).
-const OFFER_DEADLINE_TS = window.THUMBPRESS?.promo_end
+// Same two-phase rule as the admin-bar offer (Controllers/Admin/Init.php). The BFCM phase
+// counts down to the phase end; the holiday phase shows its end date and only starts the
+// countdown in its last days, so two timers never run back to back. All deadlines come from
+// the server promo gate (UTC seconds) so they stay in sync with PHP; the fallbacks are the
+// campaign defaults (phase end 2026-12-01 00:00 UTC, promo end 2026-12-11 00:00 UTC, i.e.
+// the sale's last day is 10 December).
+const PROMO_END_TS = window.THUMBPRESS?.promo_end
 	? window.THUMBPRESS.promo_end * 1000
 	: Date.UTC( 2026, 11, 11, 0, 0, 0 );
+const PHASE_END_TS = window.THUMBPRESS?.promo_phase_end
+	? window.THUMBPRESS.promo_phase_end * 1000
+	: Date.UTC( 2026, 11, 1, 0, 0, 0 );
+const IS_HOLIDAY = window.THUMBPRESS?.promo_phase === 'holiday';
+const HOLIDAY_COUNTDOWN_WINDOW = 3 * 86400;
+
+// The deadline of the phase that is running.
+const OFFER_DEADLINE_TS = IS_HOLIDAY ? PROMO_END_TS : Math.min( PROMO_END_TS, PHASE_END_TS );
+
+// The end is exclusive (00:00 UTC of the next day), so the last day is one second earlier.
+const LAST_DAY_LABEL = new Date( PROMO_END_TS - 1000 ).toLocaleDateString( window.THUMBPRESS?.locale || undefined, {
+	month: 'short',
+	day: 'numeric',
+	timeZone: 'UTC',
+} );
 
 /**
  * Seconds remaining until the offer deadline.
@@ -58,11 +76,14 @@ export default function ExitIntentPopup( { onClose, onScrollToPricing }: Props )
 
 	const handleGetDiscount = () => {
 		toast.success(
-			__( 'BFCM discount applied!', 'image-sizes' ),
+			IS_HOLIDAY ? __( 'Holiday discount applied!', 'image-sizes' ) : __( 'BFCM discount applied!', 'image-sizes' ),
 			{ description: __( 'Your up-to-70% discount is auto-applied at checkout.', 'image-sizes' ) }
 		);
 		onScrollToPricing();
 	};
+
+	// Holiday phase: show the end date until the last days, then count down.
+	const showEndDate = IS_HOLIDAY && timeLeft > HOLIDAY_COUNTDOWN_WINDOW;
 
 	const { d, h, m, s } = getTimeParts( timeLeft );
 	const units = [
@@ -95,35 +116,44 @@ export default function ExitIntentPopup( { onClose, onScrollToPricing }: Props )
 					</div>
 
 					<h2 className="mb-2 text-2xl font-bold text-thumbpress-title">
-						{ __( 'BFCM Sale Is Live!', 'image-sizes' ) }
+						{ IS_HOLIDAY ? __( 'Holiday Sale Is Live!', 'image-sizes' ) : __( 'BFCM Sale Is Live!', 'image-sizes' ) }
 					</h2>
 
 					<p className="mb-6 text-thumbpress-body">
-						{ __( 'Save up to 70% on ThumbPress Pro during our Black Friday & Cyber Monday sale. The discount is automatically applied at checkout—grab it before the offer ends!', 'image-sizes' ) }
+						{ IS_HOLIDAY
+							? __( 'Save up to 70% on ThumbPress Pro in our extended holiday sale. The discount is automatically applied at checkout—grab it before the offer ends!', 'image-sizes' )
+							: __( 'Save up to 70% on ThumbPress Pro during our Black Friday & Cyber Monday sale. The discount is automatically applied at checkout—grab it before the offer ends!', 'image-sizes' ) }
 					</p>
 
-					{ /* Countdown timer */ }
-					<div className="mb-6 rounded-xl border-2 border-dashed border-thumbpress-primary bg-thumbpress-primary/5 px-5 py-4">
-						<div className="mb-3 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-thumbpress-primary">
-							<Clock size={ 14 } />
-							{ __( 'Offer ends in:', 'image-sizes' ) }
+					{ /* Countdown timer, or the end date while the holiday sale is far from its end */ }
+					{ showEndDate ? (
+						<div className="mb-6 inline-flex items-center gap-1.5 rounded-xl border-2 border-dashed border-thumbpress-primary bg-thumbpress-primary/5 px-5 py-3 text-sm font-semibold text-thumbpress-primary">
+							<Clock size={ 16 } />
+							{ sprintf( /* translators: %s: the last day of the sale, for example "Dec 10". */ __( 'Offer ends %s', 'image-sizes' ), LAST_DAY_LABEL ) }
 						</div>
-						<div className="flex items-center justify-center gap-2 text-thumbpress-primary">
-							{ units.map( ( unit, i ) => (
-								<React.Fragment key={ unit.label }>
-									{ i > 0 && <span className="pb-4 text-2xl font-bold">:</span> }
-									<div className="flex flex-col items-center">
-										<span className="min-w-14 rounded-lg bg-white px-3 py-2 text-3xl font-extrabold tabular-nums shadow-sm">
-											{ unit.value }
-										</span>
-										<span className="mt-1 text-[10px] font-semibold uppercase tracking-wide text-thumbpress-primary/70">
-											{ unit.label }
-										</span>
-									</div>
-								</React.Fragment>
-							) ) }
+					) : (
+						<div className="mb-6 rounded-xl border-2 border-dashed border-thumbpress-primary bg-thumbpress-primary/5 px-5 py-4">
+							<div className="mb-3 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-thumbpress-primary">
+								<Clock size={ 14 } />
+								{ __( 'Offer ends in:', 'image-sizes' ) }
+							</div>
+							<div className="flex items-center justify-center gap-2 text-thumbpress-primary">
+								{ units.map( ( unit, i ) => (
+									<React.Fragment key={ unit.label }>
+										{ i > 0 && <span className="pb-4 text-2xl font-bold">:</span> }
+										<div className="flex flex-col items-center">
+											<span className="min-w-14 rounded-lg bg-white px-3 py-2 text-3xl font-extrabold tabular-nums shadow-sm">
+												{ unit.value }
+											</span>
+											<span className="mt-1 text-[10px] font-semibold uppercase tracking-wide text-thumbpress-primary/70">
+												{ unit.label }
+											</span>
+										</div>
+									</React.Fragment>
+								) ) }
+							</div>
 						</div>
-					</div>
+					) }
 
 					<button
 						onClick={ handleGetDiscount }

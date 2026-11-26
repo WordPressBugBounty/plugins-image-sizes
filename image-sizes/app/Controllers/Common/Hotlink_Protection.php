@@ -77,8 +77,9 @@ class Hotlink_Protection {
 			}
 		}
 
-		// Older ?thumbpress_image=path query-string form, still linked from some sites.
-		if ( empty( $image_path ) && ! empty( $_GET['thumbpress_image'] ) ) {
+		// Older ?thumbpress_image=path query-string form, still linked from some sites. Strings only:
+		// ?thumbpress_image[]= is an array, and turning it into a path printed a warning with the file's location.
+		if ( empty( $image_path ) && ! empty( $_GET['thumbpress_image'] ) && is_string( $_GET['thumbpress_image'] ) ) {
 			$image_path = $_GET['thumbpress_image'];
 		}
 
@@ -103,6 +104,14 @@ class Hotlink_Protection {
 		}
 
 		if ( ! file_exists( $real_path ) ) {
+			status_header( 404 );
+			exit;
+		}
+
+		// A folder the web server closes itself (WooCommerce downloads, form uploads, ThumbPress's
+		// own check copies) stays closed: the Referer below is sent by the client, so it must never
+		// be what opens such a folder through readfile().
+		if ( $this->in_protected_folder( $real_path, $real_base ) ) {
 			status_header( 404 );
 			exit;
 		}
@@ -142,6 +151,42 @@ class Hotlink_Protection {
 		header( 'Cache-Control: public, max-age=31536000' );
 		readfile( $real_path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_readfile -- Streams the image; WP_Filesystem would buffer the whole file in memory.
 		exit;
+	}
+
+	/**
+	 * Whether a folder between the uploads root and the file carries its own deny rule.
+	 *
+	 * Reads `.htaccess` / `web.config` in every folder below the root, never the root itself:
+	 * ThumbPress writes the hotlink rules there.
+	 *
+	 * @param string $real_path Resolved path of the file.
+	 * @param string $real_base Resolved uploads root.
+	 * @return bool
+	 */
+	private function in_protected_folder( $real_path, $real_base ) {
+		$dir = dirname( $real_path );
+
+		while ( $dir !== $real_base && dirname( $dir ) !== $dir ) {
+			foreach ( array( '.htaccess', 'web.config' ) as $rules ) {
+				$file = $dir . DIRECTORY_SEPARATOR . $rules;
+
+				if ( ! is_readable( $file ) ) {
+					continue;
+				}
+
+				// Rules limited to some files (`<Files *.php>`) close only those files, not the folder.
+				$content = (string) file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local file; WP_Filesystem can need credentials on the front end.
+				$content = (string) preg_replace( '~<Files(?:Match)?\b.*?</Files(?:Match)?>~is', '', $content );
+
+				if ( preg_match( '/deny\s+from\s+all|require\s+all\s+denied|<deny\b/i', $content ) ) {
+					return true;
+				}
+			}
+
+			$dir = dirname( $dir );
+		}
+
+		return false;
 	}
 
 	/**

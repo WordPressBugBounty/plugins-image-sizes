@@ -25,7 +25,7 @@ export function withSource< T extends { url: string } >( plan: T, source: string
 
 const Pricing = ( { source = '' }: { source?: string } ) => {
 	const [billingCycle, setBillingCycle] = useState<'yearly' | 'lifetime'>(
-		'yearly',
+		'lifetime',
 	);
 
 	// Server-computed promo gate. When the campaign ends the discounted figures,

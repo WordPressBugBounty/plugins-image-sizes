@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'image-sizes/image-sizes',
-        'pretty_version' => 'v6.10.4',
-        'version' => '6.10.4.0',
-        'reference' => '4d3c70a3c22f9d8c8ceeb28af0f748d85baf933e',
+        'pretty_version' => 'v6.11.0',
+        'version' => '6.11.0.0',
+        'reference' => '8f00ee65accdffa4533a1af9472e493f680110b1',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -22,9 +22,9 @@
             'dev_requirement' => false,
         ),
         'image-sizes/image-sizes' => array(
-            'pretty_version' => 'v6.10.4',
-            'version' => '6.10.4.0',
-            'reference' => '4d3c70a3c22f9d8c8ceeb28af0f748d85baf933e',
+            'pretty_version' => 'v6.11.0',
+            'version' => '6.11.0.0',
+            'reference' => '8f00ee65accdffa4533a1af9472e493f680110b1',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

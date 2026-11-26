@@ -2746,6 +2746,9 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 #image-sizes_render .duration-500 {
 	transition-duration: 500ms;
 }
+#image-sizes_render .ease-in-out {
+	transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
 #image-sizes_render .\[text-wrap\:pretty\] {
 	text-wrap: pretty;
 }
