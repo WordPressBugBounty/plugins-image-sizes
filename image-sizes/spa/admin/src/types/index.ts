@@ -22,6 +22,17 @@ export interface WhatsNewItem {
 	pro?: boolean;
 }
 
+/** The NiroHelp header button, from NiroHelp::promo_data(). Only `show` is set when it is hidden. */
+export interface NiroHelpPromo {
+	show: boolean;
+	status?: 'installed' | 'not_installed';
+	heading?: string;
+	message?: string;
+	learn_more_url?: string;
+	wporg_url?: string;
+	logo_url?: string;
+}
+
 declare global {
 	interface Window {
 		thumbpress: ThumbPressGlobals;
@@ -47,7 +58,7 @@ declare global {
 			whats_new_version?: string;
 			/** The unseen "What's new" items, from app/Config/whats-new.php. */
 			whats_new_items?: WhatsNewItem[];
-			/** Show the review prompt (server-decided: due after install, not yet answered). */
+			/** The review prompt may open after a good run (server-decided: not answered, 14 days since the last ask). */
 			show_review?: boolean;
 			/** The current admin's email, to pre-fill the feedback form. */
 			review_email?: string;
@@ -58,15 +69,11 @@ declare global {
 			promo_active?: boolean;
 			/** UTC Unix timestamp (seconds) when the promo ends. */
 			promo_end?: number;
-			/** Which promo phase is running: BFCM, then the extended holiday sale. Empty when no promo. */
-			promo_phase?: 'bfcm' | 'holiday' | '';
-			/** UTC Unix timestamp (seconds) when the BFCM phase ends. */
-			promo_phase_end?: number;
-			/** Whether the Pro page BFCM banner was dismissed within the last 7 days (server-computed). */
-			bfcm_banner_hidden?: boolean;
 			menus?: Record<string, unknown>;
 			/** BCP-47 locale tag from PHP (get_locale() with "_" → "-"), e.g. "bn-BD". */
 			locale?: string;
+			/** The NiroHelp header button, from NiroHelp::promo_data(). */
+			nirohelp?: NiroHelpPromo;
 		};
 	}
 }

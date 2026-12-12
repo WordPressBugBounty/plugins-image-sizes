@@ -32,10 +32,15 @@ class Thumbnails {
 
 	const FAILED_IDS_LIMIT = 500;
 
+	/**
+	 * Token of the background run in progress; a batch carrying another token stops.
+	 */
+	const RUN_OPTION = 'thumbpress_regenerate_run';
+
 	public function __construct() {
 		$this->filter( 'intermediate_image_sizes_advanced', array( $this, 'filter_image_sizes' ) );
 		$this->filter( 'big_image_size_threshold', array( $this, 'filter_big_image_size' ) );
-		$this->action( 'thumbpress_regenerate_all_image', array( $this, 'regenerate_all_image' ), 10, 2 );
+		$this->action( 'thumbpress_regenerate_all_image', array( $this, 'regenerate_all_image' ), 10, 3 );
 		$this->action( 'admin_init', array( $this, 'rearm_stalled_regeneration' ) );
 		$this->action( 'activated_plugin', array( $this, 'clear_size_caches' ) );
 		$this->action( 'deactivated_plugin', array( $this, 'clear_size_caches' ) );
@@ -65,11 +70,40 @@ class Thumbnails {
 
 		$icon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right:4px;vertical-align:middle"><path d="M1 4V10H7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 20V14H17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.49 9C19.9828 7.56678 19.1209 6.28392 17.9845 5.27542C16.8482 4.26693 15.4745 3.56445 13.9917 3.22836C12.5089 2.89227 10.9652 2.93353 9.50241 3.34851C8.03963 3.76349 6.70454 4.53875 5.62 5.6L1 10M23 14L18.38 18.4C17.2955 19.4613 15.9604 20.2365 14.4976 20.6515C13.0348 21.0665 11.4911 21.1077 10.0083 20.7716C8.52547 20.4355 7.15183 19.7331 6.01547 18.7246C4.87911 17.7161 4.01717 16.4332 3.51 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
+		$meta     = wp_get_attachment_metadata( $post->ID );
+		$sizes    = ! empty( $meta['sizes'] ) && is_array( $meta['sizes'] ) ? $meta['sizes'] : array();
+		$files    = count( array_unique( wp_list_pluck( $sizes, 'file' ) ) );
+		$disabled = get_option( 'prevent_image_sizes', array() );
+		$disabled = isset( $disabled['disables'] ) && is_array( $disabled['disables'] ) ? $disabled['disables'] : array();
+		$present  = array_keys( $sizes );
+		if ( ! empty( $meta['original_image'] ) ) {
+			$present[] = 'scaled';
+			++$files;
+		}
+		$dropped = array_intersect( $disabled, $present );
+
+		$confirm = ! $files ? '' : sprintf(
+			/* translators: %d: number of thumbnail files the image has now */
+			_n( 'This image\'s %d thumbnail file is deleted and rebuilt from your current sizes.', 'This image\'s %d thumbnail files are deleted and rebuilt from your current sizes.', $files, 'image-sizes' ),
+			$files
+		);
+		if ( $files && $dropped ) {
+			$confirm .= ' ' . sprintf(
+				/* translators: %s: comma-separated list of image size names */
+				__( 'Sizes turned off in Settings are deleted and not rebuilt: %s.', 'image-sizes' ),
+				implode( ', ', $dropped )
+			);
+		}
+
 		$html = sprintf(
-			'<button id="thumbpress-regenerate-image" data-image_id="%1$s" class="button thumbpress_img_btn" type="button">%2$s%3$s</button>',
+			'<button id="thumbpress-regenerate-image" data-image_id="%1$s" data-confirm="%4$s" data-confirm-title="%5$s" data-confirm-yes="%6$s" data-confirm-no="%7$s" class="button thumbpress_img_btn" type="button">%2$s%3$s</button>',
 			esc_attr( $post->ID ),
 			$icon,
-			esc_html__( 'Regenerate Thumbnails', 'image-sizes' )
+			esc_html__( 'Regenerate Thumbnails', 'image-sizes' ),
+			esc_attr( $confirm ),
+			esc_attr__( 'Thumbnails will be deleted and rebuilt', 'image-sizes' ),
+			esc_attr__( 'Delete and regenerate', 'image-sizes' ),
+			esc_attr__( 'Cancel', 'image-sizes' )
 		);
 
 		$form_fields['thumbpress_regenerate_image'] = array(
@@ -154,6 +188,7 @@ class Thumbnails {
 			$main_img = $original;
 		}
 		// A decode too big for the machine kills the process outright, so refuse it as a failure instead.
+		wp_raise_memory_limit( 'image' );
 		$dims = wp_getimagesize( $main_img );
 		if ( is_array( $dims ) ) {
 			$needed = (int) $dims[0] * (int) $dims[1] * 4 * 2; // Decoded buffer + working copy.
@@ -446,6 +481,7 @@ class Thumbnails {
 			array(
 				'offset'  => $offset,
 				'last_id' => (int) get_option( self::LAST_ID_OPTION, 0 ),
+				'run'     => (string) get_option( self::RUN_OPTION, '' ),
 			)
 		);
 	}
@@ -454,7 +490,7 @@ class Thumbnails {
 	 * Action Scheduler callback for background regeneration.
 	 * Processes a batch then schedules the next batch if not done.
 	 */
-	public function regenerate_all_image( $offset, $last_id = 0 ) {
+	public function regenerate_all_image( $offset, $last_id = 0, $run = '' ) {
 		require_once ABSPATH . 'wp-admin/includes/image.php';
 		global $wpdb;
 
@@ -465,7 +501,7 @@ class Thumbnails {
 		$thumbs_createds   = (int) get_option( 'thumbpress_regenerate_total_created', 0 );
 
 		// No total means no run: cancelled, so finishing it here would restore what cancel deleted.
-		if ( $total_attachments < 1 ) {
+		if ( $total_attachments < 1 || $this->run_replaced( $run ) ) {
 			return;
 		}
 
@@ -534,6 +570,13 @@ class Thumbnails {
 			++$done;
 
 			delete_option( self::INFLIGHT_OPTION );
+
+			if ( $this->run_replaced( $run ) ) {
+				if ( empty( $res['skipped'] ) && empty( $res['failed'] ) ) {
+					thumbpress_add_space_saved( $res['space_saved'] );
+				}
+				return;
+			}
 			$new_last_id = (int) $image->ID;
 
 			if ( ! empty( $res['skipped'] ) ) {
@@ -569,6 +612,10 @@ class Thumbnails {
 
 		$count = $offset + $done;
 
+		if ( $this->run_replaced( $run ) ) {
+			return;
+		}
+
 		if ( $count < $total_attachments && ! get_option( 'thumbpress_regenerate_cancelled', false ) ) {
 			as_schedule_single_action(
 				wp_date( 'U' ) - 10,
@@ -576,11 +623,29 @@ class Thumbnails {
 				array(
 					'offset'  => $count,
 					'last_id' => $new_last_id,
+					'run'     => $run,
 				)
 			);
 		} else {
 			$this->finish_regeneration( $count );
 		}
+	}
+
+	/**
+	 * Whether cancel or a newer run has replaced the run a batch belongs to.
+	 *
+	 * @param string $run Token the batch was scheduled with; empty for batches queued before tokens existed.
+	 * @return bool
+	 */
+	private function run_replaced( $run ) {
+		global $wpdb;
+
+		if ( '' === (string) $run ) {
+			return false;
+		}
+
+		// Read the database, not the option cache: cancel and restart happen in another request.
+		return $run !== $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", self::RUN_OPTION ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- must bypass this request's option cache.
 	}
 
 	/**

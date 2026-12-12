@@ -35,6 +35,7 @@ class Hash_Index {
 			return;
 		}
 
+		Index::ensure_schema();
 		Index::put_flags( $attachment_id );
 	}
 
@@ -79,6 +80,7 @@ class Hash_Index {
 	 * @param int $attachment_id Attachment being deleted.
 	 */
 	public function forget_attachment( $attachment_id ) {
+		Index::ensure_schema();
 		Index::forget( $attachment_id );
 	}
 }

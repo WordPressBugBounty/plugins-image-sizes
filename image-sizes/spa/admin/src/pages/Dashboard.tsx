@@ -174,7 +174,7 @@ export default function Dashboard() {
 			<>
 				<Header title={ __( 'Dashboard', 'image-sizes' ) } />
 				<PluginPage>
-					<ScanBar scan={ scan } imageCount={ countsStats?.total_images ?? 0 } />
+					<ScanBar scan={ scan } imageCount={ countsStats?.total_images ?? 0 } showIdle />
 					<ScanFooter scan={ scan } />
 				</PluginPage>
 			</>
@@ -198,6 +198,8 @@ export default function Dashboard() {
 	const hero = buildHero( stats, cards );
 	const activity = buildActivity( analysisStats.activity, pro );
 	const showBand = ! pro && ! hero.never;
+	// Never scanned, with images to scan: the hero is the only scan prompt until the first scan (#600).
+	const firstRun = hero.never && stats.total_images > 0;
 
 	const state = setup?.state;
 	const fresh = !! state && ! state.completed_at && ! state.skipped_at && ! state.invite_dismissed_at;
@@ -208,14 +210,21 @@ export default function Dashboard() {
 		saveSetupState( { invite_dismissed: true } ).catch( () => {} );
 	};
 
-	const dismissToast = () => {
+	// Remembered, not hidden: it stays on screen for this visit and is gone on the next.
+	const markToastSeen = () => {
 		if ( state ) {
-			setToastSeen( state.completed_at );
 			try {
 				window.localStorage.setItem( TOAST_KEY, String( state.completed_at ) );
 			} catch {
 				// It shows once more on the next visit.
 			}
+		}
+	};
+
+	const dismissToast = () => {
+		if ( state ) {
+			setToastSeen( state.completed_at );
+			markToastSeen();
 		}
 	};
 
@@ -227,7 +236,7 @@ export default function Dashboard() {
 				<div className="flex flex-col gap-4 pb-6">
 					<ScanBar scan={ scan } imageCount={ countsStats.total_images } />
 
-					{ justFinished && state && <CheckupToast applied={ state.free_fixes_applied.length } onDismiss={ dismissToast } /> }
+					{ justFinished && state && <CheckupToast applied={ state.free_fixes_applied.length } onDismiss={ dismissToast } onShown={ markToastSeen } /> }
 
 					<GradeHero
 						grade={ analysisStats.grade }
@@ -238,7 +247,7 @@ export default function Dashboard() {
 						busy={ scanBusy || scanning }
 					/>
 
-					{ fresh && <CheckupCard unfinished={ !! state && state.started_at > 0 } onDismiss={ dismissCheckup } /> }
+					{ fresh && ! firstRun && <CheckupCard unfinished={ !! state && state.started_at > 0 } onDismiss={ dismissCheckup } /> }
 
 					<div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
 						{ cards.map( ( card ) => (
@@ -264,7 +273,7 @@ export default function Dashboard() {
 
 					<div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
 						<ActivityCard items={ activity } />
-						<QuickActions onScan={ requestScan } scanBusy={ scanBusy || scanning } />
+						<QuickActions onScan={ requestScan } scanBusy={ scanBusy || scanning } showScan={ ! firstRun } />
 					</div>
 
 					<ScanFooter scan={ scan } />

@@ -391,6 +391,8 @@ class Convert_Webp {
 		update_option( Convert_Webp_Controller::FORMATS_OPTION, (array) $file_formats );
 
 		as_unschedule_all_actions( 'thumbpress_convert_all_image' );
+		$run = wp_generate_uuid4();
+		update_option( Convert_Webp_Controller::RUN_OPTION, $run, false );
 		delete_option( 'thumbpress_webp_cancelled' );
 		delete_option( Convert_Webp_Controller::LAST_ID_OPTION );
 		delete_option( Convert_Webp_Controller::INFLIGHT_OPTION );
@@ -401,6 +403,7 @@ class Convert_Webp {
 			array(
 				'last_id'      => 0,
 				'file_formats' => (array) $file_formats,
+				'run'          => $run,
 			)
 		);
 
@@ -441,6 +444,7 @@ class Convert_Webp {
 				'failed'         => $failed,
 				'skipped'        => $skipped,
 				'is_complete'    => $progress >= 100,
+				'cancelled'      => (bool) get_option( 'thumbpress_webp_cancelled', false ),
 				'completed_time' => $completed_time,
 			)
 		);

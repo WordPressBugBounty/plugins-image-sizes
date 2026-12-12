@@ -8,6 +8,23 @@
 		var imageId = btn.getAttribute('data-image_id');
 		if (!imageId) return;
 
+		var confirmText = btn.getAttribute('data-confirm');
+		var ask = confirmText
+			? thumbpressConfirm({
+				icon: 'convert',
+				title: btn.getAttribute('data-confirm-title'),
+				text: confirmText,
+				confirm: btn.getAttribute('data-confirm-yes'),
+				cancel: btn.getAttribute('data-confirm-no'),
+			})
+			: Promise.resolve(true);
+
+		ask.then(function (ok) {
+			if (ok) regenerate(btn, imageId);
+		});
+	});
+
+	function regenerate(btn, imageId) {
 		var originalHTML = btn.innerHTML;
 		btn.innerHTML = '<b>Regenerating...</b>';
 		btn.disabled = true;
@@ -36,5 +53,5 @@
 				btn.disabled = false;
 				thumbpressToast(true, 'An error occurred while regenerating thumbnails.', 'error');
 			});
-	});
+	}
 })();

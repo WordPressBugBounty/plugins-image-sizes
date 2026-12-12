@@ -1,6 +1,5 @@
 <?php
 namespace Codexpert\ThumbPress\Bootstrap;
-use Codexpert\ThumbPress\API\Review;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -55,9 +54,6 @@ class Activator {
 		}
 
 		self::maybe_arm_announced_redirect();
-
-		// When the site first met the plugin, for the review prompt. add_option() is a no-op once set.
-		add_option( Review::INSTALLED_OPTION, time() );
 	}
 
 	/**

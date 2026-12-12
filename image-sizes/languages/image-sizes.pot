@@ -2,24 +2,24 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: ThumbPress 6.10.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/thumbpress\n"
+"Project-Id-Version: ThumbPress 6.12.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/image-sizes\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-27T11:02:57+00:00\n"
+"POT-Creation-Date: 2026-12-12T05:45:13+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.11.0\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: image-sizes\n"
 
 #. Plugin Name of the plugin
 #. Author of the plugin
 #: image-sizes.php
-#: app/Controllers/Admin/Menu.php:91
-#: app/Controllers/Admin/Menu.php:92
-#: build/admin.js:66
+#: app/Controllers/Admin/Menu.php:109
+#: app/Controllers/Admin/Menu.php:110
+#: build/admin.js:71
 msgid "ThumbPress"
 msgstr ""
 
@@ -39,29 +39,48 @@ msgid "https://thumbpress.co"
 msgstr ""
 
 #: app/Abstracts/Image_Converter.php:290
-msgid "Converting replaces this image with the converted file and deletes the original files, including every thumbnail size. This can't be undone, so back up your uploads first. Continue?"
+msgid "This image is replaced by its converted copy, including every thumbnail size. This can't be undone. Back up your uploads folder before you continue."
 msgstr ""
 
-#: app/Abstracts/Image_Converter.php:343
+#: app/Abstracts/Image_Converter.php:291
+#: build/admin.js:58
+#: build/admin.js:97
+msgid "Original files will be replaced"
+msgstr ""
+
+#: app/Abstracts/Image_Converter.php:292
+#: build/admin.js:97
+msgid "Convert and replace originals"
+msgstr ""
+
+#: app/Abstracts/Image_Converter.php:293
+#: build/admin.js:58
+msgid "No, Keep Original"
+msgstr ""
+
+#: app/Abstracts/Image_Converter.php:346
 msgid "Animated images are not converted, so the animation is kept."
 msgstr ""
 
 #. translators: 1: estimated memory needed in MB, 2: current PHP memory limit in MB
-#: app/Abstracts/Image_Converter.php:386
+#: app/Abstracts/Image_Converter.php:389
+#, php-format
 msgid "Image is too large to convert within the server memory limit (needs ~%1$d MB, limit %2$d MB). Increase PHP memory_limit or WP_MAX_MEMORY_LIMIT and try again."
 msgstr ""
 
 #. translators: 1: estimated seconds needed, 2: server max_execution_time in seconds
-#: app/Abstracts/Image_Converter.php:409
+#: app/Abstracts/Image_Converter.php:412
+#, php-format
 msgid "Converting this image to AVIF needs about %1$d seconds but the server stops a request after %2$d. Increase max_execution_time, or convert it with a smaller image."
 msgstr ""
 
 #. translators: %s: underlying image-editor error message
-#: app/Abstracts/Image_Converter.php:424
+#: app/Abstracts/Image_Converter.php:427
+#, php-format
 msgid "No image editor is available to process this file (%s)."
 msgstr ""
 
-#: app/Abstracts/Image_Converter.php:479
+#: app/Abstracts/Image_Converter.php:482
 msgid "Conversion produced an unreadable file; the original was left untouched."
 msgstr ""
 
@@ -98,143 +117,204 @@ msgid "AVIF conversion requires PHP 8.0 or higher."
 msgstr ""
 
 #: app/API/Convert_Avif.php:24
-#: app/API/Convert_Webp.php:451
+#: app/API/Convert_Webp.php:457
 msgid "Invalid image ID."
 msgstr ""
 
 #: app/API/Convert_Avif.php:30
-#: app/API/Convert_Avif.php:38
-#: app/API/Convert_Webp.php:457
-#: app/API/Convert_Webp.php:465
+#: app/API/Convert_Avif.php:40
+#: app/API/Convert_Webp.php:463
+#: app/API/Convert_Webp.php:473
 msgid "Source image file not found."
 msgstr ""
 
-#: app/API/Convert_Avif.php:72
-#: app/API/Convert_Webp.php:498
+#: app/API/Convert_Avif.php:74
+#: app/API/Convert_Webp.php:506
 msgid "metadata generation returned nothing"
 msgstr ""
 
 #. translators: %s: underlying reason metadata generation failed
-#: app/API/Convert_Avif.php:76
+#: app/API/Convert_Avif.php:78
+#, php-format
 msgid "Converted the image to AVIF but could not generate its metadata (%s); rolled back."
 msgstr ""
 
-#: app/API/Convert_Avif.php:99
+#: app/API/Convert_Avif.php:101
 msgid "Skipped: the AVIF would not be smaller than the original, so the original was kept."
 msgstr ""
 
-#: app/API/Convert_Avif.php:181
+#: app/API/Convert_Avif.php:183
 msgid "Image converted to AVIF successfully."
 msgstr ""
 
 #: app/API/Convert_Webp.php:54
-#: app/API/Convert_Webp.php:355
+#: app/API/Convert_Webp.php:357
 msgid "No file formats selected."
 msgstr ""
 
 #: app/API/Convert_Webp.php:60
-#: app/API/Convert_Webp.php:360
+#: app/API/Convert_Webp.php:362
 msgid "No valid file formats selected."
 msgstr ""
 
 #: app/API/Convert_Webp.php:106
-#: app/API/Convert_Webp.php:384
+#: app/API/Convert_Webp.php:386
 #: app/API/Regenerate.php:40
-#: app/API/Regenerate.php:156
+#: app/API/Regenerate.php:158
 msgid "No images found."
 msgstr ""
 
 #: app/API/Convert_Webp.php:121
-#: app/API/Convert_Webp.php:324
+#: app/API/Convert_Webp.php:326
 msgid "Congratulations, Converting Images to WebP is Completed!"
 msgstr ""
 
-#: app/API/Convert_Webp.php:322
+#: app/API/Convert_Webp.php:324
 msgid "Converting Images to WebP..."
 msgstr ""
 
-#: app/API/Convert_Webp.php:406
-#: app/API/Regenerate.php:165
+#: app/API/Convert_Webp.php:411
+#: app/API/Regenerate.php:167
 msgid "Failed to schedule action."
 msgstr ""
 
-#: app/API/Convert_Webp.php:411
+#: app/API/Convert_Webp.php:416
 msgid "Your images are being converted in the background."
 msgstr ""
 
 #. translators: %s: underlying reason metadata generation failed
-#: app/API/Convert_Webp.php:502
+#: app/API/Convert_Webp.php:510
+#, php-format
 msgid "Converted the image but could not generate its metadata (%s); rolled back."
 msgstr ""
 
-#: app/API/Convert_Webp.php:525
+#: app/API/Convert_Webp.php:533
 msgid "Skipped: the WebP would not be smaller than the original, so the original was kept."
 msgstr ""
 
-#: app/API/Convert_Webp.php:604
+#: app/API/Convert_Webp.php:612
 msgid "Image converted successfully."
 msgstr ""
 
-#: app/API/Dashboard.php:666
+#: app/API/Dashboard.php:651
+#, php-format
 msgid "%s Images Need Compression"
 msgstr ""
 
-#: app/API/Dashboard.php:667
+#: app/API/Dashboard.php:652
 msgid "All Images Compressed"
 msgstr ""
 
-#: app/API/Dashboard.php:674
+#: app/API/Dashboard.php:659
+#, php-format
 msgid "%s Images (Over 1 MB)"
 msgstr ""
 
-#: app/API/Dashboard.php:675
+#: app/API/Dashboard.php:660
 msgid "No Images Over 1 MB"
 msgstr ""
 
-#: app/API/Dashboard.php:681
+#: app/API/Dashboard.php:666
+#, php-format
 msgid "%s Non-WebP/AVIF Images Found"
 msgstr ""
 
-#: app/API/Dashboard.php:682
+#: app/API/Dashboard.php:667
 msgid "All Images in WebP or AVIF Format"
 msgstr ""
 
-#: app/API/Dashboard.php:689
+#: app/API/Dashboard.php:674
+#, php-format
 msgid "%s Duplicate Images Found"
 msgstr ""
 
-#: app/API/Dashboard.php:690
+#: app/API/Dashboard.php:675
 msgid "No Duplicate Images Found"
 msgstr ""
 
-#: app/API/Dashboard.php:821
+#: app/API/Dashboard.php:806
 msgid "No images in media library"
 msgstr ""
 
-#: app/API/Dashboard.php:852
+#: app/API/Dashboard.php:837
 msgid "All images optimized"
 msgstr ""
 
-#: app/API/Dashboard.php:855
+#: app/API/Dashboard.php:840
+#, php-format
 msgid "%s images not in WebP/AVIF"
 msgstr ""
 
-#: app/API/Dashboard.php:857
+#: app/API/Dashboard.php:842
+#, php-format
 msgid "%s uncompressed images"
 msgstr ""
 
 #. translators: %s: number of images over 1 MB.
-#: app/API/Dashboard.php:859
-#: build/admin.js:73
+#: app/API/Dashboard.php:844
+#: build/admin.js:69
+#, php-format,js-format
 msgid "%s images over 1 MB"
 msgstr ""
 
-#: app/API/Dashboard.php:862
+#: app/API/Dashboard.php:847
+#, php-format
 msgid "%s unused images"
 msgstr ""
 
-#: app/API/Dashboard.php:864
+#: app/API/Dashboard.php:849
+#, php-format
 msgid "%s duplicate images"
+msgstr ""
+
+#. translators: %s: name of the docs or helpdesk plugin in use, e.g. BetterDocs.
+#: app/API/NiroHelp.php:165
+#, php-format
+msgid "Using %s?"
+msgstr ""
+
+#: app/API/NiroHelp.php:169
+msgid "Move your tickets to NiroHelp in one click. Free, from the ThumbPress team."
+msgstr ""
+
+#: app/API/NiroHelp.php:170
+msgid "Move your docs to NiroHelp in one click. Free, from the ThumbPress team."
+msgstr ""
+
+#: app/API/NiroHelp.php:173
+msgid "Busy answering store questions?"
+msgstr ""
+
+#: app/API/NiroHelp.php:174
+msgid "Let NiroHelp answer common questions from your docs, so you can focus on running your store."
+msgstr ""
+
+#: app/API/NiroHelp.php:177
+msgid "Customer questions piling up? Let your docs answer them first"
+msgstr ""
+
+#: app/API/NiroHelp.php:178
+msgid "Free help desk for WordPress: knowledge base, tickets, and AI that answers from your own docs."
+msgstr ""
+
+#: app/API/NiroHelp.php:236
+msgid "NiroHelp could not be installed. Please install it from Plugins → Add New."
+msgstr ""
+
+#: app/API/NiroHelp.php:257
+msgid "NiroHelp is not installed yet."
+msgstr ""
+
+#: app/API/NiroHelp.php:284
+msgid "You do not have permission to install plugins."
+msgstr ""
+
+#: app/API/NiroHelp.php:308
+msgid "You do not have permission to activate plugins."
+msgstr ""
+
+#: app/API/NiroHelp.php:322
+msgid "NiroHelp is installed and active."
 msgstr ""
 
 #: app/API/Regenerate.php:105
@@ -245,53 +325,57 @@ msgstr ""
 msgid "Congratulations, Thumbnail Regeneration is Completed!"
 msgstr ""
 
-#: app/API/Regenerate.php:170
+#: app/API/Regenerate.php:172
 msgid "Your images are being regenerated in the background."
 msgstr ""
 
-#: app/API/Regenerate.php:183
+#: app/API/Regenerate.php:185
 msgid "Invalid attachment."
 msgstr ""
 
-#: app/API/Regenerate.php:192
+#: app/API/Regenerate.php:194
 msgid "Image file not found."
 msgstr ""
 
-#: app/API/Regenerate.php:200
+#: app/API/Regenerate.php:202
 msgid "Thumbnails could not be regenerated for this image."
 msgstr ""
 
-#: app/API/Regenerate.php:210
+#: app/API/Regenerate.php:212
 msgid "Thumbnails regenerated successfully."
 msgstr ""
 
-#: app/API/Review.php:125
+#: app/API/Review.php:100
 msgid "Unknown action."
 msgstr ""
 
-#: app/API/Review.php:163
+#: app/API/Review.php:140
 msgid "Please write a few words first."
 msgstr ""
 
-#: app/API/Review.php:167
+#: app/API/Review.php:144
 msgid "Please enter a valid email so we can reply."
 msgstr ""
 
-#: app/API/Review.php:179
+#: app/API/Review.php:156
 msgid "Feedback could not be sent right now."
 msgstr ""
 
-#: app/API/Review.php:199
+#: app/API/Review.php:177
 #: build/admin.js:2
 msgid "Feedback could not be sent right now. Please try again."
 msgstr ""
 
-#: app/API/Scan.php:32
+#: app/API/Scan.php:42
 msgid "Action Scheduler is unavailable, so a background scan cannot be started."
 msgstr ""
 
+#: app/API/Scan.php:261
+msgid "Unknown error"
+msgstr ""
+
 #: app/API/Settings.php:225
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Settings saved successfully."
 msgstr ""
 
@@ -307,20 +391,20 @@ msgstr ""
 msgid "No changes detected."
 msgstr ""
 
-#: app/Bootstrap/AdminNotice.php:72
-#: app/Controllers/Admin/Init.php:436
+#: app/Bootstrap/AdminNotice.php:87
+#: app/Controllers/Admin/Init.php:437
 msgid "Dismiss this notice."
 msgstr ""
 
-#: app/Bootstrap/AdminNotice.php:75
+#: app/Bootstrap/AdminNotice.php:90
 msgid "ThumbPress Pro is installed but not activated!"
 msgstr ""
 
-#: app/Bootstrap/AdminNotice.php:76
+#: app/Bootstrap/AdminNotice.php:91
 msgid "Activate ThumbPress Pro to unlock all premium features including image compression, unused image detection, large image detection, and more."
 msgstr ""
 
-#: app/Bootstrap/AdminNotice.php:80
+#: app/Bootstrap/AdminNotice.php:95
 msgid "Activate ThumbPress Pro"
 msgstr ""
 
@@ -337,9 +421,9 @@ msgid "Open the dashboard"
 msgstr ""
 
 #: app/Config/whats-new.php:30
-#: build/admin.js:54
 #: build/admin.js:56
-#: build/admin.js:66
+#: build/admin.js:58
+#: build/admin.js:71
 msgid "Site Image Checkup"
 msgstr ""
 
@@ -363,200 +447,210 @@ msgstr ""
 msgid "Try the preview"
 msgstr ""
 
-#: app/Controllers/Admin/Init.php:188
-msgid "ThumbPress: BFCM - Up to 70% OFF"
+#: app/Controllers/Admin/Init.php:189
+msgid "ThumbPress: Summer Special - Up to 48% OFF"
 msgstr ""
 
-#: app/Controllers/Admin/Init.php:193
-#: app/Controllers/Admin/Init.php:229
-#: build/admin.js:54
-#: build/admin.js:55
+#: app/Controllers/Admin/Init.php:194
+#: app/Controllers/Admin/Init.php:230
+#: build/admin.js:56
+#: build/admin.js:57
 msgid "Dismiss"
 msgstr ""
 
 #. translators: 1: health score percentage, 2: opening span tag, 3: closing span tag.
-#: app/Controllers/Admin/Init.php:220
+#: app/Controllers/Admin/Init.php:221
+#, php-format
 msgid "Media Health at %1$d%% - %2$sView Details%3$s"
 msgstr ""
 
-#: app/Controllers/Admin/Init.php:384
-#: app/Controllers/Admin/Init.php:401
+#: app/Controllers/Admin/Init.php:385
+#: app/Controllers/Admin/Init.php:402
 msgid "Permission denied."
 msgstr ""
 
-#: app/Controllers/Admin/Init.php:439
+#: app/Controllers/Admin/Init.php:440
 msgid "ThumbPress is installed!"
 msgstr ""
 
-#: app/Controllers/Admin/Init.php:440
+#: app/Controllers/Admin/Init.php:441
 msgid "Find out how your images are doing. The checkup takes about a minute and changes nothing until you say so."
 msgstr ""
 
-#: app/Controllers/Admin/Init.php:444
+#: app/Controllers/Admin/Init.php:445
 msgid "Run your image checkup"
 msgstr ""
 
-#: app/Controllers/Admin/Menu.php:38
-#: app/Controllers/Admin/Menu.php:162
-#: app/Controllers/Admin/Menu.php:295
-#: build/admin.js:40
-#: build/admin.js:56
-#: build/admin.js:92
+#. translators: %s: plugin version
+#: app/Controllers/Admin/Menu.php:40
+#, php-format
+msgid "ThumbPress %s"
+msgstr ""
+
+#: app/Controllers/Admin/Menu.php:56
+#: app/Controllers/Admin/Menu.php:180
+#: app/Controllers/Admin/Menu.php:313
+#: build/admin.js:42
+#: build/admin.js:58
+#: build/admin.js:97
 msgid "Settings"
 msgstr ""
 
-#: app/Controllers/Admin/Menu.php:39
+#: app/Controllers/Admin/Menu.php:57
 msgid "Setup Wizard"
 msgstr ""
 
-#: app/Controllers/Admin/Menu.php:105
-#: app/Controllers/Admin/Menu.php:300
-#: build/admin.js:56
+#: app/Controllers/Admin/Menu.php:123
+#: app/Controllers/Admin/Menu.php:318
 #: build/admin.js:58
-#: build/admin.js:92
+#: build/admin.js:60
+#: build/admin.js:97
 msgid "Pro"
 msgstr ""
 
-#: app/Controllers/Admin/Menu.php:108
-msgid "Get Up to 70% OFF"
+#: app/Controllers/Admin/Menu.php:126
+msgid "Get Up to 48% OFF"
 msgstr ""
 
-#: app/Controllers/Admin/Menu.php:109
+#: app/Controllers/Admin/Menu.php:127
 #: build/admin.js:2
-#: build/admin.js:56
-#: build/admin.js:59
+#: build/admin.js:58
+#: build/admin.js:61
 msgid "Upgrade to Pro"
 msgstr ""
 
-#: app/Controllers/Admin/Menu.php:116
-#: build/admin.js:54
+#: app/Controllers/Admin/Menu.php:134
+#: build/admin.js:2
+#: build/admin.js:56
 msgid "New"
 msgstr ""
 
-#: app/Controllers/Admin/Menu.php:122
-#: app/Controllers/Admin/Menu.php:237
-#: build/admin.js:56
-#: build/admin.js:82
-#: build/admin.js:92
+#: app/Controllers/Admin/Menu.php:140
+#: app/Controllers/Admin/Menu.php:255
+#: build/admin.js:58
+#: build/admin.js:84
+#: build/admin.js:94
 msgid "Dashboard"
 msgstr ""
 
-#: app/Controllers/Admin/Menu.php:126
-#: app/Controllers/Admin/Menu.php:242
-#: build/admin.js:92
+#: app/Controllers/Admin/Menu.php:144
+#: app/Controllers/Admin/Menu.php:260
+#: build/admin.js:97
 msgid "Thumbnails"
 msgstr ""
 
-#: app/Controllers/Admin/Menu.php:130
-#: app/Controllers/Admin/Menu.php:247
-#: build/admin.js:92
+#: app/Controllers/Admin/Menu.php:148
+#: app/Controllers/Admin/Menu.php:265
+#: build/admin.js:96
 msgid "Unused Images"
 msgstr ""
 
-#: app/Controllers/Admin/Menu.php:134
-#: app/Controllers/Admin/Menu.php:253
-#: build/admin.js:92
+#: app/Controllers/Admin/Menu.php:152
+#: app/Controllers/Admin/Menu.php:271
+#: build/admin.js:96
+#: build/admin.js:97
 msgid "Duplicate Images"
 msgstr ""
 
-#: app/Controllers/Admin/Menu.php:138
-#: app/Controllers/Admin/Menu.php:259
-#: build/admin.js:92
+#: app/Controllers/Admin/Menu.php:156
+#: app/Controllers/Admin/Menu.php:277
+#: build/admin.js:96
 msgid "Large Images"
 msgstr ""
 
-#: app/Controllers/Admin/Menu.php:142
-#: app/Controllers/Admin/Menu.php:265
-#: build/admin.js:58
-#: build/admin.js:92
+#: app/Controllers/Admin/Menu.php:160
+#: app/Controllers/Admin/Menu.php:283
+#: build/admin.js:60
+#: build/admin.js:96
+#: build/admin.js:97
 msgid "Compress Images"
 msgstr ""
 
-#: app/Controllers/Admin/Menu.php:146
-#: app/Controllers/Admin/Menu.php:271
+#: app/Controllers/Admin/Menu.php:164
+#: app/Controllers/Admin/Menu.php:289
 #: app/Controllers/Common/Media_Buttons.php:199
-#: build/admin.js:22
-#: build/admin.js:92
+#: build/admin.js:24
+#: build/admin.js:97
 msgid "Watermark"
 msgstr ""
 
-#: app/Controllers/Admin/Menu.php:150
-#: app/Controllers/Admin/Menu.php:278
-#: app/Controllers/Common/Convert_Webp.php:45
-#: build/admin.js:40
-#: build/admin.js:58
-#: build/admin.js:92
+#: app/Controllers/Admin/Menu.php:168
+#: app/Controllers/Admin/Menu.php:296
+#: app/Controllers/Common/Convert_Webp.php:62
+#: build/admin.js:42
+#: build/admin.js:60
+#: build/admin.js:97
 msgid "Convert to WebP"
 msgstr ""
 
-#: app/Controllers/Admin/Menu.php:154
-#: app/Controllers/Admin/Menu.php:283
+#: app/Controllers/Admin/Menu.php:172
+#: app/Controllers/Admin/Menu.php:301
 #: app/Controllers/Common/Convert_Avif.php:19
-#: build/admin.js:58
-#: build/admin.js:92
+#: build/admin.js:60
+#: build/admin.js:97
 msgid "Convert to AVIF"
 msgstr ""
 
-#: app/Controllers/Admin/Menu.php:158
-#: app/Controllers/Admin/Menu.php:289
-#: build/admin.js:92
+#: app/Controllers/Admin/Menu.php:176
+#: app/Controllers/Admin/Menu.php:307
+#: build/admin.js:97
 msgid "Trashed Images"
 msgstr ""
 
-#: app/Controllers/Admin/Menu.php:178
-#: app/Controllers/Admin/Menu.php:310
-#: build/admin.js:92
+#: app/Controllers/Admin/Menu.php:196
+#: app/Controllers/Admin/Menu.php:328
+#: build/admin.js:97
 msgid "CDN"
 msgstr ""
 
-#: app/Controllers/Admin/Menu.php:219
+#: app/Controllers/Admin/Menu.php:237
 msgid "Loading.."
 msgstr ""
 
-#: app/Controllers/Common/API.php:101
+#: app/Controllers/Common/API.php:102
 msgid "Array of disabled size names"
 msgstr ""
 
-#: app/Controllers/Common/API.php:121
+#: app/Controllers/Common/API.php:122
 msgid "Offset for pagination"
 msgstr ""
 
-#: app/Controllers/Common/API.php:126
-#: app/Controllers/Common/API.php:254
+#: app/Controllers/Common/API.php:127
+#: app/Controllers/Common/API.php:257
 msgid "Number of images to process"
 msgstr ""
 
-#: app/Controllers/Common/API.php:131
+#: app/Controllers/Common/API.php:132
 msgid "Previously deleted thumbnails count"
 msgstr ""
 
-#: app/Controllers/Common/API.php:136
+#: app/Controllers/Common/API.php:137
 msgid "Previously created thumbnails count"
 msgstr ""
 
-#: app/Controllers/Common/API.php:153
-#: app/Controllers/Common/API.php:281
+#: app/Controllers/Common/API.php:154
+#: app/Controllers/Common/API.php:284
 msgid "Batch size for background processing"
 msgstr ""
 
-#: app/Controllers/Common/API.php:180
+#: app/Controllers/Common/API.php:181
 msgid "Attachment ID to regenerate"
 msgstr ""
 
-#: app/Controllers/Common/API.php:249
+#: app/Controllers/Common/API.php:252
 msgid "Last processed attachment ID (pagination cursor)"
 msgstr ""
 
-#: app/Controllers/Common/API.php:259
+#: app/Controllers/Common/API.php:262
 msgid "Cumulative processed count"
 msgstr ""
 
-#: app/Controllers/Common/API.php:264
+#: app/Controllers/Common/API.php:267
 msgid "Cumulative converted count"
 msgstr ""
 
-#: app/Controllers/Common/API.php:308
-#: app/Controllers/Common/API.php:328
+#: app/Controllers/Common/API.php:311
+#: app/Controllers/Common/API.php:331
 msgid "Attachment ID to convert"
 msgstr ""
 
@@ -566,6 +660,7 @@ msgstr ""
 
 #. translators: %s: underlying image-editor error message
 #: app/Controllers/Common/Convert_Avif.php:23
+#, php-format
 msgid "Could not write the AVIF file (%s)."
 msgstr ""
 
@@ -573,30 +668,33 @@ msgstr ""
 msgid "The server image library could not produce an AVIF file (AVIF output is not supported here)."
 msgstr ""
 
-#: app/Controllers/Common/Convert_Webp.php:47
+#: app/Controllers/Common/Convert_Webp.php:64
 msgid "This image is already a WebP file."
 msgstr ""
 
 #. translators: %s: underlying image-editor error message
-#: app/Controllers/Common/Convert_Webp.php:49
+#: app/Controllers/Common/Convert_Webp.php:66
+#, php-format
 msgid "Could not write the WebP file (%s)."
 msgstr ""
 
-#: app/Controllers/Common/Convert_Webp.php:50
+#: app/Controllers/Common/Convert_Webp.php:67
 msgid "The server image library could not produce a WebP file (WebP output is not supported here)."
 msgstr ""
 
-#: app/Controllers/Common/Hotlink_Protection.php:118
+#: app/Controllers/Common/Hotlink_Protection.php:134
 msgid "Hotlinking not allowed."
 msgstr ""
 
 #. translators: %1$s: maximum allowed image size, %2$s: size unit (KB or MB)
 #: app/Controllers/Common/Image_Max_Size.php:37
+#, php-format
 msgid "[ ThumbPress Alert ] Image exceeds the maximum allowed size of %1$s %2$s."
 msgstr ""
 
 #. translators: %1$s: maximum allowed image width in pixels, %2$s: maximum allowed image height in pixels
 #: app/Controllers/Common/Image_Max_Size.php:52
+#, php-format
 msgid "[ ThumbPress Alert ] Image exceeds the maximum allowed resolution of %1$sx%2$s pixels."
 msgstr ""
 
@@ -625,7 +723,7 @@ msgid "Upgrade to replace images"
 msgstr ""
 
 #: app/Controllers/Common/Media_Buttons.php:79
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Watermarking is a Pro feature"
 msgstr ""
 
@@ -634,8 +732,8 @@ msgid "Put your name or logo on this photo, or on your whole library. The origin
 msgstr ""
 
 #: app/Controllers/Common/Media_Buttons.php:81
-#: build/admin.js:56
-#: build/admin.js:92
+#: build/admin.js:58
+#: build/admin.js:97
 msgid "Upgrade to protect your images"
 msgstr ""
 
@@ -683,13 +781,14 @@ msgstr ""
 #: app/Controllers/Common/Media_Buttons.php:223
 #: build/admin.js:1
 #: build/admin.js:2
-#: build/admin.js:40
-#: build/admin.js:48
+#: build/admin.js:42
+#: build/admin.js:50
+#: build/admin.js:58
 msgid "Close"
 msgstr ""
 
 #: app/Controllers/Common/Social_Share.php:41
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Social Share Image"
 msgstr ""
 
@@ -723,34 +822,58 @@ msgstr ""
 msgid "Pinterest Image:"
 msgstr ""
 
-#: app/Controllers/Common/Thumbnails.php:72
-#: app/Controllers/Common/Thumbnails.php:76
-#: build/admin.js:58
-#: build/admin.js:92
+#. translators: %d: number of thumbnail files the image has now
+#: app/Controllers/Common/Thumbnails.php:87
+#, php-format
+msgid "This image's %d thumbnail file is deleted and rebuilt from your current sizes."
+msgid_plural "This image's %d thumbnail files are deleted and rebuilt from your current sizes."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: comma-separated list of image size names
+#: app/Controllers/Common/Thumbnails.php:93
+#: build/admin.js:96
+#, php-format,js-format
+msgid "Sizes turned off in Settings are deleted and not rebuilt: %s."
+msgstr ""
+
+#: app/Controllers/Common/Thumbnails.php:102
+#: app/Controllers/Common/Thumbnails.php:110
+#: build/admin.js:60
+#: build/admin.js:94
 msgid "Regenerate Thumbnails"
 msgstr ""
 
+#: app/Controllers/Common/Thumbnails.php:104
+#: build/admin.js:94
+msgid "Thumbnails will be deleted and rebuilt"
+msgstr ""
+
+#: app/Controllers/Common/Thumbnails.php:105
+#: build/admin.js:96
+msgid "Delete and regenerate"
+msgstr ""
+
+#: app/Controllers/Common/Thumbnails.php:106
+#: build/admin.js:58
+#: build/admin.js:94
+#: build/admin.js:96
+#: build/admin.js:97
+msgid "Cancel"
+msgstr ""
+
 #. translators: 1: estimated memory needed in MB, 2: memory the server has left in MB
-#: app/Controllers/Common/Thumbnails.php:166
+#: app/Controllers/Common/Thumbnails.php:201
+#, php-format
 msgid "This image is too large to regenerate with the memory the server has left: it needs about %1$d MB and only %2$d MB is available. Raise PHP memory_limit or free up server memory, then try again."
 msgstr ""
 
-#: app/Controllers/Common/Thumbnails.php:219
+#: app/Controllers/Common/Thumbnails.php:254
 msgid "This JPEG is incomplete: the file ends before its image data does. Thumbnails made from it would be cut off, so the existing ones were kept. Re-upload the original image."
 msgstr ""
 
 #: app/Helpers/Email.php:76
 msgid "Thumbpress. All rights reserved."
-msgstr ""
-
-#: build/admin.js:1
-#: build/admin.js:59
-msgid "Yearly"
-msgstr ""
-
-#: build/admin.js:1
-#: build/admin.js:59
-msgid "Lifetime"
 msgstr ""
 
 #: build/admin.js:1
@@ -770,15 +893,25 @@ msgid "Sec"
 msgstr ""
 
 #: build/admin.js:1
-msgid "Summer Sale Is Live!"
+msgid "Holiday Sale Is Live!"
 msgstr ""
 
 #: build/admin.js:1
-msgid "Save up to 48% on ThumbPress Pro during our Summer Sale. The discount is automatically applied at checkout—grab it before the offer ends!"
+msgid "BFCM Sale Is Live!"
 msgstr ""
 
 #: build/admin.js:1
-msgid "Apply Coupon:"
+msgid "Save up to 70% on ThumbPress Pro in our extended holiday sale. The discount is automatically applied at checkout—grab it before the offer ends!"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Save up to 70% on ThumbPress Pro during our Black Friday & Cyber Monday sale. The discount is automatically applied at checkout—grab it before the offer ends!"
+msgstr ""
+
+#. translators: %s: the last day of the sale, for example "Dec 10".
+#: build/admin.js:1
+#, js-format
+msgid "Offer ends %s"
 msgstr ""
 
 #: build/admin.js:1
@@ -786,19 +919,35 @@ msgid "Offer ends in:"
 msgstr ""
 
 #: build/admin.js:1
-msgid "Summer discount applied!"
+msgid "Holiday discount applied!"
 msgstr ""
 
 #: build/admin.js:1
-msgid "Your up-to-48% discount is auto-applied at checkout."
+msgid "BFCM discount applied!"
 msgstr ""
 
 #: build/admin.js:1
-msgid "Get 48% Off — View Pricing →"
+msgid "Your up-to-70% discount is auto-applied at checkout."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Get Up to 70% Off — View Pricing →"
 msgstr ""
 
 #: build/admin.js:1
 msgid "No thanks, I'll skip the discount"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Personal · 50% OFF"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Professional · 60% OFF"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Agency · 70% OFF"
 msgstr ""
 
 #: build/admin.js:1
@@ -810,7 +959,7 @@ msgid "As an existing user, we're giving you an exclusive 20% discount on ThumbP
 msgstr ""
 
 #: build/admin.js:1
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Copied!"
 msgstr ""
 
@@ -840,6 +989,7 @@ msgstr ""
 
 #. translators: %s: version, e.g. 6.9
 #: build/admin.js:2
+#, js-format
 msgid "New in ThumbPress %s"
 msgstr ""
 
@@ -848,8 +998,8 @@ msgid "Here is what changed since you last updated."
 msgstr ""
 
 #: build/admin.js:2
-#: build/admin.js:29
-#: build/admin.js:37
+#: build/admin.js:31
+#: build/admin.js:39
 msgid "PRO"
 msgstr ""
 
@@ -878,7 +1028,7 @@ msgid "Not really"
 msgstr ""
 
 #: build/admin.js:2
-#: build/admin.js:47
+#: build/admin.js:49
 msgid "Maybe later"
 msgstr ""
 
@@ -939,6 +1089,42 @@ msgid "We really appreciate it."
 msgstr ""
 
 #: build/admin.js:2
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: build/admin.js:2
+msgid "Install Now"
+msgstr ""
+
+#: build/admin.js:2
+msgid "Installing…"
+msgstr ""
+
+#: build/admin.js:2
+msgid "Activating…"
+msgstr ""
+
+#: build/admin.js:2
+msgid "Activate free"
+msgstr ""
+
+#: build/admin.js:2
+msgid "NiroHelp · From the ThumbPress team"
+msgstr ""
+
+#: build/admin.js:2
+msgid "Learn more"
+msgstr ""
+
+#: build/admin.js:2
+msgid "Installs from WordPress.org"
+msgstr ""
+
+#: build/admin.js:2
+msgid "Hide this button"
+msgstr ""
+
+#: build/admin.js:2
 msgid "Community"
 msgstr ""
 
@@ -951,8 +1137,12 @@ msgid "Docs"
 msgstr ""
 
 #: build/admin.js:2
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Activate License"
+msgstr ""
+
+#: build/admin.js:2
+msgid "Get Pro"
 msgstr ""
 
 #: build/admin.js:2
@@ -961,41 +1151,48 @@ msgstr ""
 
 #. translators: %s is a locale-formatted number.
 #: build/admin.js:4
+#, js-format
 msgid "%s%%"
 msgstr ""
 
 #. translators: %s is a formatted size; the value is negative because the files grew.
 #: build/admin.js:6
+#, js-format
 msgid "-%s"
 msgstr ""
 
 #. translators: %s is a locale-formatted number of bytes.
 #: build/admin.js:8
+#, js-format
 msgid "%s B"
 msgstr ""
 
 #. translators: %s is a locale-formatted number of kilobytes.
 #: build/admin.js:10
+#, js-format
 msgid "%s KB"
 msgstr ""
 
 #. translators: %s is a locale-formatted number of megabytes.
 #: build/admin.js:12
+#, js-format
 msgid "%s MB"
 msgstr ""
 
 #. translators: %s is a locale-formatted number of gigabytes.
 #: build/admin.js:14
+#, js-format
 msgid "%s GB"
 msgstr ""
 
 #. translators: %s is a locale-formatted number of terabytes.
 #: build/admin.js:16
+#, js-format
 msgid "%s TB"
 msgstr ""
 
 #: build/admin.js:16
-#: build/admin.js:18
+#: build/admin.js:20
 msgid "Library scan"
 msgstr ""
 
@@ -1004,2961 +1201,3087 @@ msgid "Scanning your library"
 msgstr ""
 
 #: build/admin.js:16
+msgid "Scan stopped"
+msgstr ""
+
+#: build/admin.js:16
 msgid "Library not scanned yet"
 msgstr ""
 
-#. translators: 1: images checked, 2: images in the library, 3: percent done.
 #: build/admin.js:17
+#, js-format
+msgid "%1$s of %2$s images · %3$s%% · keep this page open, this site is not running background tasks"
+msgstr ""
+
+#: build/admin.js:18
+#, js-format
 msgid "%1$s of %2$s images · %3$s%% · safe to leave this page"
 msgstr ""
 
+#: build/admin.js:19
+#, js-format
+msgid "It stopped before finishing. Running it again is quick for images it already read. Reason: %s"
+msgstr ""
+
 #. translators: %s: number of images in the library.
-#: build/admin.js:18
+#: build/admin.js:20
+#, js-format
 msgid "%s images found. Grades and counts need one pass over your library. Nothing is scanned until you ask."
 msgstr ""
 
-#: build/admin.js:18
+#: build/admin.js:20
 msgid "Cancel scan"
 msgstr ""
 
-#: build/admin.js:18
-#: build/admin.js:40
-#: build/admin.js:82
+#: build/admin.js:20
+#: build/admin.js:42
+#: build/admin.js:84
 msgid "Run scan"
 msgstr ""
 
-#: build/admin.js:18
-#: build/admin.js:79
+#: build/admin.js:20
+#: build/admin.js:81
 msgid "Scan progress"
 msgstr ""
 
 #. translators: 1: images indexed, 2: date of the scan.
-#: build/admin.js:19
+#: build/admin.js:21
+#, js-format
 msgid "Library scanned · %1$s images · %2$s"
 msgstr ""
 
 #. translators: %s: images indexed.
-#: build/admin.js:20
+#: build/admin.js:22
+#, js-format
 msgid "Library scanned · %s images"
 msgstr ""
 
-#: build/admin.js:20
+#: build/admin.js:22
+msgid "· checking which images are in use, keep this page open"
+msgstr ""
+
+#: build/admin.js:22
 msgid "Scan again"
 msgstr ""
 
-#: build/admin.js:20
+#: build/admin.js:22
 msgid "Not scanned yet"
 msgstr ""
 
-#: build/admin.js:20
+#: build/admin.js:22
 msgid "Heavy images, formats and lazy loading"
 msgstr ""
 
-#: build/admin.js:20
-#: build/admin.js:67
+#: build/admin.js:22
+#: build/admin.js:72
 msgid "over 1 MB"
 msgstr ""
 
-#: build/admin.js:20
+#: build/admin.js:22
 msgid "The main thing slowing your pages"
 msgstr ""
 
-#: build/admin.js:20
+#: build/admin.js:22
 msgid "Heavy images"
 msgstr ""
 
-#: build/admin.js:20
-#: build/admin.js:56
+#: build/admin.js:22
+#: build/admin.js:58
 msgid "None"
 msgstr ""
 
-#: build/admin.js:20
-#: build/admin.js:73
+#: build/admin.js:22
+#: build/admin.js:69
 msgid "No image is over 1 MB"
 msgstr ""
 
-#: build/admin.js:20
+#: build/admin.js:22
 msgid "not compressed"
 msgstr ""
 
-#: build/admin.js:20
+#: build/admin.js:22
 msgid "Compress them in one run"
 msgstr ""
 
-#: build/admin.js:20
-#: build/admin.js:67
+#: build/admin.js:22
+#: build/admin.js:72
 msgid "not WebP yet"
 msgstr ""
 
-#: build/admin.js:20
+#: build/admin.js:22
 msgid "Convert them in one click"
 msgstr ""
 
-#: build/admin.js:20
+#: build/admin.js:22
 msgid "Alt text, filenames and share images"
 msgstr ""
 
-#: build/admin.js:20
+#: build/admin.js:22
 msgid "no alt text"
 msgstr ""
 
-#: build/admin.js:20
+#: build/admin.js:22
 msgid "Google can’t read them. Add it in the Media Library"
 msgstr ""
 
-#: build/admin.js:20
+#: build/admin.js:22
 msgid "Alt text"
 msgstr ""
 
-#: build/admin.js:20
+#: build/admin.js:22
 msgid "Done"
 msgstr ""
 
-#: build/admin.js:20
+#: build/admin.js:22
 msgid "Every image has it"
 msgstr ""
 
-#: build/admin.js:20
+#: build/admin.js:22
 msgid "vague filename"
 msgid_plural "vague filenames"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin.js:20
+#: build/admin.js:22
 msgid "Like IMG_4021.jpg"
 msgstr ""
 
-#: build/admin.js:20
+#: build/admin.js:22
 msgid "Duplicates, unused files and extra sizes"
 msgstr ""
 
-#: build/admin.js:20
+#: build/admin.js:22
 msgid "duplicate"
 msgid_plural "duplicates"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: size of the repeat files, e.g. "212 MB".
-#: build/admin.js:21
+#: build/admin.js:23
+#, js-format
 msgid "%s of repeat files"
 msgstr ""
 
-#: build/admin.js:21
+#: build/admin.js:23
 msgid "unused"
 msgstr ""
 
-#: build/admin.js:21
+#: build/admin.js:23
 msgid "In no post or page"
 msgstr ""
 
-#: build/admin.js:21
+#: build/admin.js:23
 msgid "likely unused"
 msgstr ""
 
 #. translators: %s: size of the likely-unused files, e.g. "1.8 GB".
-#: build/admin.js:22
+#: build/admin.js:24
+#, js-format
 msgid "~%s in no post or page"
 msgstr ""
 
-#: build/admin.js:22
+#: build/admin.js:24
 msgid "size stopped"
 msgid_plural "sizes stopped"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin.js:22
+#: build/admin.js:24
 msgid "Stopped"
 msgstr ""
 
-#: build/admin.js:22
+#: build/admin.js:24
 msgid "No longer made on upload"
 msgstr ""
 
-#: build/admin.js:22
+#: build/admin.js:24
 msgid "size made per upload"
 msgid_plural "sizes made per upload"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin.js:22
+#: build/admin.js:24
 msgid "Turn off the ones your theme never shows"
 msgstr ""
 
-#: build/admin.js:22
+#: build/admin.js:24
 msgid "Library"
 msgstr ""
 
-#: build/admin.js:22
+#: build/admin.js:24
 msgid "Lean"
 msgstr ""
 
-#: build/admin.js:22
+#: build/admin.js:24
 msgid "No duplicates or unused files found"
 msgstr ""
 
-#: build/admin.js:22
+#: build/admin.js:24
 msgid "Hotlink"
 msgstr ""
 
-#: build/admin.js:22
+#: build/admin.js:24
 msgid "On"
 msgstr ""
 
-#: build/admin.js:22
+#: build/admin.js:24
 msgid "Others can’t embed your photos"
 msgstr ""
 
-#: build/admin.js:22
+#: build/admin.js:24
 msgid "Off · others can embed photos"
 msgstr ""
 
-#: build/admin.js:22
+#: build/admin.js:24
 msgid "Right-click"
 msgstr ""
 
-#: build/admin.js:22
+#: build/admin.js:24
 msgid "Visitors can’t save images"
 msgstr ""
 
-#: build/admin.js:22
+#: build/admin.js:24
 msgid "Off · visitors can save images"
 msgstr ""
 
-#: build/admin.js:22
+#: build/admin.js:24
 msgid "Your name is on new photos"
 msgstr ""
 
-#: build/admin.js:22
+#: build/admin.js:24
 msgid "Off · photos carry no mark"
 msgstr ""
 
-#: build/admin.js:22
+#: build/admin.js:24
 msgid "Put your name on every photo"
 msgstr ""
 
 #. translators: %s: number of images over 1 MB.
-#: build/admin.js:23
+#: build/admin.js:25
+#, js-format
 msgid "%s image is over 1 MB. That’s the main thing slowing your pages down."
 msgid_plural "%s images are over 1 MB. That’s the main thing slowing your pages down."
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of images with no alt text.
-#: build/admin.js:24
+#: build/admin.js:26
+#, js-format
 msgid "%s image has no alt text. Google can’t read it."
 msgid_plural "%s images have no alt text. Google can’t read them."
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: number of duplicate images, 2: size of the repeat files.
-#: build/admin.js:25
+#: build/admin.js:27
+#, js-format
 msgid "%1$s duplicate images are taking up %2$s."
 msgstr ""
 
 #. translators: %s: number of images not in WebP.
-#: build/admin.js:26
+#: build/admin.js:28
+#, js-format
 msgid "%s images are not in WebP yet. Convert them in one click."
 msgstr ""
 
-#: build/admin.js:26
+#: build/admin.js:28
 msgid "Your library is in good shape."
 msgstr ""
 
-#: build/admin.js:26
+#: build/admin.js:28
 msgid "Today"
 msgstr ""
 
-#: build/admin.js:26
-#: build/admin.js:27
+#: build/admin.js:28
+#: build/admin.js:29
 msgid "Media Health"
 msgstr ""
 
 #. translators: %s: grade letter.
-#: build/admin.js:27
 #: build/admin.js:29
-#: build/admin.js:68
+#: build/admin.js:31
+#: build/admin.js:73
+#, js-format
 msgid "Grade %s"
 msgstr ""
 
-#: build/admin.js:27
-#: build/admin.js:69
+#: build/admin.js:29
+#: build/admin.js:74
 msgid "Partial data"
 msgstr ""
 
 #. translators: 1: grade letter, 2: score out of 100.
-#: build/admin.js:28
+#: build/admin.js:30
+#, js-format
 msgid "Grade %1$s, %2$s out of 100"
 msgstr ""
 
-#: build/admin.js:29
+#: build/admin.js:31
 msgid "Activate"
 msgstr ""
 
-#: build/admin.js:29
+#: build/admin.js:31
 msgid "See what Pro includes"
 msgstr ""
 
-#: build/admin.js:29
+#: build/admin.js:31
 msgid "Estimated from a scan of your posts, pages and settings. Some page builders hide their images from it."
 msgstr ""
 
-#: build/admin.js:29
-#: build/admin.js:65
-#: build/admin.js:72
+#: build/admin.js:31
+#: build/admin.js:67
+#: build/admin.js:77
 msgid "Estimate"
 msgstr ""
 
-#: build/admin.js:29
+#: build/admin.js:31
 msgid "Free fix"
 msgstr ""
 
-#: build/admin.js:29
+#: build/admin.js:31
 msgid "Activate license to compress"
 msgstr ""
 
-#: build/admin.js:29
+#: build/admin.js:31
 msgid "Compress all with Pro"
 msgstr ""
 
-#: build/admin.js:29
+#: build/admin.js:31
 msgid "Pro would save you"
 msgstr ""
 
 #. translators: %s: size saved, e.g. "2.1 GB".
 #. translators: %s: size saved, measured on the site's own photos, e.g. "1.2 GB".
-#: build/admin.js:30
-#: build/admin.js:58
+#: build/admin.js:32
+#: build/admin.js:60
+#, js-format
 msgid "~%s smaller"
 msgstr ""
 
 #. translators: %s: how much smaller, e.g. "35%".
 #. translators: %s: percentage, e.g. "35%".
-#: build/admin.js:31
-#: build/admin.js:43
+#: build/admin.js:33
+#: build/admin.js:45
+#, js-format
 msgid "%s smaller"
 msgstr ""
 
 #. translators: %s: number of images the estimate covers.
-#: build/admin.js:32
+#: build/admin.js:34
+#, js-format
 msgid "across your %s images"
 msgstr ""
 
-#: build/admin.js:32
+#: build/admin.js:34
 msgid "Assumes about 2.5 MB of images on a page and a 9 Mbps connection. Only the percentage is measured on your site."
 msgstr ""
 
 #. translators: %s: seconds saved, e.g. "1.4".
-#: build/admin.js:33
+#: build/admin.js:35
+#, js-format
 msgid "and ~%s s faster image load"
 msgstr ""
 
 #. translators: 1: number of images tested, 2: percentage saved on average.
-#: build/admin.js:34
+#: build/admin.js:36
+#, js-format
 msgid "We tested %1$s of your images at Pro’s default quality: %2$s smaller on average."
 msgstr ""
 
-#: build/admin.js:34
+#: build/admin.js:36
 msgid "We compressed copies of your images. Nothing in your library changed."
 msgstr ""
 
 #. translators: %s: date the check ran.
-#: build/admin.js:35
+#: build/admin.js:37
+#, js-format
 msgid "Checked %s."
 msgstr ""
 
-#: build/admin.js:35
+#: build/admin.js:37
 msgid "Testing copies of your images. Your library is not changed."
 msgstr ""
 
-#: build/admin.js:35
+#: build/admin.js:37
 msgid "Find out how much smaller your images could be. We test copies of a few of them, so nothing in your library changes."
 msgstr ""
 
 #. translators: 1: date the count started, 2: size, e.g. "412 MB".
-#: build/admin.js:36
+#: build/admin.js:38
+#, js-format
 msgid "Since %1$s, %2$s more than needed landed on your server. It grows with every upload."
 msgstr ""
 
 #. translators: 1: discount percent, 2: coupon code, 3: date and time the offer ends.
-#: build/admin.js:37
+#: build/admin.js:39
+#, js-format
 msgid "Checkup offer: %1$s%% off with code %2$s · ends %3$s"
 msgstr ""
 
-#: build/admin.js:37
+#: build/admin.js:39
 msgid "Check my images"
 msgstr ""
 
-#: build/admin.js:37
-#: build/admin.js:53
+#: build/admin.js:39
+#: build/admin.js:55
 msgid "Try Pro risk-free for 30 days"
 msgstr ""
 
-#: build/admin.js:37
+#: build/admin.js:39
 msgid "See the samples"
 msgstr ""
 
-#: build/admin.js:37
+#: build/admin.js:39
 msgid "Check again"
 msgstr ""
 
-#: build/admin.js:37
+#: build/admin.js:39
 msgid "Saved by Pro"
 msgstr ""
 
-#: build/admin.js:37
+#: build/admin.js:39
 msgid "Net space freed so far by compression, conversion and cleanup."
 msgstr ""
 
 #. translators: %s is the number of files.
-#: build/admin.js:40
+#: build/admin.js:42
+#, js-format
 msgid "%s file got larger and is counted in this total."
 msgid_plural "%s files got larger and are counted in this total."
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin.js:40
+#: build/admin.js:42
 msgid "Activity"
 msgstr ""
 
-#: build/admin.js:40
+#: build/admin.js:42
 msgid "Uploads and scans will show up here."
 msgstr ""
 
-#: build/admin.js:40
+#: build/admin.js:42
 msgid "Quick actions"
 msgstr ""
 
-#: build/admin.js:40
+#: build/admin.js:42
 msgid "Regenerate thumbnails"
 msgstr ""
 
-#: build/admin.js:40
+#: build/admin.js:42
 msgid "Make your images"
 msgstr ""
 
-#: build/admin.js:40
+#: build/admin.js:42
 msgid "You can save"
 msgstr ""
 
 #. translators: %s: estimated size saved, e.g. "640 MB".
-#: build/admin.js:41
+#: build/admin.js:43
+#, js-format
 msgid "~%s"
 msgstr ""
 
-#: build/admin.js:41
+#: build/admin.js:43
 msgid "smaller with ThumbPress Pro, plus every thumbnail and new upload"
 msgstr ""
 
 #. translators: %s: number of images.
-#: build/admin.js:42
+#: build/admin.js:44
+#, js-format
 msgid "across your %s images with ThumbPress Pro"
 msgstr ""
 
 #. translators: %s: number of health score points.
-#: build/admin.js:44
+#: build/admin.js:46
+#, js-format
 msgid "+%s health score"
 msgstr ""
 
-#: build/admin.js:44
-#: build/admin.js:65
+#: build/admin.js:46
+#: build/admin.js:67
 msgid "Before"
 msgstr ""
 
-#: build/admin.js:44
-#: build/admin.js:65
+#: build/admin.js:46
+#: build/admin.js:67
 msgid "After"
 msgstr ""
 
-#: build/admin.js:44
+#: build/admin.js:46
 msgid "Saved"
 msgstr ""
 
 #. translators: %s: percentage, e.g. "65%".
-#: build/admin.js:45
-#: build/admin.js:46
+#: build/admin.js:47
+#: build/admin.js:48
+#, js-format
 msgid "−%s"
 msgstr ""
 
 #. translators: %s: number of images tested.
-#: build/admin.js:47
+#: build/admin.js:49
+#, js-format
 msgid "Estimate from %s of your images."
 msgstr ""
 
-#: build/admin.js:47
+#: build/admin.js:49
 msgid "Convert new uploads to WebP"
 msgstr ""
 
-#: build/admin.js:47
+#: build/admin.js:49
 msgid "Every new image is converted as it arrives, and its original files are deleted. This can't be undone, so back up your uploads first."
 msgstr ""
 
-#: build/admin.js:47
+#: build/admin.js:49
 msgid "Turn on lazy loading"
 msgstr ""
 
-#: build/admin.js:47
+#: build/admin.js:49
 msgid "Images load as visitors scroll to them."
 msgstr ""
 
-#: build/admin.js:47
+#: build/admin.js:49
 msgid "Stop other sites embedding your images"
 msgstr ""
 
-#: build/admin.js:47
+#: build/admin.js:49
 msgid "Adds rules to your server config. Sites that embed your images will stop showing them."
 msgstr ""
 
-#: build/admin.js:47
+#: build/admin.js:49
 msgid "Block right-click on images"
 msgstr ""
 
-#: build/admin.js:47
+#: build/admin.js:49
 msgid "A light deterrent only. Some visitors find it annoying."
 msgstr ""
 
-#: build/admin.js:47
+#: build/admin.js:49
 msgid "heavy image to compress"
 msgid_plural "heavy images to compress"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin.js:47
+#: build/admin.js:49
 msgid "Over 1 MB each. The main thing slowing your pages."
 msgstr ""
 
-#: build/admin.js:47
+#: build/admin.js:49
 msgid "image not compressed"
 msgid_plural "images not compressed"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin.js:47
+#: build/admin.js:49
 msgid "Compress them all in one run."
 msgstr ""
 
-#: build/admin.js:47
+#: build/admin.js:49
 msgid "image with no alt text"
 msgid_plural "images with no alt text"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin.js:47
+#: build/admin.js:49
 msgid "Google can’t read them."
 msgstr ""
 
-#: build/admin.js:47
+#: build/admin.js:49
 msgid "duplicate image to merge"
 msgid_plural "duplicate images to merge"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: size of the repeat files.
-#: build/admin.js:48
+#: build/admin.js:50
+#, js-format
 msgid "%s of repeat files."
 msgstr ""
 
-#: build/admin.js:48
+#: build/admin.js:50
 msgid "unused image to review"
 msgid_plural "unused images to review"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin.js:48
+#: build/admin.js:50
 msgid "likely unused image to review"
 msgid_plural "likely unused images to review"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin.js:48
+#: build/admin.js:50
 msgid "Nothing is removed until you confirm."
 msgstr ""
 
-#: build/admin.js:48
-#: build/admin.js:85
+#: build/admin.js:50
+#: build/admin.js:87
 msgid "Fix everything"
 msgstr ""
 
-#: build/admin.js:48
+#: build/admin.js:50
 msgid "Nothing changes until you apply it. Your images are not touched by the settings below."
 msgstr ""
 
 #. translators: %s: grade letter.
-#: build/admin.js:49
+#: build/admin.js:51
+#, js-format
 msgid "Grade %s now"
 msgstr ""
 
 #. translators: %s: grade letter.
-#: build/admin.js:50
+#: build/admin.js:52
+#, js-format
 msgid "Grade %s with Pro"
 msgstr ""
 
 #. translators: 1: score now, 2: score with Pro.
-#: build/admin.js:51
+#: build/admin.js:53
+#, js-format
 msgid "From %1$s to about %2$s with Pro"
 msgstr ""
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Estimate from the health score’s own weights, if every open item below were fixed."
 msgstr ""
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Fix now, free"
 msgstr ""
 
-#: build/admin.js:51
-#: build/admin.js:77
+#: build/admin.js:53
+#: build/admin.js:79
 msgid "Reading your settings…"
 msgstr ""
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Turned on now."
 msgstr ""
 
-#: build/admin.js:51
+#: build/admin.js:53
 msgid "Already on."
 msgstr ""
 
 #. translators: %s: number of images not in WebP.
-#: build/admin.js:52
+#: build/admin.js:54
+#, js-format
 msgid "Convert %s existing images to WebP"
 msgstr ""
 
-#: build/admin.js:52
+#: build/admin.js:54
 msgid "Runs from its own page, in the background if you like."
 msgstr ""
 
-#: build/admin.js:52
+#: build/admin.js:54
 msgid "Choose which thumbnail sizes to stop making"
 msgstr ""
 
-#: build/admin.js:52
+#: build/admin.js:54
 msgid "Only you know which sizes your theme uses, so this stays a choice."
 msgstr ""
 
 #. translators: %s: number of settings applied.
-#: build/admin.js:53
+#: build/admin.js:55
+#, js-format
 msgid "Done. %s setting is on."
 msgid_plural "Done. %s settings are on."
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin.js:53
+#: build/admin.js:55
 msgid "Also on this site"
 msgstr ""
 
-#: build/admin.js:53
+#: build/admin.js:55
 msgid "Pro would also"
 msgstr ""
 
-#: build/admin.js:53
+#: build/admin.js:55
 msgid "See what Pro does"
 msgstr ""
 
-#: build/admin.js:53
+#: build/admin.js:55
 msgid "Some settings could not be turned on."
 msgstr ""
 
-#: build/admin.js:53
-#: build/admin.js:78
+#: build/admin.js:55
+#: build/admin.js:80
 msgid "Could not save. Nothing was changed."
 msgstr ""
 
 #. translators: %s: number of free fixes ticked.
-#: build/admin.js:54
+#: build/admin.js:56
+#, js-format
 msgid "Apply %s free fix"
 msgid_plural "Apply %s free fixes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin.js:54
+#: build/admin.js:56
 msgid "Apply free fixes"
 msgstr ""
 
-#: build/admin.js:54
+#: build/admin.js:56
 msgid "In progress"
 msgstr ""
 
-#: build/admin.js:54
+#: build/admin.js:56
 msgid "You started the checkup but did not finish it. It takes about a minute."
 msgstr ""
 
-#: build/admin.js:54
+#: build/admin.js:56
 msgid "Your images now get a health grade. Take the 60-second checkup to see yours."
 msgstr ""
 
-#: build/admin.js:54
+#: build/admin.js:56
 msgid "Finish checkup"
 msgstr ""
 
-#: build/admin.js:54
+#: build/admin.js:56
 msgid "Check my site"
 msgstr ""
 
-#: build/admin.js:54
+#: build/admin.js:56
 msgid "Checkup done."
 msgstr ""
 
 #. translators: %s: number of free settings switched on.
-#: build/admin.js:55
+#: build/admin.js:57
+#, js-format
 msgid "%s free setting is on for new uploads."
 msgid_plural "%s free settings are on for new uploads."
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin.js:55
-#: build/admin.js:60
+#: build/admin.js:57
+#: build/admin.js:62
 msgid "Your free settings were already on."
 msgstr ""
 
 #. translators: 1: number of the image being tested, 2: number of images the check tests.
-#: build/admin.js:56
+#: build/admin.js:58
+#, js-format
 msgid "Testing image %1$s of %2$s…"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Starting…"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "The check could not finish. Try again."
 msgstr ""
 
-#: build/admin.js:56
-msgid "Original files will be deleted"
-msgstr ""
-
-#: build/admin.js:56
-msgid "Each image is replaced by its converted copy, and the original files, including every thumbnail size, are deleted. This can't be undone. Back up your uploads folder before you continue."
-msgstr ""
-
-#: build/admin.js:56
-#: build/admin.js:92
-msgid "Cancel"
-msgstr ""
-
-#: build/admin.js:56
-msgid "The original files are deleted after conversion. This can't be undone, so back up your uploads first."
-msgstr ""
-
-#: build/admin.js:56
 #: build/admin.js:58
+#: build/admin.js:60
 msgid "Image Editor"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Enhance images with filters and adjustments to showcase their best versions."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "The built-in Image Editor is a Pro feature"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Leaving WordPress just to crop an image breaks your whole workflow. Edit, resize, and re-optimize everything without switching tools."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Upgrade to edit images in WordPress"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Replace Images With New Version"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Upload new versions of images and replace the old ones without any issues."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Replacing Image is a Pro feature"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Outdated images live on more pages than you think. Swap in a new version once, and every page updates instantly."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Upgrade to replace images seamlessly"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Disable Right Click on Image"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Prevent visitors from downloading your images by turning off the right-click option on your website."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Image Size Limit"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Set a limit for maximum image upload size."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "120"
 msgstr ""
 
-#: build/admin.js:56
-#: build/admin.js:92
+#: build/admin.js:58
+#: build/admin.js:96
 msgid "KB"
 msgstr ""
 
-#: build/admin.js:56
-#: build/admin.js:92
+#: build/admin.js:58
+#: build/admin.js:96
 msgid "MB"
 msgstr ""
 
 #. translators: %s is the server upload size limit.
-#: build/admin.js:56
+#: build/admin.js:58
+#, js-format
 msgid "Server limit: %s"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Image Dimension Limit"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Set a limit for maximum image upload dimensions (in pixels)."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Height"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Width"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Lazy load"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Load images only when they enter the user's viewport, improving page speed and reducing bandwidth usage."
 msgstr ""
 
-#: build/admin.js:56
 #: build/admin.js:58
+#: build/admin.js:60
 msgid "Hotlink Protection"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Block other websites from embedding your images directly, preventing bandwidth theft from external hotlinking."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
+msgid "Your server does not read .htaccess files, so this setting cannot block other sites here. Ask your host to add hotlink rules to the server configuration."
+msgstr ""
+
+#: build/admin.js:58
 msgid "Auto Set Featured Image"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Automatically use the first image in post content as the featured image if none is set."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Scan your library again and see your image grade. Nothing changes until you say so."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Run checkup again"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Settings reset successfully."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Reset Options"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Failed to save settings."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Save Changes"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "No thumbnail sizes found."
 msgstr ""
 
 #. translators: %1$s is the size name, %2$s is the width, %3$s is the height.
-#: build/admin.js:56
+#: build/admin.js:58
+#, js-format
 msgid "%1$s (%2$s×%3$s)"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Enabled - This size will be generated for new uploads."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Disabled - This size will not be generated for new uploads."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "This is the original image size and cannot be disabled."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "This version of ThumbPress Pro cannot save these settings yet. Update ThumbPress Pro to the latest version."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Compression on upload is a Pro feature"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Compress every new image as it is uploaded, so heavy files never reach your library. Set it once and it runs on every upload."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Upgrade to compress on upload"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Choosing the compression level is a Pro feature"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Decide how far each image is compressed, trading file size against quality, and use it for every image Pro compresses."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Upgrade to set the compression level"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Single Image Compress is a Pro feature"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Add an Optimize button to each image in your Media Library and compress one image at a time, without running a bulk job."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Upgrade to compress single images"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Changing compression settings is a Pro feature"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Unlock Pro to save these settings and apply them to every upload and every bulk run."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Upgrade to save these settings"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Compress during upload"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Enable compression during upload to reduce file size and improve speed."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
+#: build/admin.js:96
 msgid "Compression Percentage"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "A measure of how much a file's size is reduced after compression."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Single Image Compress"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Show the Optimize button on individual media attachments."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Prevent Duplicate Upload"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Block uploading images that already exist in your media library"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Preventing duplicate uploads is a Pro feature"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Stop an image that is already in your media library from being uploaded again, so duplicates never pile up."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Upgrade to block duplicate uploads"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Convert during upload"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Automatically convert images to WebP when they are uploaded."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Single image conversion"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Convert individual images to WebP directly from the media library."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
+#: build/admin.js:97
+msgid "Each image is replaced by its converted copy, including every thumbnail size. This can't be undone. Back up your uploads folder before you continue."
+msgstr ""
+
+#: build/admin.js:58
 msgid "I understand, turn on"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Automatically convert images to AVIF when they are uploaded."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Convert individual images to AVIF directly from the media library."
 msgstr ""
 
-#: build/admin.js:56
-#: build/admin.js:92
+#: build/admin.js:58
+#: build/admin.js:97
 msgid "Auto-offload new uploads"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Automatically upload newly added images to the CDN."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Keep local copy"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "When off, the local file is deleted after upload to free disk space. The CDN copy stays."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Rewrite URLs in srcset"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Replace srcset attributes so responsive images load from the CDN too."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Rewrite WooCommerce product images"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Product, variation, and gallery images served from CDN."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Fallback to local on CDN error"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "If the CDN is unreachable, serve images from your server instead of breaking the page."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Lazy load CDN images"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Apply native lazy loading to images served from the CDN."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Exclude file types"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Comma-separated extensions that should never offload."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Exclude image sizes"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "WordPress image sizes to skip. Useful if you want originals on CDN but keep thumbs local."
 msgstr ""
 
-#: build/admin.js:56
-#: build/admin.js:92
+#: build/admin.js:58
+#: build/admin.js:97
 msgid "CDN Offloading is a Pro feature"
 msgstr ""
 
-#: build/admin.js:56
 #: build/admin.js:58
-#: build/admin.js:92
+#: build/admin.js:60
+#: build/admin.js:97
 msgid "Serve your images from a global edge network instead of a single server. Pages load faster for visitors everywhere, with zero setup required."
 msgstr ""
 
-#: build/admin.js:56
-#: build/admin.js:92
+#: build/admin.js:58
+#: build/admin.js:97
 msgid "Upgrade to enable CDN"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Choose a logo to see it on the image."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Type some text to see it on the image."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "The preview could not be created."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Full size (or scaled)"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Large"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Medium Large"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Medium"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Thumbnail"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Enable watermark"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Stamp your name or logo on your images so they stay yours when they are copied."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Watermark new uploads"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Mark every image as it is uploaded. The untouched original is kept so you can undo it."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Type"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Write text over your images, or place a logo."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Text"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Logo image"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Latin, Greek and Cyrillic letters are supported."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Font"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Bold reads best over busy photos."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Sans, bold"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Sans, regular"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Colour"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "White suits most photos; choose a darker shade for light images."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Shadow"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "A soft outline so the text stays readable on light and dark photos."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Logo"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "PNG with a transparent background works best."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Choose watermark logo"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Change"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Choose logo"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Remove"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Position"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Where the mark sits, or repeat it across the whole image."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Tile"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Size"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Width of the mark as a share of the image width."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Opacity"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "How see-through the mark is. Lower values are subtler."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Margin"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Distance from the edge, or the gap between tiles."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Rotation"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Tilt the mark from -90° to 90°; positive values turn it counter-clockwise. An angled mark is harder to crop out."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Image sizes to mark"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Small thumbnails are usually better left clean."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Image types"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "GIF and AVIF are never marked."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Skip small images"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Images narrower or shorter than this are left alone."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Drawing…"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Preview"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "This version of ThumbPress Pro cannot save a watermark yet. Update ThumbPress Pro to the latest version."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Preview on your most recent image. Nothing has been changed. Approximate: Pro draws the real watermark on your server."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Preview on a sample image. Nothing has been changed. Approximate: Pro draws the real watermark on your server."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Saving a watermark is a Pro feature"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "You have seen how it looks. Unlock Pro to save these settings, watermark every new upload automatically, and apply it to your whole library in one run. The original is always kept, so you can undo it any time."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Facebook"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Generate optimized share images for Facebook posts"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "LinkedIn"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Create professional share images for LinkedIn"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Twitter"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Optimize share images for Twitter cards"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Pinterest"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Generate Pinterest-optimized pin images"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Enabled"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Disabled"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Failed to load debug info."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "No data."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "System"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "WordPress"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "PHP"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "MySQL"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Server"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "PHP Memory Limit"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "WP Memory Limit"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Max Execution Time"
 msgstr ""
 
 #. translators: %s is the maximum execution time in seconds.
-#: build/admin.js:56
+#: build/admin.js:58
+#, js-format
 msgid "%ss"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Upload Max Filesize"
 msgstr ""
 
-#: build/admin.js:56
-#: build/admin.js:92
+#: build/admin.js:58
+#: build/admin.js:94
+#: build/admin.js:97
 msgid "Total Images"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "WordPress Config"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "WP_DEBUG"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "WP_DEBUG_DISPLAY"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "WP_DEBUG_LOG"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Version"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Pro Plugin"
 msgstr ""
 
 #. translators: %s is a version number.
-#: build/admin.js:56
+#: build/admin.js:58
+#, js-format
 msgid "v%s"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "License Status"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Lazy Load"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Right-Click Disable"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "WebP on Upload"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "AVIF on Upload"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Max Image Size"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Max Image Dimensions"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Disabled Sizes"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Active Theme"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Name"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Parent Theme"
 msgstr ""
 
 #. translators: %1$s is the parent theme name, %2$s is its version.
-#: build/admin.js:56
+#: build/admin.js:58
+#, js-format
 msgid "%1$s v%2$s"
 msgstr ""
 
 #. translators: %d is the number of active plugins.
-#: build/admin.js:56
+#: build/admin.js:58
+#, js-format
 msgid "Active Plugin (%d)"
 msgid_plural "Active Plugins (%d)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Black Friday Cyber Monday offer"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Up to"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "70% OFF"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "BFCM 2026"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Lowest price of the year on ThumbPress Pro."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "See BFCM pricing"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Dismiss offer"
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Your Media Library is Silently Slowing Down Your Site."
 msgstr ""
 
-#: build/admin.js:56
+#: build/admin.js:58
 msgid "Unused images, oversized files, and missing optimization pile up with every upload. Pro finds them all and fixes them — without touching a single file manually."
 msgstr ""
 
 #. translators: %s is the starting yearly price, e.g. $59.
-#: build/admin.js:57
+#: build/admin.js:59
+#, js-format
 msgid "Plans start from %s/year."
 msgstr ""
 
-#: build/admin.js:57
+#: build/admin.js:59
 msgid "ThumbPress modules"
 msgstr ""
 
 #. translators: %s: number of images.
-#: build/admin.js:58
+#: build/admin.js:60
+#, js-format
 msgid "%s image"
 msgid_plural "%s images"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: e.g. "4 images".
-#: build/admin.js:58
+#: build/admin.js:60
+#, js-format
 msgid "%s over 1 MB"
 msgstr ""
 
 #. translators: 1: e.g. "331 images", 2: their size, e.g. "36 MB".
-#: build/admin.js:58
+#: build/admin.js:60
+#, js-format
 msgid "~%1$s, %2$s"
 msgstr ""
 
 #. translators: %s: e.g. "278 images".
-#: build/admin.js:58
+#: build/admin.js:60
+#, js-format
 msgid "%s to compress"
 msgstr ""
 
 #. translators: %s: e.g. "334 images".
-#: build/admin.js:58
+#: build/admin.js:60
+#, js-format
 msgid "%s not in AVIF"
 msgstr ""
 
 #. translators: 1: e.g. "4 images", 2: their size, e.g. "182 KB".
-#: build/admin.js:58
+#: build/admin.js:60
+#, js-format
 msgid "%1$s, %2$s"
 msgstr ""
 
 #. translators: %s: size of the media library, e.g. "37 MB".
-#: build/admin.js:58
+#: build/admin.js:60
+#, js-format
 msgid "%s to offload"
 msgstr ""
 
 #. translators: %s: e.g. "334 images".
-#: build/admin.js:58
+#: build/admin.js:60
+#, js-format
 msgid "%s unprotected"
 msgstr ""
 
-#: build/admin.js:58
+#: build/admin.js:60
 msgid "What Pro Fixes Today"
 msgstr ""
 
-#: build/admin.js:58
+#: build/admin.js:60
 msgid "Every Pro feature is designed to solve a specific real problem. Here's what exactly an upgrade unlocks."
 msgstr ""
 
-#: build/admin.js:58
+#: build/admin.js:60
 msgid "Watermark Images"
 msgstr ""
 
-#: build/admin.js:58
+#: build/admin.js:60
 msgid "Put your name or logo on every photo, as it is uploaded or across your whole library. The original is always kept, so you can undo it anytime."
 msgstr ""
 
-#: build/admin.js:58
+#: build/admin.js:60
 msgid "Protect Now"
 msgstr ""
 
-#: build/admin.js:58
-#: build/admin.js:92
+#: build/admin.js:60
+#: build/admin.js:96
 msgid "Detect Large Images"
 msgstr ""
 
-#: build/admin.js:58
+#: build/admin.js:60
 msgid "Scan your media library and find oversized images instantly. See exactly which files are bloating your pages and fix them before they cost you rankings."
 msgstr ""
 
-#: build/admin.js:58
-#: build/admin.js:92
+#: build/admin.js:60
+#: build/admin.js:96
 msgid "Detect Now"
 msgstr ""
 
-#: build/admin.js:58
+#: build/admin.js:60
 msgid "Delete Unused Images"
 msgstr ""
 
-#: build/admin.js:58
+#: build/admin.js:60
 msgid "Scan your media library and find unused images instantly. See exactly which files are taking up space and delete them to reclaim server space."
 msgstr ""
 
-#: build/admin.js:58
+#: build/admin.js:60
 msgid "Delete Now"
 msgstr ""
 
-#: build/admin.js:58
+#: build/admin.js:60
 msgid "Compress Large Images"
 msgstr ""
 
-#: build/admin.js:58
+#: build/admin.js:60
 msgid "Large images are costing you speed. Optimize them without visible loss and deliver a faster, smoother browsing experience."
 msgstr ""
 
-#: build/admin.js:58
-#: build/admin.js:92
+#: build/admin.js:60
+#: build/admin.js:97
 msgid "Compress Now"
 msgstr ""
 
-#: build/admin.js:58
+#: build/admin.js:60
 msgid "Bulk Convert to AVIF"
 msgstr ""
 
-#: build/admin.js:58
+#: build/admin.js:60
 msgid "Your images shouldn't be stuck in the past. Convert them all to AVIF - the format the modern web is built on - in a single click."
 msgstr ""
 
-#: build/admin.js:58
-#: build/admin.js:92
+#: build/admin.js:60
+#: build/admin.js:97
 msgid "Convert Now"
 msgstr ""
 
-#: build/admin.js:58
+#: build/admin.js:60
 msgid "Merge Duplicate Images"
 msgstr ""
 
-#: build/admin.js:58
+#: build/admin.js:60
 msgid "Find images that have been uploaded more than once. Clean up the clutter and stop wasting space on files you already have."
 msgstr ""
 
-#: build/admin.js:58
+#: build/admin.js:60
 msgid "Merge Now"
 msgstr ""
 
-#: build/admin.js:58
+#: build/admin.js:60
 msgid "CDN Offloading"
 msgstr ""
 
-#: build/admin.js:58
+#: build/admin.js:60
 msgid "Enable Now"
 msgstr ""
 
-#: build/admin.js:58
+#: build/admin.js:60
 msgid "IMAGE CONTROL"
 msgstr ""
 
-#: build/admin.js:58
+#: build/admin.js:60
 msgid "Disable Thumbnails"
 msgstr ""
 
-#: build/admin.js:58
+#: build/admin.js:60
 msgid "Set Image Upload Limit"
 msgstr ""
 
-#: build/admin.js:58
+#: build/admin.js:60
 msgid "Auto-Set Featured Image"
 msgstr ""
 
-#: build/admin.js:58
+#: build/admin.js:60
 msgid "STORAGE & CLEANUP"
 msgstr ""
 
-#: build/admin.js:58
+#: build/admin.js:60
 msgid "Find Unused Images"
 msgstr ""
 
-#: build/admin.js:58
+#: build/admin.js:60
 msgid "Find Duplicate Images"
 msgstr ""
 
-#: build/admin.js:58
+#: build/admin.js:60
 msgid "Prevent Duplicate Uploads"
 msgstr ""
 
-#: build/admin.js:58
+#: build/admin.js:60
 msgid "Trash & Recover"
 msgstr ""
 
-#: build/admin.js:58
+#: build/admin.js:60
 msgid "MEDIA MANAGEMENT"
 msgstr ""
 
-#: build/admin.js:58
+#: build/admin.js:60
 msgid "Replace Images"
 msgstr ""
 
-#: build/admin.js:58
+#: build/admin.js:60
 msgid "Social Media Thumbnails"
 msgstr ""
 
-#: build/admin.js:58
+#: build/admin.js:60
 msgid "Future uploads only"
 msgstr ""
 
-#: build/admin.js:58
+#: build/admin.js:60
 msgid "Fully unlocked"
 msgstr ""
 
-#: build/admin.js:58
+#: build/admin.js:60
 msgid "Not Included"
 msgstr ""
 
-#: build/admin.js:58
+#: build/admin.js:60
 msgid "Included. <a href=\"https://thumbpress.co/features/image-cdn\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color: #40189d; text-decoration: underline;\">See Details</a>"
 msgstr ""
 
-#: build/admin.js:58
+#: build/admin.js:60
 msgid "Lazy Load Images"
 msgstr ""
 
-#: build/admin.js:58
+#: build/admin.js:60
 msgid "Disable Right-Click"
 msgstr ""
 
-#: build/admin.js:58
+#: build/admin.js:60
 msgid "Free vs. Pro Side by Side"
 msgstr ""
 
-#: build/admin.js:58
+#: build/admin.js:60
 msgid "See a clear comparison between your current version and the Pro version you're about to get."
 msgstr ""
 
-#: build/admin.js:58
+#: build/admin.js:60
 msgid "Features"
 msgstr ""
 
-#: build/admin.js:58
+#: build/admin.js:60
 msgid "Free"
 msgstr ""
 
 #. translators: %d is the discount percentage.
-#: build/admin.js:59
+#: build/admin.js:61
+#, js-format
 msgid "%d%% OFF"
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "/ Year"
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "/ Lifetime"
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "CDN Space"
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "All Pro Features Included"
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "Get Now"
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "Personal"
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "1 Site"
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "1 Year Support"
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "Professional"
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "5 Sites"
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "Agency"
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "Unlimited Sites"
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "Lifetime Support"
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "ThumbPress Pro Pricing"
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "Every plan includes the full set of Pro features. Just pick how many sites you need to cover."
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
+msgid "Yearly"
+msgstr ""
+
+#: build/admin.js:61
+msgid "Lifetime"
+msgstr ""
+
+#: build/admin.js:61
 msgid "30-day money back guarantee"
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "Access future features for the subscription period"
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "reviewer"
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "This saved me money when I realised I was about to exceed my host’s image allowance, enabling me to wipe out excess duplicate images."
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "At the moment I’m using it to resize my pictures, I see a lot of things to use in the future to keep the site smaller then it was. So far it’s working fine and the one question I had was answered right away!! Keep up the good work!!!"
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "This plugin is extremely useful, and a must for sites with a lot of images. I had a problem with activation of the Pro version, and the support team resolved the issue quickly and without fuss."
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "Trusted by 30,000+ WordPress Users Just Like You"
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "What image formats does ThumbPress convert?"
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "Free version converts images to WebP (25-35% smaller files) and single images to AVIF. Pro adds bulk AVIF conversion (50% smaller than WebP) plus intelligent compression for all formats. Both reduce file size without visible quality loss, dramatically improving site speed and lowering bandwidth costs."
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "How much can I save on storage and bandwidth?"
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "Most sites save 30-60% of image storage. WebP reduces files by 25-35%, AVIF by 50% more than WebP. Smaller images also cut bandwidth costs and improve Core Web Vitals scores for better SEO rankings."
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "What's the difference between Free and Pro?"
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "Free: Basic optimization (WebP, regenerate thumbnails). Pro: Advanced detection (find unused images, duplicates, oversized files), bulk compression, bulk AVIF conversion, one-click automation. Best for sites with hundreds or thousands of images where optimization pays for itself."
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "How does pricing work? Is there a trial?"
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "No hidden fees. Free version is your trial. Upgrade anytime if you need Pro features. 30-day money-back guarantee on all paid plans."
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "Can I use Pro on multiple sites? How many?"
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "Yes. Professional plan covers up to 5 sites. Agency plan covers unlimited. Perfect for freelancers and agencies managing multiple client sites. Licensing is per-plan, not per-site."
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "Is my media library safe? Will images be deleted automatically?"
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "Unused images, duplicates, and large files are flagged for review - you decide what to remove. Image conversion is different: it replaces each image with the converted file and deletes the original, including when it runs automatically on upload. Back up your uploads before you convert."
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "What if it doesn't deliver results or doesn't work on my site?"
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "100% money-back within 30 days, no questions asked. Our team provides setup assistance to ensure it works perfectly. We also stand behind the results - if optimization doesn't improve your metrics, we refund immediately."
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "Is it compatible with WooCommerce, Elementor, and my theme?"
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "Yes. ThumbPress works with WooCommerce, Gutenberg, and Elementor. It operates at the WordPress media layer, not inside specific plugins."
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "How long does bulk processing take? Will it slow my site?"
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "Heavy operations run in the background, so your dashboard and frontend stay responsive. How long a run takes depends on your hosting, your image sizes and how many images you have."
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "Do I get support? What if I need help implementing?"
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "All customers get support. Professional and Agency plans include priority support. Our team helps with setup, troubleshooting, and optimization recommendations to maximize your results."
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "Frequently Asked Questions"
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "Ready to take control of your Images?"
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "Join 30,000+ users who manage their media smarter with ThumbPress Pro"
 msgstr ""
 
-#: build/admin.js:59
+#: build/admin.js:61
 msgid "Free fixes applied."
 msgstr ""
 
 #. translators: %s: number of settings switched on.
-#: build/admin.js:60
+#: build/admin.js:62
+#, js-format
 msgid "%s setting is on."
 msgid_plural "%s settings are on."
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: estimated size Pro would save, e.g. "2.1 GB".
-#: build/admin.js:61
+#: build/admin.js:63
+#, js-format
 msgid "Here’s the ~%s, on your own photos"
 msgstr ""
 
-#: build/admin.js:61
+#: build/admin.js:63
 msgid "Here’s the difference, on your own photos"
 msgstr ""
 
 #. translators: %s: number of photos compressed.
-#: build/admin.js:62
+#: build/admin.js:64
+#, js-format
 msgid "We compressed %s of your photos on copies. Nothing on your site changed. Drag the handle, or zoom to 100%% and look closely."
 msgstr ""
 
-#: build/admin.js:62
+#: build/admin.js:64
 msgid "Sample images"
 msgstr ""
 
 #. translators: 1: sample number, 2: number of samples.
-#: build/admin.js:63
+#: build/admin.js:65
+#, js-format
 msgid "Sample %1$s of %2$s"
 msgstr ""
 
-#: build/admin.js:63
+#: build/admin.js:65
 msgid "Fit"
 msgstr ""
 
-#: build/admin.js:63
+#: build/admin.js:65
 msgid "View at 100%"
 msgstr ""
 
 #. translators: %s: file name.
-#: build/admin.js:64
+#: build/admin.js:66
+#, js-format
 msgid "%s after compression"
 msgstr ""
 
 #. translators: %s: file name.
-#: build/admin.js:65
+#: build/admin.js:67
+#, js-format
 msgid "%s before compression"
 msgstr ""
 
-#: build/admin.js:65
+#: build/admin.js:67
 msgid "Compare before and after"
 msgstr ""
 
 #. translators: 1: number of photos tested, 2: percentage saved on average.
-#: build/admin.js:66
+#: build/admin.js:68
+#, js-format
 msgid "Average across %1$s of your photos: −%2$s"
 msgstr ""
 
-#: build/admin.js:66
+#: build/admin.js:68
 msgid "How Pro works"
 msgstr ""
 
-#: build/admin.js:66
-#: build/admin.js:78
+#: build/admin.js:68
+#: build/admin.js:80
 msgid "Go to dashboard"
 msgstr ""
 
-#: build/admin.js:66
+#: build/admin.js:68
 msgid "Blog or content site"
 msgstr ""
 
-#: build/admin.js:66
+#: build/admin.js:68
 msgid "Online store"
 msgstr ""
 
-#: build/admin.js:66
+#: build/admin.js:68
 msgid "Photography or portfolio"
 msgstr ""
 
-#: build/admin.js:66
+#: build/admin.js:68
 msgid "Business site"
 msgstr ""
 
-#: build/admin.js:66
+#: build/admin.js:68
 msgid "Agency managing client sites"
 msgstr ""
 
-#: build/admin.js:66
+#: build/admin.js:68
 msgid "Lazy loading"
 msgstr ""
 
-#: build/admin.js:66
-msgid "Skip setup"
-msgstr ""
-
-#: build/admin.js:66
-msgid "60-second checkup"
-msgstr ""
-
-#: build/admin.js:66
-msgid "Let’s check your images."
-msgstr ""
-
-#: build/admin.js:66
-msgid "images in your library"
-msgstr ""
-
-#: build/admin.js:66
-msgid "thumbnails WordPress made from them"
-msgstr ""
-
-#: build/admin.js:66
-msgid "You’re starting clean. Switch on the free settings now and new uploads stay light from the first one."
-msgstr ""
-
-#: build/admin.js:66
-msgid "Choose my settings"
-msgstr ""
-
-#: build/admin.js:66
-msgid "We’ll scan your library and show your grade in a few seconds. Nothing changes until you say so."
-msgstr ""
-
-#: build/admin.js:66
-msgid "Could not start the scan. You can skip setup and try again from the dashboard."
-msgstr ""
-
-#: build/admin.js:66
-msgid "Start checkup"
-msgstr ""
-
-#: build/admin.js:66
-msgid "Checking your images…"
-msgstr ""
-
-#. translators: 1: images checked, 2: images in the library.
-#: build/admin.js:67
-msgid "%1$s of %2$s images checked"
-msgstr ""
-
-#: build/admin.js:67
-msgid "Checking progress"
-msgstr ""
-
-#: build/admin.js:67
-msgid "without alt text"
-msgstr ""
-
-#: build/admin.js:67
-msgid "See my grade"
-msgstr ""
-
-#: build/admin.js:67
-msgid "Opens on its own in a few seconds. Duplicates keep counting in the background."
-msgstr ""
-
-#: build/admin.js:67
-msgid "You’re starting clean."
-msgstr ""
-
-#: build/admin.js:67
-msgid "There is nothing to grade yet. Your grade appears after your first uploads and a scan."
-msgstr ""
-
-#. translators: %s: score out of 100.
-#: build/admin.js:69
-msgid "Your image grade · %s / 100"
-msgstr ""
-
-#. translators: %s: kind of site, e.g. "Online store".
-#: build/admin.js:70
-msgid "%s · change"
-msgstr ""
-
-#. translators: %s: size compression could save, e.g. "2.1 GB".
-#: build/admin.js:71
-msgid "You could get back ~%s"
-msgstr ""
-
-#. translators: 1: number of photos tested, 2: percent smaller.
-#: build/admin.js:72
-msgid "Tested on copies of %1$s of your images: %2$s%% smaller on average. Nothing on your site changed."
-msgstr ""
-
-#: build/admin.js:72
-#: build/admin.js:82
-msgid "Speed"
-msgstr ""
-
-#: build/admin.js:72
-#: build/admin.js:82
-msgid "SEO"
-msgstr ""
-
-#: build/admin.js:72
-#: build/admin.js:82
-msgid "Storage"
-msgstr ""
-
-#: build/admin.js:72
-#: build/admin.js:82
-msgid "Protect"
-msgstr ""
-
 #. translators: %s: number of images with no alt text.
-#: build/admin.js:74
+#: build/admin.js:70
+#, js-format
 msgid "%s images Google can’t read (no alt text)"
 msgstr ""
 
-#: build/admin.js:74
+#: build/admin.js:70
 msgid "Every image has alt text"
 msgstr ""
 
 #. translators: %s: size that could be reclaimed, e.g. "2.1 GB".
-#: build/admin.js:75
+#: build/admin.js:71
+#, js-format
 msgid "%s you could get back"
 msgstr ""
 
-#: build/admin.js:75
+#: build/admin.js:71
 msgid "Nothing to reclaim yet"
 msgstr ""
 
-#: build/admin.js:75
+#: build/admin.js:71
 msgid "duplicates still counting…"
 msgstr ""
 
-#: build/admin.js:75
+#: build/admin.js:71
 msgid "Hotlink protection is on"
 msgstr ""
 
-#: build/admin.js:75
+#: build/admin.js:71
 msgid "Hotlink protection is off"
 msgstr ""
 
+#: build/admin.js:71
+msgid "Skip setup"
+msgstr ""
+
+#: build/admin.js:71
+msgid "60-second checkup"
+msgstr ""
+
+#: build/admin.js:71
+msgid "Let’s check your images."
+msgstr ""
+
+#: build/admin.js:71
+msgid "images in your library"
+msgstr ""
+
+#: build/admin.js:71
+msgid "thumbnails WordPress made from them"
+msgstr ""
+
+#: build/admin.js:71
+msgid "You’re starting clean. Switch on the free settings now and new uploads stay light from the first one."
+msgstr ""
+
+#: build/admin.js:71
+msgid "Choose my settings"
+msgstr ""
+
+#: build/admin.js:71
+msgid "We’ll scan your library and show your grade in a few seconds. Nothing changes until you say so."
+msgstr ""
+
+#: build/admin.js:71
+msgid "Could not start the scan. You can skip setup and try again from the dashboard."
+msgstr ""
+
+#: build/admin.js:71
+msgid "Start checkup"
+msgstr ""
+
+#: build/admin.js:71
+msgid "Checking your images…"
+msgstr ""
+
+#. translators: 1: images checked, 2: images in the library.
+#: build/admin.js:72
+#, js-format
+msgid "%1$s of %2$s images checked"
+msgstr ""
+
+#: build/admin.js:72
+msgid "Checking progress"
+msgstr ""
+
+#: build/admin.js:72
+msgid "without alt text"
+msgstr ""
+
+#: build/admin.js:72
+msgid "See my grade"
+msgstr ""
+
+#: build/admin.js:72
+msgid "Opens on its own in a few seconds. Duplicates keep counting in the background."
+msgstr ""
+
+#: build/admin.js:72
+msgid "You’re starting clean."
+msgstr ""
+
+#: build/admin.js:72
+msgid "There is nothing to grade yet. Your grade appears after your first uploads and a scan."
+msgstr ""
+
+#. translators: %s: score out of 100.
+#: build/admin.js:74
+#, js-format
+msgid "Your image grade · %s / 100"
+msgstr ""
+
+#. translators: %s: kind of site, e.g. "Online store".
 #: build/admin.js:75
+#, js-format
+msgid "%s · change"
+msgstr ""
+
+#. translators: %s: size compression could save, e.g. "2.1 GB".
+#: build/admin.js:76
+#, js-format
+msgid "You could get back ~%s"
+msgstr ""
+
+#. translators: 1: number of photos tested, 2: percent smaller.
+#: build/admin.js:77
+#, js-format
+msgid "Tested on copies of %1$s of your images: %2$s%% smaller on average. Nothing on your site changed."
+msgstr ""
+
+#: build/admin.js:77
+#: build/admin.js:84
+msgid "Speed"
+msgstr ""
+
+#: build/admin.js:77
+#: build/admin.js:84
+msgid "SEO"
+msgstr ""
+
+#: build/admin.js:77
+#: build/admin.js:84
+msgid "Storage"
+msgstr ""
+
+#: build/admin.js:77
+#: build/admin.js:84
+msgid "Protect"
+msgstr ""
+
+#: build/admin.js:77
 msgid "Reading your numbers…"
 msgstr ""
 
 #. translators: %s: grade letter.
-#: build/admin.js:76
+#: build/admin.js:78
+#, js-format
 msgid "The scan finished and counted more. Your grade is now %s."
 msgstr ""
 
 #. translators: %s: number of free settings that can be switched on.
-#: build/admin.js:77
+#: build/admin.js:79
+#, js-format
 msgid "Quick win: %s free setting switches on in one click"
 msgid_plural "Quick win: %s free settings switch on in one click"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin.js:77
+#: build/admin.js:79
 msgid "Your free settings are already on"
 msgstr ""
 
 #. translators: %s: names of the settings, joined with a middle dot.
-#: build/admin.js:78
+#: build/admin.js:80
+#, js-format
 msgid "%s. They apply to new uploads and visitors; your existing images are not touched."
 msgstr ""
 
-#: build/admin.js:78
+#: build/admin.js:80
 msgid "WebP for new uploads and lazy loading are both on."
 msgstr ""
 
-#: build/admin.js:78
+#: build/admin.js:80
 msgid "Getting your photos ready…"
 msgstr ""
 
-#: build/admin.js:78
+#: build/admin.js:80
 msgid "Apply free fixes and see my photos"
 msgstr ""
 
-#: build/admin.js:78
+#: build/admin.js:80
 msgid "Apply free fixes and go to dashboard"
 msgstr ""
 
-#: build/admin.js:78
+#: build/admin.js:80
 msgid "See my photos"
 msgstr ""
 
-#: build/admin.js:78
+#: build/admin.js:80
 msgid "Nothing else changes."
 msgstr ""
 
-#: build/admin.js:78
+#: build/admin.js:80
 msgid "Or see how Pro gets you to an A"
 msgstr ""
 
 #. translators: 1: images checked, 2: images in the library.
-#: build/admin.js:79
+#: build/admin.js:81
+#, js-format
 msgid "Still scanning in the background · %1$s of %2$s"
 msgstr ""
 
-#: build/admin.js:79
+#: build/admin.js:81
 msgid "Scan complete."
 msgstr ""
 
 #. translators: %s: number of images checked.
-#: build/admin.js:80
+#: build/admin.js:82
+#, js-format
 msgid "All %s images checked."
 msgstr ""
 
 #. translators: %s: grade letter.
-#: build/admin.js:81
+#: build/admin.js:83
+#, js-format
 msgid "Your grade is now %s."
 msgstr ""
 
 #. translators: %s: grade letter.
-#: build/admin.js:82
+#: build/admin.js:84
+#, js-format
 msgid "Your grade stays %s."
 msgstr ""
 
-#: build/admin.js:82
+#: build/admin.js:84
 msgid "Could not start the scan."
 msgstr ""
 
-#: build/admin.js:82
+#: build/admin.js:84
 msgid "Scan started. You can leave this page — it runs in the background."
 msgstr ""
 
-#: build/admin.js:82
+#: build/admin.js:84
 msgid "Scan cancelled."
 msgstr ""
 
-#: build/admin.js:82
+#: build/admin.js:84
 msgid "Could not cancel the scan."
 msgstr ""
 
-#: build/admin.js:82
+#: build/admin.js:84
 msgid "No images yet"
 msgstr ""
 
-#: build/admin.js:82
+#: build/admin.js:84
 msgid "Upload some and this fills in"
 msgstr ""
 
-#: build/admin.js:82
+#: build/admin.js:84
 msgid "Review settings"
 msgstr ""
 
-#: build/admin.js:82
+#: build/admin.js:84
 msgid "View details"
 msgstr ""
 
-#: build/admin.js:82
+#: build/admin.js:84
 msgid "Fix speed"
 msgstr ""
 
-#: build/admin.js:82
+#: build/admin.js:84
 msgid "Fix SEO"
 msgstr ""
 
-#: build/admin.js:82
+#: build/admin.js:84
 msgid "Clean up"
 msgstr ""
 
-#: build/admin.js:82
+#: build/admin.js:84
 msgid "Review"
 msgstr ""
 
-#: build/admin.js:82
+#: build/admin.js:84
 msgid "You’re starting clean. Turn on the free settings below to keep your library light from the first upload."
 msgstr ""
 
-#: build/admin.js:82
-#: build/admin.js:83
+#: build/admin.js:84
+#: build/admin.js:85
 msgid "Nothing changes until you say so"
 msgstr ""
 
 #. translators: 1: number of images, 2: number of thumbnails.
-#: build/admin.js:83
+#: build/admin.js:85
+#, js-format
 msgid "You have %1$s images and %2$s thumbnails. Run your first scan to get your grade. It runs in the background, so you can leave this page."
 msgstr ""
 
-#: build/admin.js:83
+#: build/admin.js:85
 msgid "Run your first scan"
 msgstr ""
 
-#: build/admin.js:83
+#: build/admin.js:85
 msgid "No change since last week"
 msgstr ""
 
 #. translators: 1: arrow, 2: points gained or lost.
-#: build/admin.js:84
+#: build/admin.js:86
+#, js-format
 msgid "%1$s %2$s since last week"
 msgstr ""
 
 #. translators: %s: date of the first scan.
-#: build/admin.js:85
+#: build/admin.js:87
+#, js-format
 msgid "First check · %s"
 msgstr ""
 
-#: build/admin.js:85
+#: build/admin.js:87
 msgid "Numbers will grow as the scan finishes."
 msgstr ""
 
 #. translators: 1: number of fixes found, 2: how many of them are free.
-#: build/admin.js:86
+#: build/admin.js:88
+#, js-format
 msgid "%1$s fixes found · %2$s free"
 msgstr ""
 
-#: build/admin.js:86
+#: build/admin.js:88
 msgid "Nothing to fix"
 msgstr ""
 
 #. translators: %s: grade letter the checkup found.
-#: build/admin.js:87
+#: build/admin.js:89
+#, js-format
 msgid "Checkup finished · grade %s"
 msgstr ""
 
-#: build/admin.js:87
+#: build/admin.js:89
 msgid "Checkup finished"
 msgstr ""
 
 #. translators: %s: number of free settings switched on.
-#: build/admin.js:88
+#: build/admin.js:90
+#, js-format
 msgid "%s free setting turned on"
 msgid_plural "%s free settings turned on"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of images the scan covered.
-#: build/admin.js:89
+#: build/admin.js:91
+#, js-format
 msgid "Scan finished · %s images"
 msgstr ""
 
 #. translators: 1: number of uploads, 2: how many are WebP or AVIF.
-#: build/admin.js:90
+#: build/admin.js:92
+#, js-format
 msgid "%1$s upload · %2$s in WebP or AVIF"
 msgid_plural "%1$s uploads · %2$s in WebP or AVIF"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of uploads.
-#: build/admin.js:91
+#: build/admin.js:93
+#, js-format
 msgid "%s upload"
 msgid_plural "%s uploads"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of uploads over 1 MB.
-#: build/admin.js:92
+#: build/admin.js:94
+#, js-format
 msgid "%s upload over 1 MB kept at full size"
 msgid_plural "%s uploads over 1 MB kept at full size"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin.js:92
+#: build/admin.js:94
 msgid "Regenerate All Thumbnails"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:94
 msgid "Broken thumbnails hurt layouts and lose visitors. Regenerate once - every image across your site snaps back to the perfect size and crop."
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:94
 msgid "Generate Again"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:94
+#: build/admin.js:97
 msgid "No Images Found"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:94
 msgid "Ready to Regenerate Thumbnails?"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:94
 msgid "There are no images to regenerate."
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:94
 msgid "Click \"Regenerate Now\" to create fresh thumbnails for all images. Configure your thumbnail sizes in "
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:94
 msgid "settings"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:94
 msgid "."
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:94
+#: build/admin.js:96
+#: build/admin.js:97
 msgid "Chunk Size"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:94
+#: build/admin.js:96
+#: build/admin.js:97
 msgid "Number of images processed in a single batch per server request."
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:94
+#: build/admin.js:96
+#: build/admin.js:97
 msgid "e.g. 50"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:94
 msgid "Regenerate Now"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:94
 msgid "Regenerate In Background"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:94
 msgid "Image Regeneration Complete"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:94
 msgid "Image Regeneration in Progress"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:94
 msgid "All thumbnails have been regenerated successfully."
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:94
 msgid "Regenerating media library thumbnails using selected sizes."
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:94
+#: build/admin.js:97
 msgid "Images Processed"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:94
+#: build/admin.js:97
 msgid "Images Failed"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:94
+#: build/admin.js:97
 msgid "Images Not Found"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:94
 msgid "Total Thumbnails"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:94
 msgid "Images Deleted"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:94
 msgid "Images Created"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:94
+#: build/admin.js:97
 msgid "Space Saved"
 msgstr ""
 
-#: build/admin.js:92
+#. translators: %s: number of images
+#: build/admin.js:95
+#, js-format
+msgid "The existing thumbnails of %s image are deleted and rebuilt from your current sizes."
+msgid_plural "The existing thumbnails of all %s images are deleted and rebuilt from your current sizes."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin.js:95
+msgid "The existing thumbnails of every image are deleted and rebuilt from your current sizes."
+msgstr ""
+
+#: build/admin.js:96
+msgid "This can't be undone."
+msgstr ""
+
+#: build/admin.js:96
 msgid "Find & Remove Unused Images"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:96
 msgid "You're paying to host images nobody sees. Remove orphaned files and cut hosting costs, backup size, and storage waste instantly."
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:96
 msgid "Ready to Scan for Unused Images?"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:96
 msgid "Click \"Detect Now\" to scan your library across Gutenberg, Elementor, WooCommerce, ACF, and LayerSlider for unused images."
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:96
 msgid "Detect in background"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:96
 msgid "Unused Image Cleanup is a Pro feature"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:96
 msgid "A bloated library slows uploads, backups, and searches. Remove dead weight and keep your site lean and fast."
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:96
 msgid "Upgrade to clean up unused images"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:96
 msgid "Find & Remove Duplicate Images"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:96
 msgid "Duplicates inflate storage and bloat backups. Find every redundant file and clean house without risking your originals."
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:96
 msgid "Ready to Scan for Duplicates?"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:96
 msgid "Click \"Detect Now\" to scan your library and identify redundant files taking up unnecessary storage space."
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:96
 msgid "Duplicate Image Detection is a Pro feature"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:96
 msgid "The same file uploaded twice wastes space every day. Surface every duplicate and reclaim storage you didn't know you were losing."
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:96
 msgid "Upgrade to detect duplicate images"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:96
 msgid "One oversized image tanks your page score. Find every offender and fix it before it costs you rankings and revenue."
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:96
 msgid "Ready to Scan for Large Images?"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:96
 msgid "Set your file size threshold above and click \"Detect Now\" to find images exceeding your size limit."
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:96
 msgid "File Size Threshold"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:96
 msgid "Images larger than this size will be marked as large. Set the limit to detect oversized images."
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:96
 msgid "e.g. 1 for 1MB"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:96
 msgid "Large Image Detection is a Pro feature"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:96
 msgid "Slow pages bleed traffic. Find the heavy images hurting your Core Web Vitals before they cost you visitors."
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:96
 msgid "Upgrade to find and fix large images"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:96
 msgid "Compress Your Images"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:96
 msgid "Uncompressed images are the #1 reason sites fail Core Web Vitals. Compress your library in minutes - smaller files, higher rankings, zero quality loss."
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:96
 msgid "Ready to Compress Your Images?"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:96
 msgid "Configure your compression settings above and click \"Compress Now\" to optimize your image library."
 msgstr ""
 
-#: build/admin.js:92
-msgid "Quality Level"
+#: build/admin.js:96
+msgid "A measure of how much a file's size is reduced after compression. Higher values make smaller files with lower image quality."
 msgstr ""
 
-#: build/admin.js:92
-msgid "Compression quality from 0-100. Higher values preserve more detail but result in larger files. 80+ recommended for best results."
-msgstr ""
-
-#: build/admin.js:92
+#: build/admin.js:96
 msgid "e.g. 80 (0-100)"
 msgstr ""
 
-#: build/admin.js:92
+#. translators: %d: JPEG quality the images are saved at
+#: build/admin.js:97
+#, js-format
+msgid "Images are saved at JPEG quality %d."
+msgstr ""
+
+#: build/admin.js:97
 msgid "Compress In Background"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Bulk Image Compression is a Pro feature"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Every heavy image loses you a visitor. Compress your entire library in one click and watch page speed - and conversions - climb."
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Upgrade for a faster website"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "This version of ThumbPress Pro cannot apply a watermark yet. Update ThumbPress Pro to the latest version."
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Watermark Your Images"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Put your name or logo on your photos so they stay yours when they are copied. The untouched original is always kept, so you can change or remove the watermark any time."
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Ready to Protect Your Images?"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Choose text or your logo, pick the position, size and opacity, then apply it to your whole library in one run, or to every new upload automatically."
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Watermarked"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Not Yet Watermarked"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Preview your watermark"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Apply to unmarked images"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Re-apply to all"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Put your name or logo on every photo automatically. Choose the position, size and opacity, apply it to your whole library, and undo it any time because the original is kept."
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Convert Images to WebP"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Slow images cost you sales. Switch to WebP and cut file sizes by 35% - faster pages, lower bounce rates, and better rankings, zero quality loss."
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Convert Again"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Ready to Convert to WebP?"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "There are no images to convert to WebP."
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Select file formats above and click \"Convert Now\" to start converting images to WebP for faster loading."
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Select File Format"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Convert In Background"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "WebP Conversion Complete"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "WebP Conversion in Progress"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "All images have been converted to WebP."
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "We're scanning your media library and converting eligible images to WebP."
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Images Skipped (Would Be Larger)"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Images Converted"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Images Remaining"
 msgstr ""
 
-#: build/admin.js:92
-msgid "Convert and delete originals"
-msgstr ""
-
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Convert Images to AVIF"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "The format Google rewards. Cut image sizes by 50% over WebP, slash bandwidth costs, and pass Core Web Vitals with ease."
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Ready to Convert to AVIF?"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Select file formats above and click \"Convert Now\" to convert images to AVIF for even smaller file sizes."
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "AVIF Conversion is a Pro feature"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Slow loads kill conversions. AVIF halves your file sizes with no visible quality loss - faster pages, higher rankings."
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Upgrade to convert images to AVIF"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Manage Trashed Images"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Leftover files from old conversions and failed uploads quietly pile up. Delete the junk and reclaim real disk space in seconds."
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "File Name"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Image"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Upload Date"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "File Size"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Action"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "No trashed images found."
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Manage Trashed Images is a Pro feature"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Restore or permanently delete images you've moved to trash. Keep your library clean and reclaim disk space."
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Activate License to manage trashed images"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Every new image is pushed to the CDN the moment it lands in your media library."
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Free up server disk space"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Keep a local copy or drop it after upload and serve everything from the edge."
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Responsive images included"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "srcset URLs and WooCommerce product, variation and gallery images are rewritten too."
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Automatic local fallback"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "If the CDN is ever unreachable, images are served from your server instead of breaking the page."
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Serve Images From a Global Edge Network"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Your images travel from one server to every visitor on earth. Offload them to a CDN and let the closest edge do the work - faster pages, lighter server, no setup."
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Ready to Move Your Images to the Edge?"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Connect ThumbPress CDN and every image in your library is delivered from the location nearest your visitor."
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Enable CDN"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "General"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "General Settings"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "General settings for the plugin"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Thumbnail Generation"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Disable thumbnail generation for specific image sizes"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Duplicate Upload Prevention"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Prevent uploading duplicate images to your media library"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "File Compression Settings"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Image compression additional settings"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "WebP Image Converter additional settings"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "AVIF Image Converter additional settings"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Platform Configuration"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Manage the image used for social media sharing"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Watermark Settings"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Stamp text or a logo on your images"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "CDN Settings"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Serve your images from a global edge network"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Debug"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Debug Information"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "System and plugin info for support"
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Debug info copied to clipboard."
 msgstr ""
 
-#: build/admin.js:92
+#: build/admin.js:97
 msgid "Copy as JSON"
 msgstr ""

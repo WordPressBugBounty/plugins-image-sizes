@@ -567,6 +567,9 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 #image-sizes_render .pointer-events-none {
 	pointer-events: none;
 }
+#image-sizes_render .\!visible {
+	visibility: visible !important;
+}
 #image-sizes_render .visible {
 	visibility: visible;
 }
@@ -625,6 +628,9 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 #image-sizes_render .right-2 {
 	right: 0.5rem;
 }
+#image-sizes_render .right-3 {
+	right: 0.75rem;
+}
 #image-sizes_render .right-4 {
 	right: 1rem;
 }
@@ -637,8 +643,8 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 #image-sizes_render .top-1\/2 {
 	top: 50%;
 }
-#image-sizes_render .top-2 {
-	top: 0.5rem;
+#image-sizes_render .top-3 {
+	top: 0.75rem;
 }
 #image-sizes_render .top-4 {
 	top: 1rem;
@@ -669,6 +675,9 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 }
 #image-sizes_render .z-\[99999\] {
 	z-index: 99999;
+}
+#image-sizes_render .z-\[9999\] {
+	z-index: 9999;
 }
 #image-sizes_render .col-span-1 {
 	grid-column: span 1 / span 1;
@@ -706,9 +715,6 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 	margin-top: 0.25rem;
 	margin-bottom: 0.25rem;
 }
-#image-sizes_render .mb-0 {
-	margin-bottom: 0px;
-}
 #image-sizes_render .mb-1 {
 	margin-bottom: 0.25rem;
 }
@@ -744,9 +750,6 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 }
 #image-sizes_render .ml-auto {
 	margin-left: auto;
-}
-#image-sizes_render .mr-1 {
-	margin-right: 0.25rem;
 }
 #image-sizes_render .mt-0\.5 {
 	margin-top: 0.125rem;
@@ -1200,9 +1203,6 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 #image-sizes_render .grow {
 	flex-grow: 1;
 }
-#image-sizes_render .basis-full {
-	flex-basis: 100%;
-}
 #image-sizes_render .border-separate {
 	border-collapse: separate;
 }
@@ -1371,6 +1371,10 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 	-moz-column-gap: 0.625rem;
 	     column-gap: 0.625rem;
 }
+#image-sizes_render .gap-x-3\.5 {
+	-moz-column-gap: 0.875rem;
+	     column-gap: 0.875rem;
+}
 #image-sizes_render .gap-x-6 {
 	-moz-column-gap: 1.5rem;
 	     column-gap: 1.5rem;
@@ -1381,6 +1385,9 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 #image-sizes_render .gap-y-2 {
 	row-gap: 0.5rem;
 }
+#image-sizes_render .gap-y-2\.5 {
+	row-gap: 0.625rem;
+}
 #image-sizes_render .space-y-0 > :not([hidden]) ~ :not([hidden]) {
 	--tw-space-y-reverse: 0;
 	margin-top: calc(0px * calc(1 - var(--tw-space-y-reverse)));
@@ -1390,6 +1397,9 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 	--tw-space-y-reverse: 0;
 	margin-top: calc(1rem * calc(1 - var(--tw-space-y-reverse)));
 	margin-bottom: calc(1rem * var(--tw-space-y-reverse));
+}
+#image-sizes_render .self-center {
+	align-self: center;
 }
 #image-sizes_render .overflow-hidden {
 	overflow: hidden;
@@ -1432,14 +1442,8 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 #image-sizes_render .rounded-\[4px\] {
 	border-radius: 4px;
 }
-#image-sizes_render .rounded-\[5px\] {
-	border-radius: 5px;
-}
 #image-sizes_render .rounded-\[8px\] {
 	border-radius: 8px;
-}
-#image-sizes_render .rounded-\[9px\] {
-	border-radius: 9px;
 }
 #image-sizes_render .rounded-full {
 	border-radius: 9999px;
@@ -1471,6 +1475,9 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 #image-sizes_render .rounded-t-2xl {
 	border-top-left-radius: 1rem;
 	border-top-right-radius: 1rem;
+}
+#image-sizes_render .rounded-bl-lg {
+	border-bottom-left-radius: 0.5rem;
 }
 #image-sizes_render .\!border {
 	border-width: 1px !important;
@@ -1602,6 +1609,14 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 	--tw-border-opacity: 1;
 	border-color: rgb(226 232 240 / var(--tw-border-opacity, 1));
 }
+#image-sizes_render .border-\[\#E4DEF5\] {
+	--tw-border-opacity: 1;
+	border-color: rgb(228 222 245 / var(--tw-border-opacity, 1));
+}
+#image-sizes_render .border-\[\#F0EDFB\] {
+	--tw-border-opacity: 1;
+	border-color: rgb(240 237 251 / var(--tw-border-opacity, 1));
+}
 #image-sizes_render .border-\[\#F1F5F9\] {
 	--tw-border-opacity: 1;
 	border-color: rgb(241 245 249 / var(--tw-border-opacity, 1));
@@ -1642,10 +1657,6 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 #image-sizes_render .border-white {
 	--tw-border-opacity: 1;
 	border-color: rgb(255 255 255 / var(--tw-border-opacity, 1));
-}
-#image-sizes_render .bg-\[\#0B0B0F\] {
-	--tw-bg-opacity: 1;
-	background-color: rgb(11 11 15 / var(--tw-bg-opacity, 1));
 }
 #image-sizes_render .bg-\[\#1C1B1F\] {
 	--tw-bg-opacity: 1;
@@ -1723,6 +1734,10 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 	--tw-bg-opacity: 1;
 	background-color: rgb(241 245 249 / var(--tw-bg-opacity, 1));
 }
+#image-sizes_render .bg-\[\#F4253C\] {
+	--tw-bg-opacity: 1;
+	background-color: rgb(244 37 60 / var(--tw-bg-opacity, 1));
+}
 #image-sizes_render .bg-\[\#F436361A\] {
 	background-color: #F436361A;
 }
@@ -1730,13 +1745,9 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 	--tw-bg-opacity: 1;
 	background-color: rgb(245 243 255 / var(--tw-bg-opacity, 1));
 }
-#image-sizes_render .bg-\[\#F91F3E\] {
+#image-sizes_render .bg-\[\#F97316\] {
 	--tw-bg-opacity: 1;
-	background-color: rgb(249 31 62 / var(--tw-bg-opacity, 1));
-}
-#image-sizes_render .bg-\[\#FA9624\] {
-	--tw-bg-opacity: 1;
-	background-color: rgb(250 150 36 / var(--tw-bg-opacity, 1));
+	background-color: rgb(249 115 22 / var(--tw-bg-opacity, 1));
 }
 #image-sizes_render .bg-\[\#FAFAFB\] {
 	--tw-bg-opacity: 1;
@@ -1764,10 +1775,6 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 }
 #image-sizes_render .bg-\[\#FFFFFF33\] {
 	background-color: #FFFFFF33;
-}
-#image-sizes_render .bg-\[\#ffa53e\] {
-	--tw-bg-opacity: 1;
-	background-color: rgb(255 165 62 / var(--tw-bg-opacity, 1));
 }
 #image-sizes_render .bg-\[rgba\(15\2c 23\2c 42\2c 0\.7\)\] {
 	background-color: rgba(15,23,42,0.7);
@@ -1978,10 +1985,6 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 	padding-left: 2rem;
 	padding-right: 2rem;
 }
-#image-sizes_render .px-\[18px\] {
-	padding-left: 18px;
-	padding-right: 18px;
-}
 #image-sizes_render .px-\[22px\] {
 	padding-left: 22px;
 	padding-right: 22px;
@@ -2058,10 +2061,6 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 	padding-top: 2rem;
 	padding-bottom: 2rem;
 }
-#image-sizes_render .py-\[13px\] {
-	padding-top: 13px;
-	padding-bottom: 13px;
-}
 #image-sizes_render .py-\[18px\] {
 	padding-top: 18px;
 	padding-bottom: 18px;
@@ -2095,9 +2094,6 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 #image-sizes_render .pb-6 {
 	padding-bottom: 1.5rem;
 }
-#image-sizes_render .pb-\[18px\] {
-	padding-bottom: 18px;
-}
 #image-sizes_render .pl-2\.5 {
 	padding-left: 0.625rem;
 }
@@ -2115,9 +2111,6 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 }
 #image-sizes_render .pr-8 {
 	padding-right: 2rem;
-}
-#image-sizes_render .pr-\[34px\] {
-	padding-right: 34px;
 }
 #image-sizes_render .pt-0 {
 	padding-top: 0px;
@@ -2188,14 +2181,14 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 #image-sizes_render .text-\[10px\] {
 	font-size: 10px;
 }
+#image-sizes_render .text-\[11px\] {
+	font-size: 11px;
+}
 #image-sizes_render .text-\[13px\] {
 	font-size: 13px;
 }
 #image-sizes_render .text-\[14px\] {
 	font-size: 14px;
-}
-#image-sizes_render .text-\[150px\] {
-	font-size: 150px;
 }
 #image-sizes_render .text-\[15px\] {
 	font-size: 15px;
@@ -2203,14 +2196,8 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 #image-sizes_render .text-\[17px\] {
 	font-size: 17px;
 }
-#image-sizes_render .text-\[26px\] {
-	font-size: 26px;
-}
 #image-sizes_render .text-\[28px\] {
 	font-size: 28px;
-}
-#image-sizes_render .text-\[30px\] {
-	font-size: 30px;
 }
 #image-sizes_render .text-\[32px\] {
 	font-size: 32px;
@@ -2247,17 +2234,11 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 	font-size: 0.75rem;
 	line-height: 1rem;
 }
-#image-sizes_render .font-black {
-	font-weight: 900;
-}
 #image-sizes_render .font-bold {
 	font-weight: 700;
 }
 #image-sizes_render .font-extrabold {
 	font-weight: 800;
-}
-#image-sizes_render .font-light {
-	font-weight: 300;
 }
 #image-sizes_render .font-medium {
 	font-weight: 500;
@@ -2273,9 +2254,6 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 }
 #image-sizes_render .capitalize {
 	text-transform: capitalize;
-}
-#image-sizes_render .not-italic {
-	font-style: normal;
 }
 #image-sizes_render .tabular-nums {
 	--tw-numeric-spacing: tabular-nums;
@@ -2301,9 +2279,6 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 }
 #image-sizes_render .leading-9 {
 	line-height: 2.25rem;
-}
-#image-sizes_render .leading-\[1\.2\] {
-	line-height: 1.2;
 }
 #image-sizes_render .leading-\[1\.4\] {
 	line-height: 1.4;
@@ -2337,12 +2312,6 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 }
 #image-sizes_render .leading-tight {
 	line-height: 1.25;
-}
-#image-sizes_render .tracking-\[-0\.03em\] {
-	letter-spacing: -0.03em;
-}
-#image-sizes_render .tracking-\[-0\.06em\] {
-	letter-spacing: -0.06em;
 }
 #image-sizes_render .tracking-\[-0\.5px\] {
 	letter-spacing: -0.5px;
@@ -2413,9 +2382,9 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 	--tw-text-opacity: 1;
 	color: rgb(4 120 87 / var(--tw-text-opacity, 1));
 }
-#image-sizes_render .text-\[\#0B0B0F\] {
+#image-sizes_render .text-\[\#0E9F9A\] {
 	--tw-text-opacity: 1;
-	color: rgb(11 11 15 / var(--tw-text-opacity, 1));
+	color: rgb(14 159 154 / var(--tw-text-opacity, 1));
 }
 #image-sizes_render .text-\[\#121216\] {
 	--tw-text-opacity: 1;
@@ -2453,6 +2422,10 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 	--tw-text-opacity: 1;
 	color: rgb(100 116 139 / var(--tw-text-opacity, 1));
 }
+#image-sizes_render .text-\[\#6B7080\] {
+	--tw-text-opacity: 1;
+	color: rgb(107 112 128 / var(--tw-text-opacity, 1));
+}
 #image-sizes_render .text-\[\#6d6d6d\] {
 	--tw-text-opacity: 1;
 	color: rgb(109 109 109 / var(--tw-text-opacity, 1));
@@ -2476,10 +2449,6 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 #image-sizes_render .text-\[\#B45309\] {
 	--tw-text-opacity: 1;
 	color: rgb(180 83 9 / var(--tw-text-opacity, 1));
-}
-#image-sizes_render .text-\[\#BDBDCA\] {
-	--tw-text-opacity: 1;
-	color: rgb(189 189 202 / var(--tw-text-opacity, 1));
 }
 #image-sizes_render .text-\[\#C9BFF0\] {
 	--tw-text-opacity: 1;
@@ -2508,10 +2477,6 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 #image-sizes_render .text-\[\#F2EFEF\] {
 	--tw-text-opacity: 1;
 	color: rgb(242 239 239 / var(--tw-text-opacity, 1));
-}
-#image-sizes_render .text-\[\#FA9624\] {
-	--tw-text-opacity: 1;
-	color: rgb(250 150 36 / var(--tw-text-opacity, 1));
 }
 #image-sizes_render .text-\[\#FF3668\] {
 	--tw-text-opacity: 1;
@@ -2572,6 +2537,9 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 	--tw-text-opacity: 1;
 	color: rgb(60 60 66 / var(--tw-text-opacity, 1));
 }
+#image-sizes_render .text-thumbpress-body\/70 {
+	color: rgb(60 60 66 / 0.7);
+}
 #image-sizes_render .text-thumbpress-primary {
 	--tw-text-opacity: 1;
 	color: rgb(64 24 157 / var(--tw-text-opacity, 1));
@@ -2624,14 +2592,8 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 #image-sizes_render .opacity-0 {
 	opacity: 0;
 }
-#image-sizes_render .opacity-10 {
-	opacity: 0.1;
-}
 #image-sizes_render .opacity-40 {
 	opacity: 0.4;
-}
-#image-sizes_render .opacity-80 {
-	opacity: 0.8;
 }
 #image-sizes_render .\!shadow-none {
 	--tw-shadow: 0 0 #0000 !important;
@@ -2646,6 +2608,11 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 #image-sizes_render .shadow-2xl {
 	--tw-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
 	--tw-shadow-colored: 0 25px 50px -12px var(--tw-shadow-color);
+	box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+#image-sizes_render .shadow-\[0_12px_40px_0_rgba\(27\2c 37\2c 56\2c 0\.14\)\] {
+	--tw-shadow: 0 12px 40px 0 rgba(27,37,56,0.14);
+	--tw-shadow-colored: 0 12px 40px 0 var(--tw-shadow-color);
 	box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
 }
 #image-sizes_render .shadow-\[0_20px_50px_rgba\(64\2c 24\2c 157\2c 0\.3\)\] {
@@ -2746,9 +2713,6 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 #image-sizes_render .duration-500 {
 	transition-duration: 500ms;
 }
-#image-sizes_render .ease-in-out {
-	transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-}
 #image-sizes_render .\[text-wrap\:pretty\] {
 	text-wrap: pretty;
 }
@@ -2759,46 +2723,6 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 #image-sizes_render .placeholder\:text-gray-400::placeholder {
 	--tw-text-opacity: 1;
 	color: rgb(156 163 175 / var(--tw-text-opacity, 1));
-}
-#image-sizes_render .after\:pointer-events-none::after {
-	content: var(--tw-content);
-	pointer-events: none;
-}
-#image-sizes_render .after\:absolute::after {
-	content: var(--tw-content);
-	position: absolute;
-}
-#image-sizes_render .after\:inset-y-0::after {
-	content: var(--tw-content);
-	top: 0px;
-	bottom: 0px;
-}
-#image-sizes_render .after\:left-0::after {
-	content: var(--tw-content);
-	left: 0px;
-}
-#image-sizes_render .after\:w-1\/3::after {
-	content: var(--tw-content);
-	width: 33.333333%;
-}
-#image-sizes_render .after\:bg-gradient-to-r::after {
-	content: var(--tw-content);
-	background-image: linear-gradient(to right, var(--tw-gradient-stops));
-}
-#image-sizes_render .after\:from-transparent::after {
-	content: var(--tw-content);
-	--tw-gradient-from: transparent var(--tw-gradient-from-position);
-	--tw-gradient-to: rgb(0 0 0 / 0) var(--tw-gradient-to-position);
-	--tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
-}
-#image-sizes_render .after\:via-white\/70::after {
-	content: var(--tw-content);
-	--tw-gradient-to: rgb(255 255 255 / 0)  var(--tw-gradient-to-position);
-	--tw-gradient-stops: var(--tw-gradient-from), rgb(255 255 255 / 0.7) var(--tw-gradient-via-position), var(--tw-gradient-to);
-}
-#image-sizes_render .after\:to-transparent::after {
-	content: var(--tw-content);
-	--tw-gradient-to: transparent var(--tw-gradient-to-position);
 }
 #image-sizes_render .first\:pt-0:first-child {
 	padding-top: 0px;
@@ -2820,9 +2744,17 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 	--tw-border-opacity: 1;
 	border-color: rgb(64 24 157 / var(--tw-border-opacity, 1));
 }
+#image-sizes_render .hover\:bg-\[\#33137D\]:hover {
+	--tw-bg-opacity: 1;
+	background-color: rgb(51 19 125 / var(--tw-bg-opacity, 1));
+}
 #image-sizes_render .hover\:bg-\[\#F0EBFF\]:hover {
 	--tw-bg-opacity: 1;
 	background-color: rgb(240 235 255 / var(--tw-bg-opacity, 1));
+}
+#image-sizes_render .hover\:bg-\[\#F0EDFB\]:hover {
+	--tw-bg-opacity: 1;
+	background-color: rgb(240 237 251 / var(--tw-bg-opacity, 1));
 }
 #image-sizes_render .hover\:bg-\[\#F1EBFF\]:hover {
 	--tw-bg-opacity: 1;
@@ -2874,6 +2806,10 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 	--tw-text-opacity: 1 !important;
 	color: rgb(255 255 255 / var(--tw-text-opacity, 1)) !important;
 }
+#image-sizes_render .hover\:text-\[\#33137D\]:hover {
+	--tw-text-opacity: 1;
+	color: rgb(51 19 125 / var(--tw-text-opacity, 1));
+}
 #image-sizes_render .hover\:text-gray-600:hover {
 	--tw-text-opacity: 1;
 	color: rgb(75 85 99 / var(--tw-text-opacity, 1));
@@ -2886,6 +2822,10 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 	--tw-text-opacity: 1;
 	color: rgb(64 24 157 / var(--tw-text-opacity, 1));
 }
+#image-sizes_render .hover\:text-thumbpress-title:hover {
+	--tw-text-opacity: 1;
+	color: rgb(27 37 56 / var(--tw-text-opacity, 1));
+}
 #image-sizes_render .hover\:text-white:hover {
 	--tw-text-opacity: 1;
 	color: rgb(255 255 255 / var(--tw-text-opacity, 1));
@@ -2895,10 +2835,6 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 }
 #image-sizes_render .hover\:opacity-90:hover {
 	opacity: 0.9;
-}
-#image-sizes_render .hover\:brightness-110:hover {
-	--tw-brightness: brightness(1.1);
-	filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
 }
 #image-sizes_render .hover\:brightness-95:hover {
 	--tw-brightness: brightness(.95);
@@ -2931,13 +2867,6 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 	--tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(0px + var(--tw-ring-offset-width)) var(--tw-ring-color) !important;
 	box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000) !important;
 }
-#image-sizes_render .focus-visible\:bg-white\/10:focus-visible {
-	background-color: rgb(255 255 255 / 0.1);
-}
-#image-sizes_render .focus-visible\:text-white:focus-visible {
-	--tw-text-opacity: 1;
-	color: rgb(255 255 255 / var(--tw-text-opacity, 1));
-}
 #image-sizes_render .focus-visible\:outline-none:focus-visible {
 	outline: 2px solid transparent;
 	outline-offset: 2px;
@@ -2953,10 +2882,6 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 }
 #image-sizes_render .focus-visible\:ring-offset-2:focus-visible {
 	--tw-ring-offset-width: 2px;
-}
-#image-sizes_render .focus-visible\:brightness-110:focus-visible {
-	--tw-brightness: brightness(1.1);
-	filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
 }
 #image-sizes_render .disabled\:pointer-events-none:disabled {
 	pointer-events: none;
@@ -2975,6 +2900,9 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 }
 #image-sizes_render .disabled\:opacity-60:disabled {
 	opacity: 0.6;
+}
+#image-sizes_render .disabled\:opacity-80:disabled {
+	opacity: 0.8;
 }
 #image-sizes_render .aria-disabled\:pointer-events-none[aria-disabled="true"] {
 	pointer-events: none;
@@ -3106,22 +3034,6 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 #image-sizes_render .group\/switch[data-unchecked] .group-data-\[unchecked\]\/switch\:opacity-100 {
 	opacity: 1;
 }
-@media (prefers-reduced-motion: no-preference) {
-	@keyframes badge-shine {
-		0% {
-			content: var(--tw-content);
-			transform: translateX(-150%) skewX(-20deg);
-		}
-		40%, 100% {
-			content: var(--tw-content);
-			transform: translateX(300%) skewX(-20deg);
-		}
-	}
-	#image-sizes_render .motion-safe\:after\:animate-badge-shine::after {
-		content: var(--tw-content);
-		animation: badge-shine 3s ease-in-out infinite;
-	}
-}
 @media not all and (min-width: 1024px) {
 	#image-sizes_render .max-lg\:w-full {
 		width: 100%;
@@ -3147,50 +3059,10 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 	#image-sizes_render .sm\:items-center {
 		align-items: center;
 	}
-	#image-sizes_render .sm\:text-\[34px\] {
-		font-size: 34px;
-	}
-	#image-sizes_render .sm\:text-sm {
-		font-size: 0.875rem;
-		line-height: 1.25rem;
-	}
 }
 @media (min-width: 768px) {
-	#image-sizes_render .md\:relative {
-		position: relative;
-	}
-	#image-sizes_render .md\:-top-10 {
-		top: -2.5rem;
-	}
-	#image-sizes_render .md\:right-\[60px\] {
-		right: 60px;
-	}
-	#image-sizes_render .md\:right-auto {
-		right: auto;
-	}
-	#image-sizes_render .md\:top-auto {
-		top: auto;
-	}
-	#image-sizes_render .md\:-ml-1 {
-		margin-left: -0.25rem;
-	}
-	#image-sizes_render .md\:-mr-2 {
-		margin-right: -0.5rem;
-	}
-	#image-sizes_render .md\:w-auto {
-		width: auto;
-	}
-	#image-sizes_render .md\:flex-1 {
-		flex: 1 1 0%;
-	}
-	#image-sizes_render .md\:basis-auto {
-		flex-basis: auto;
-	}
 	#image-sizes_render .md\:grid-cols-2 {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-	#image-sizes_render .md\:flex-nowrap {
-		flex-wrap: nowrap;
 	}
 	#image-sizes_render .md\:items-end {
 		align-items: flex-end;
@@ -3198,34 +3070,8 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 	#image-sizes_render .md\:items-center {
 		align-items: center;
 	}
-	#image-sizes_render .md\:gap-6 {
-		gap: 1.5rem;
-	}
-	#image-sizes_render .md\:px-6 {
-		padding-left: 1.5rem;
-		padding-right: 1.5rem;
-	}
-	#image-sizes_render .md\:py-5 {
-		padding-top: 1.25rem;
-		padding-bottom: 1.25rem;
-	}
-	#image-sizes_render .md\:pr-0 {
-		padding-right: 0px;
-	}
-	#image-sizes_render .md\:text-\[190px\] {
-		font-size: 190px;
-	}
-	#image-sizes_render .md\:text-\[38px\] {
-		font-size: 38px;
-	}
 }
 @media (min-width: 1024px) {
-	#image-sizes_render .lg\:-top-\[50px\] {
-		top: -50px;
-	}
-	#image-sizes_render .lg\:right-\[90px\] {
-		right: 90px;
-	}
 	#image-sizes_render .lg\:col-span-2 {
 		grid-column: span 2 / span 2;
 	}
@@ -3286,21 +3132,9 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 		padding-left: 1.5rem;
 		padding-right: 1.5rem;
 	}
-	#image-sizes_render .lg\:px-\[30px\] {
-		padding-left: 30px;
-		padding-right: 30px;
-	}
 	#image-sizes_render .lg\:px-\[80px\] {
 		padding-left: 80px;
 		padding-right: 80px;
-	}
-	#image-sizes_render .lg\:py-3\.5 {
-		padding-top: 0.875rem;
-		padding-bottom: 0.875rem;
-	}
-	#image-sizes_render .lg\:py-\[22px\] {
-		padding-top: 22px;
-		padding-bottom: 22px;
 	}
 	#image-sizes_render .lg\:pt-\[36px\] {
 		padding-top: 36px;
@@ -3311,20 +3145,11 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 	#image-sizes_render .lg\:text-\[14px\] {
 		font-size: 14px;
 	}
-	#image-sizes_render .lg\:text-\[15px\] {
-		font-size: 15px;
-	}
-	#image-sizes_render .lg\:text-\[230px\] {
-		font-size: 230px;
-	}
 	#image-sizes_render .lg\:text-\[28px\] {
 		font-size: 28px;
 	}
 	#image-sizes_render .lg\:text-\[38px\] {
 		font-size: 38px;
-	}
-	#image-sizes_render .lg\:text-\[44px\] {
-		font-size: 44px;
 	}
 	#image-sizes_render .lg\:text-base {
 		font-size: 1rem;

@@ -1,11 +1,13 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { __ } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
 import { numberFormat, percentFormat, formatBytes } from '../lib/i18n';
 import { useNavigate } from 'react-router-dom';
 import Card from '../components/ui/card';
-import { Image, HardDrive } from 'lucide-react';
+import { Image, HardDrive, RefreshCw } from 'lucide-react';
 import ScanActionButton from '../components/ui/scan-action-button';
 import SettingsButton from '../components/ui/settings-button';
+import ConfirmPopup from '../components/ui/confirm-popup';
+import { useReportRun } from '../lib/review';
 import {
 	regenerateNow,
 	regenerateBackground,
@@ -15,6 +17,7 @@ import {
 	saveSettings,
 	getDashboardStats,
 	getDashboardOptimizationStats,
+	getDisabledThumbnails,
 	RegenerateResponse,
 } from '../api';
 
@@ -41,6 +44,8 @@ export default function RegenerateThumbnails({ tooltip }: { tooltip?: string } =
 	const [progress, setProgress] = useState(0);
 	const [totalImages, setTotalImages] = useState(0);
 	const [totalThumbnails, setTotalThumbnails] = useState(0);
+	const [pendingRun, setPendingRun] = useState<'now' | 'background' | null>(null);
+	const [disabledSizes, setDisabledSizes] = useState<string[]>([]);
 	const [regenStats, setRegenStats] = useState({
 		processed: 0,
 		created: 0,
@@ -51,6 +56,7 @@ export default function RegenerateThumbnails({ tooltip }: { tooltip?: string } =
 	});
 	const pollRef = useRef<ReturnType<typeof setInterval> | null>(null);
 	const generationRef = useRef(0);
+	const reportRun = useReportRun();
 
 	const stopPolling = useCallback(() => {
 		if (pollRef.current) {
@@ -91,19 +97,28 @@ export default function RegenerateThumbnails({ tooltip }: { tooltip?: string } =
 						setRegenerating(false);
 						stopPolling();
 						refreshStats();
+						reportRun({ feature: 'thumbnails', handled: res.data.processed, failed: res.data.failed || 0, notFound: res.data.not_found, saved: res.data.space_saved, cancelled: res.data.cancelled });
 					}
 				}
 			} catch {
 				// keep polling
 			}
 		}, 5000);
-	}, [stopPolling, refreshStats]);
+	}, [stopPolling, refreshStats, reportRun]);
 
 	useEffect(() => {
 		getDashboardStats()
 			.then((res: any) => {
 				if (res?.data?.total_images != null) {
 					setTotalImages(Number(res.data.total_images) || 0);
+				}
+			})
+			.catch(() => { });
+
+		getDisabledThumbnails()
+			.then((res) => {
+				if (Array.isArray(res?.data)) {
+					setDisabledSizes(res.data);
 				}
 			})
 			.catch(() => { });
@@ -273,6 +288,7 @@ export default function RegenerateThumbnails({ tooltip }: { tooltip?: string } =
 				} else {
 					setRegenerating(false);
 					refreshStats();
+					reportRun({ feature: 'thumbnails', handled: processedCount, failed, notFound, saved: spaceSaved });
 				}
 			} catch (err) {
 				if (generationRef.current !== myGen) return;
@@ -441,14 +457,14 @@ export default function RegenerateThumbnails({ tooltip }: { tooltip?: string } =
 
 								<div className="flex justify-center gap-6 mt-8">
 									<button
-										onClick={handleRegenerateNow}
+										onClick={() => setPendingRun('now')}
 										disabled={!chunkSize.trim() || regenerating}
 										className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 border border-thumbpress-primary bg-white text-thumbpress-primary py-2.5 w-[225px] cursor-pointer"
 									>
 										{__('Regenerate Now', 'image-sizes')}
 									</button>
 									<button
-										onClick={handleRegenerateBackground}
+										onClick={() => setPendingRun('background')}
 										disabled={!chunkSize.trim() || regenerating}
 										className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 bg-thumbpress-primary text-white border border-thumbpress-primary py-2.5 w-[225px] cursor-pointer"
 									>
@@ -563,6 +579,40 @@ export default function RegenerateThumbnails({ tooltip }: { tooltip?: string } =
 					)}
 				</Card>
 			</PluginPage>
+			<ConfirmPopup
+				open={pendingRun !== null}
+				title={__('Thumbnails will be deleted and rebuilt', 'image-sizes')}
+				description={[
+					totalImages > 0
+						? sprintf(
+							/* translators: %s: number of images */
+							_n('The existing thumbnails of %s image are deleted and rebuilt from your current sizes.', 'The existing thumbnails of all %s images are deleted and rebuilt from your current sizes.', totalImages, 'image-sizes'),
+							numberFormat(totalImages)
+						)
+						: __('The existing thumbnails of every image are deleted and rebuilt from your current sizes.', 'image-sizes'),
+					disabledSizes.length > 0
+						? sprintf(
+							/* translators: %s: comma-separated list of image size names */
+							__('Sizes turned off in Settings are deleted and not rebuilt: %s.', 'image-sizes'),
+							disabledSizes.join(', ')
+						)
+						: '',
+					__('This can\'t be undone.', 'image-sizes'),
+				].filter(Boolean).join(' ')}
+				confirmLabel={__('Delete and regenerate', 'image-sizes')}
+				cancelLabel={__('Cancel', 'image-sizes')}
+				icon={<RefreshCw size={64} strokeWidth={1.5} />}
+				onCancel={() => setPendingRun(null)}
+				onConfirm={() => {
+					const run = pendingRun;
+					setPendingRun(null);
+					if (run === 'now') {
+						handleRegenerateNow();
+					} else if (run === 'background') {
+						handleRegenerateBackground();
+					}
+				}}
+			/>
 		</>
 	);
 }

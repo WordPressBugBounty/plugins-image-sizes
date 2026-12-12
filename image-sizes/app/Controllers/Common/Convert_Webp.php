@@ -38,6 +38,18 @@ class Convert_Webp extends Image_Converter {
 	 */
 	const BATCH_TIME_BUDGET = 15;
 
+	/**
+	 * Token of the background run in progress; a batch carrying another token stops.
+	 */
+	const RUN_OPTION = 'thumbpress_convert_run';
+
+	/**
+	 * Token of the run the current batch belongs to.
+	 *
+	 * @var string
+	 */
+	private $run = '';
+
 	protected function get_config() {
 		return array(
 			'format'              => 'webp',
@@ -59,7 +71,7 @@ class Convert_Webp extends Image_Converter {
 
 	public function __construct() {
 		parent::__construct();
-		$this->action( 'thumbpress_convert_all_image', array( $this, 'convert_all_image' ), 10, 2 );
+		$this->action( 'thumbpress_convert_all_image', array( $this, 'convert_all_image' ), 10, 3 );
 		$this->action( 'admin_init', array( $this, 'rearm_stalled_conversion' ) );
 	}
 
@@ -89,6 +101,7 @@ class Convert_Webp extends Image_Converter {
 			array(
 				'last_id'      => (int) get_option( self::LAST_ID_OPTION, 0 ),
 				'file_formats' => $formats,
+				'run'          => (string) get_option( self::RUN_OPTION, '' ),
 			)
 		);
 	}
@@ -112,7 +125,7 @@ class Convert_Webp extends Image_Converter {
 		return $this->convert_image( $source );
 	}
 
-	public function convert_all_image( $last_id = 0, $file_formats = array( 'jpeg', 'png', 'jpg' ) ) {
+	public function convert_all_image( $last_id = 0, $file_formats = array( 'jpeg', 'png', 'jpg' ), $run = '' ) {
 		require_once ABSPATH . 'wp-admin/includes/image.php';
 		global $wpdb;
 
@@ -124,7 +137,9 @@ class Convert_Webp extends Image_Converter {
 		$converted_count   = (int) get_option( 'thumbpress_convert_total_converted', 0 );
 		$space_saved       = (int) get_option( 'thumbpress_convert_space_saved', 0 );
 
-		if ( ! $total_attachments ) {
+		$this->run = (string) $run;
+
+		if ( ! $total_attachments || $this->run_replaced() ) {
 			return;
 		}
 
@@ -179,6 +194,10 @@ class Convert_Webp extends Image_Converter {
 		$batch_skipped   = 0;
 
 		foreach ( $attachments as $attachment ) {
+			if ( $this->run_replaced() ) {
+				break;
+			}
+
 			$img_id      = (int) $attachment->ID;
 			$new_last_id = $img_id;
 
@@ -377,6 +396,10 @@ class Convert_Webp extends Image_Converter {
 
 		thumbpress_add_space_saved( $batch_saved, $batch_grown );
 
+		if ( $this->run_replaced() ) {
+			return;
+		}
+
 		$processed_count += $done;
 		$is_complete      = ( $processed_count >= $total_attachments );
 
@@ -388,6 +411,7 @@ class Convert_Webp extends Image_Converter {
 					array(
 						'last_id'      => $new_last_id,
 						'file_formats' => $file_formats,
+						'run'          => $this->run,
 					)
 				);
 			}
@@ -397,6 +421,22 @@ class Convert_Webp extends Image_Converter {
 			delete_option( self::INFLIGHT_OPTION );
 			$this->clear_webp_caches();
 		}
+	}
+
+	/**
+	 * Whether cancel or a newer run has replaced the run the current batch belongs to.
+	 *
+	 * @return bool
+	 */
+	private function run_replaced() {
+		global $wpdb;
+
+		if ( '' === $this->run ) {
+			return false;
+		}
+
+		// Read the database, not the option cache: cancel and restart happen in another request.
+		return $this->run !== $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", self::RUN_OPTION ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- must bypass this request's option cache.
 	}
 
 	/**
@@ -466,6 +506,11 @@ class Convert_Webp extends Image_Converter {
 
 		delete_option( self::INFLIGHT_OPTION );
 		delete_option( self::INFLIGHT_STATE_OPTION );
+
+		if ( $this->run_replaced() ) {
+			return;
+		}
+
 		update_option( 'thumbpress_convert_progress', $processed >= $total ? 100 : min( 99, floor( $progress ) ) );
 		// The last row actually converted, never the page end — a resume must not skip work.
 		update_option( self::LAST_ID_OPTION, $last_id );

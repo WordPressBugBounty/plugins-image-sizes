@@ -1,11 +1,13 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { addAction, removeAction } from '@wordpress/hooks';
 import Sidebar from './Sidebar';
 import ExitIntentPopup from '../pro-page/ExitIntentPopup';
 import EvergreenExitIntentPopup from '../pro-page/EvergreenExitIntentPopup';
 import WhatsNewPopup from './WhatsNewPopup';
 import ReviewPrompt from './ReviewPrompt';
-import { dismissWhatsNew } from '../../api';
+import { dismissWhatsNew, saveReviewAnswer } from '../../api';
+import { reviewAsk, RUN_FINISHED, FinishedRun, ReviewAsk } from '../../lib/review';
 
 interface NavItemData {
 	to: string;
@@ -45,18 +47,43 @@ export default function Layout( { navItems }: LayoutProps ) {
 		navigate( path );
 	};
 
-	// Review prompt: the server decides (due after install, not yet answered). It answers itself.
-	const [ showReview, setShowReview ] = useState( false );
+	// Review prompt: one second after a run goes well, while the server allows another ask.
+	const [ review, setReview ] = useState< ReviewAsk | null >( null );
+	const reviewDue = useRef( !! window.THUMBPRESS?.show_review );
+	const whatsNewOpen = useRef( false );
+	whatsNewOpen.current = showWhatsNew;
+	const currentPath = useRef( location.pathname );
+	currentPath.current = location.pathname;
 
 	useEffect( () => {
-		if ( ! window.THUMBPRESS?.show_review ) return;
-		const id = setTimeout( () => setShowReview( true ), 2500 );
-		return () => clearTimeout( id );
+		let timer: ReturnType< typeof setTimeout > | undefined;
+
+		addAction( RUN_FINISHED, 'thumbpress/review-prompt', ( run: FinishedRun ) => {
+			const ask = reviewAsk( run );
+			if ( ! ask || ! reviewDue.current ) return;
+
+			const ranOn = currentPath.current;
+			clearTimeout( timer );
+			timer = setTimeout( () => {
+				if ( ranOn !== currentPath.current || whatsNewOpen.current || document.querySelector( '[aria-modal="true"]' ) ) return;
+
+				reviewDue.current = false;
+				setReview( ask );
+				saveReviewAnswer( 'shown' ).then( ( res ) => {
+					if ( ! res?.show ) setReview( null );
+				} ).catch( () => {} );
+			}, 1000 );
+		} );
+
+		return () => {
+			clearTimeout( timer );
+			removeAction( RUN_FINISHED, 'thumbpress/review-prompt' );
+		};
 	}, [] );
 
 	const isProInstalled = () => typeof window.THUMBPRESS_PRO !== 'undefined';
 
-	// Which variant to render: the dated BFCM sale popup while that campaign
+	// Which variant to render: the dated Summer Sale popup while that campaign
 	// is live, otherwise the evergreen TPTHANKS offer.
 	const isPromoActive = () => window.THUMBPRESS?.promo_active ?? false;
 
@@ -104,10 +131,13 @@ export default function Layout( { navItems }: LayoutProps ) {
 				/>
 			) }
 
-			{ showReview && ! showWhatsNew && (
+			{ review && ! showWhatsNew && (
 				<ReviewPrompt
+					feature={ review.feature }
+					question={ review.question }
+					result={ review.result }
 					email={ window.THUMBPRESS?.review_email || '' }
-					onClose={ () => setShowReview( false ) }
+					onClose={ () => setReview( null ) }
 				/>
 			) }
 

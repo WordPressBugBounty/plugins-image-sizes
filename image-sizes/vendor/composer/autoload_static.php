@@ -38,6 +38,7 @@ class ComposerStaticInitd5395a936ea7b3fa018c8b97f69f4af0
         'Codexpert\\ThumbPress\\API\\Convert_Avif' => __DIR__ . '/../..' . '/app/API/Convert_Avif.php',
         'Codexpert\\ThumbPress\\API\\Convert_Webp' => __DIR__ . '/../..' . '/app/API/Convert_Webp.php',
         'Codexpert\\ThumbPress\\API\\Dashboard' => __DIR__ . '/../..' . '/app/API/Dashboard.php',
+        'Codexpert\\ThumbPress\\API\\NiroHelp' => __DIR__ . '/../..' . '/app/API/NiroHelp.php',
         'Codexpert\\ThumbPress\\API\\Regenerate' => __DIR__ . '/../..' . '/app/API/Regenerate.php',
         'Codexpert\\ThumbPress\\API\\Review' => __DIR__ . '/../..' . '/app/API/Review.php',
         'Codexpert\\ThumbPress\\API\\Scan' => __DIR__ . '/../..' . '/app/API/Scan.php',

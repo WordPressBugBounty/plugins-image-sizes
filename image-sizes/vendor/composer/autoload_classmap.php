@@ -18,6 +18,7 @@ return array(
     'Codexpert\\ThumbPress\\API\\Convert_Avif' => $baseDir . '/app/API/Convert_Avif.php',
     'Codexpert\\ThumbPress\\API\\Convert_Webp' => $baseDir . '/app/API/Convert_Webp.php',
     'Codexpert\\ThumbPress\\API\\Dashboard' => $baseDir . '/app/API/Dashboard.php',
+    'Codexpert\\ThumbPress\\API\\NiroHelp' => $baseDir . '/app/API/NiroHelp.php',
     'Codexpert\\ThumbPress\\API\\Regenerate' => $baseDir . '/app/API/Regenerate.php',
     'Codexpert\\ThumbPress\\API\\Review' => $baseDir . '/app/API/Review.php',
     'Codexpert\\ThumbPress\\API\\Scan' => $baseDir . '/app/API/Scan.php',

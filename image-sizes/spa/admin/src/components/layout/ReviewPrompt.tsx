@@ -1,50 +1,50 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { X, Heart, Star } from 'lucide-react';
+import { X, Heart, Star, ThumbsUp, ThumbsDown } from 'lucide-react';
 import { saveReviewAnswer, sendReviewFeedback } from '../../api';
+import { ReviewFeature } from '../../lib/review';
 
 const REVIEW_URL = 'https://wordpress.org/support/plugin/image-sizes/reviews/#new-post';
 
-type Step = 'ask' | 'happy' | 'unhappy' | 'thanks';
+type Step = 'ask' | 'happy' | 'unhappy' | 'feedback' | 'thanks';
 
 interface Props {
+	feature: ReviewFeature;
+	question: string;
+	result: string;
 	/** Pre-filled reply address; the admin can change it. */
 	email: string;
 	onClose: () => void;
 }
 
-/**
- * Asks once, in a corner card, a while after install, whether ThumbPress is working out. Happy goes to WordPress.org;
- * unhappy can tell us privately, or still leave a public review. Closing it (X, Escape) counts as
- * "Maybe later": the server snoozes it, and a second "later" ends it for good.
- */
-export default function ReviewPrompt( { email, onClose }: Props ) {
+/** Asks in a corner card whether the run that just finished went well; Yes can review or send feedback, Not really sends feedback. */
+export default function ReviewPrompt( { feature, question, result, email, onClose }: Props ) {
 	const card = useRef<HTMLDivElement>( null );
+	const field = useRef<HTMLTextAreaElement>( null );
 	const [ step, setStep ] = useState< Step >( 'ask' );
 	const [ message, setMessage ] = useState( '' );
 	const [ reply, setReply ] = useState( email );
 	const [ sending, setSending ] = useState( false );
 	const [ error, setError ] = useState( '' );
-
-	const later = () => {
-		// "thanks" means the server already has the outcome; closing must not snooze over it.
-		if ( step !== 'thanks' ) {
-			saveReviewAnswer( 'later' ).catch( () => {} );
-		}
-		onClose();
-	};
+	const writing = step === 'unhappy' || step === 'feedback';
 
 	useEffect( () => {
-		card.current?.focus();
+		( writing ? field : card ).current?.focus();
 
 		const onKey = ( e: KeyboardEvent ) => {
 			if ( 'Escape' === e.key ) {
-				later();
+				onClose();
 			}
 		};
 
 		document.addEventListener( 'keydown', onKey );
 		return () => document.removeEventListener( 'keydown', onKey );
+	}, [ step ] );
+
+	useEffect( () => {
+		if ( step !== 'thanks' ) return;
+		const id = setTimeout( onClose, 3000 );
+		return () => clearTimeout( id );
 	}, [ step ] );
 
 	const leaveReview = () => {
@@ -58,12 +58,13 @@ export default function ReviewPrompt( { email, onClose }: Props ) {
 		onClose();
 	};
 
-	const send = async () => {
+	const send = async ( event: React.FormEvent ) => {
+		event.preventDefault();
 		setSending( true );
 		setError( '' );
 
 		try {
-			await sendReviewFeedback( message, reply );
+			await sendReviewFeedback( message, reply, feature );
 			setStep( 'thanks' );
 		} catch ( e: any ) {
 			setError( e?.message || __( 'Feedback could not be sent right now. Please try again.', 'image-sizes' ) );
@@ -73,8 +74,8 @@ export default function ReviewPrompt( { email, onClose }: Props ) {
 	};
 
 	const primary = 'cursor-pointer rounded-lg border-0 bg-thumbpress-primary px-5 py-3 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50';
-	const secondary = 'cursor-pointer rounded-lg border border-solid border-[#E2E8F0] bg-white px-5 py-3 text-sm font-medium text-thumbpress-title transition-colors hover:bg-gray-50';
-	const link = 'cursor-pointer border-0 bg-transparent p-0 text-sm text-[#64748B] underline underline-offset-2';
+	const answer = 'inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-solid border-[#E2E8F0] bg-white px-5 py-3 text-sm font-medium text-thumbpress-title transition-colors hover:border-thumbpress-primary hover:bg-[#F1EBFF]';
+	const link = 'cursor-pointer border-0 bg-transparent p-0 text-sm text-[#64748B] underline underline-offset-2 hover:text-thumbpress-primary';
 
 	return (
 		<div
@@ -87,7 +88,7 @@ export default function ReviewPrompt( { email, onClose }: Props ) {
 			<div aria-hidden="true" className="absolute inset-x-0 top-0 h-1.5 bg-thumbpress-pro-yellow" />
 			<button
 				type="button"
-				onClick={ step === 'thanks' ? onClose : later }
+				onClick={ onClose }
 				className="absolute right-4 top-5 cursor-pointer rounded-full border-0 bg-transparent p-1 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600"
 				aria-label={ __( 'Close', 'image-sizes' ) }
 			>
@@ -100,17 +101,22 @@ export default function ReviewPrompt( { email, onClose }: Props ) {
 						{ __( 'QUICK QUESTION', 'image-sizes' ) }
 					</span>
 					<h3 id="thumbpress-review-title" className="m-0 mb-2 pr-8 text-lg font-bold text-thumbpress-title">
-						{ __( 'Is ThumbPress working well for you?', 'image-sizes' ) }
+						{ question }
 					</h3>
 					<p className="m-0 mb-5 text-sm leading-relaxed text-[#64748B]">
-						{ __( 'It only takes a second, and it helps us a lot.', 'image-sizes' ) }
+						{ result }
 					</p>
-					<div className="flex gap-2">
-						<button type="button" className={ primary } onClick={ () => setStep( 'happy' ) }>{ __( 'Yes, I like it', 'image-sizes' ) }</button>
-						<button type="button" className={ secondary } onClick={ () => setStep( 'unhappy' ) }>{ __( 'Not really', 'image-sizes' ) }</button>
+					<div className="grid grid-cols-2 gap-2">
+						<button type="button" className={ answer } onClick={ () => setStep( 'happy' ) }>
+							<ThumbsUp size={ 18 } className="text-thumbpress-primary" />
+							{ __( 'Yes', 'image-sizes' ) }
+						</button>
+						<button type="button" className={ answer } onClick={ () => setStep( 'unhappy' ) }>
+							<ThumbsDown size={ 18 } className="text-thumbpress-primary" />
+							{ __( 'Not really', 'image-sizes' ) }
+						</button>
 					</div>
-					<div className="mt-3 flex justify-between">
-						<button type="button" className={ link } onClick={ later }>{ __( 'Maybe later', 'image-sizes' ) }</button>
+					<div className="mt-3 flex justify-end">
 						<button type="button" className={ link } onClick={ never }>{ __( 'Don’t ask again', 'image-sizes' ) }</button>
 					</div>
 				</>
@@ -126,25 +132,29 @@ export default function ReviewPrompt( { email, onClose }: Props ) {
 						{ __( 'Would you share it with others in a quick review on WordPress.org? It helps other site owners find ThumbPress.', 'image-sizes' ) }
 					</p>
 					<button type="button" className={ `${ primary } w-full` } onClick={ leaveReview }>{ __( 'Leave a review', 'image-sizes' ) }</button>
-					<div className="mt-3">
-						<button type="button" className={ link } onClick={ later }>{ __( 'Maybe later', 'image-sizes' ) }</button>
+					<div className="mt-3 flex justify-end">
+						<button type="button" className={ link } onClick={ () => setStep( 'feedback' ) }>{ __( 'Send feedback', 'image-sizes' ) }</button>
 					</div>
 				</>
 			) }
 
-			{ step === 'unhappy' && (
-				<>
+			{ writing && (
+				<form onSubmit={ send }>
 					<h3 id="thumbpress-review-title" className="m-0 mb-2 pr-8 text-lg font-bold text-thumbpress-title">
-						{ __( 'Sorry to hear that. What went wrong?', 'image-sizes' ) }
+						{ step === 'unhappy' ? __( 'Sorry to hear that. What went wrong?', 'image-sizes' ) : __( 'What would you like to tell us?', 'image-sizes' ) }
 					</h3>
-					<p className="m-0 mb-4 text-base leading-relaxed text-[#64748B]">
-						{ __( 'Tell us and we’ll do our best to fix it.', 'image-sizes' ) }
-					</p>
+					{ step === 'unhappy' && (
+						<p className="m-0 mb-4 text-base leading-relaxed text-[#64748B]">
+							{ __( 'Tell us and we’ll do our best to fix it.', 'image-sizes' ) }
+						</p>
+					) }
 					<textarea
+						ref={ field }
 						value={ message }
 						onChange={ ( e ) => setMessage( e.target.value ) }
 						maxLength={ 2000 }
 						rows={ 4 }
+						aria-label={ __( 'Your feedback', 'image-sizes' ) }
 						placeholder={ __( 'What could be better?', 'image-sizes' ) }
 						className="mb-2 w-full resize-none rounded-lg border border-solid border-[#E2E8F0] p-3 text-sm text-thumbpress-title"
 					/>
@@ -152,23 +162,20 @@ export default function ReviewPrompt( { email, onClose }: Props ) {
 						type="email"
 						value={ reply }
 						onChange={ ( e ) => setReply( e.target.value ) }
+						aria-label={ __( 'Your email', 'image-sizes' ) }
 						placeholder={ __( 'Your email, so we can reply', 'image-sizes' ) }
 						className="mb-2 w-full rounded-lg border border-solid border-[#E2E8F0] p-3 text-sm text-thumbpress-title"
 					/>
-					<p className="m-0 mb-3 text-xs leading-relaxed text-[#94A3B8]">
-						{ __( 'Sending shares this message, your email, your name and your site address with the ThumbPress team. Nothing is sent unless you click Send.', 'image-sizes' ) }
+					<p className="m-0 mb-3 text-xs leading-relaxed text-[#64748B]">
+						{ __( 'Sending shares this message, your email, your name, your site address and the feature you used with the ThumbPress team. Nothing is sent unless you click Send feedback.', 'image-sizes' ) }
 					</p>
 					{ error && <p role="alert" className="m-0 mb-3 text-xs text-[#FF3A52]">{ error }</p> }
-					<div className="flex gap-2">
-						<button type="button" className={ primary } disabled={ sending || ! message.trim() || ! reply.trim() } onClick={ send }>
+					<div className="flex flex-wrap items-center gap-x-3.5 gap-y-2.5">
+						<button type="submit" className={ primary } disabled={ sending || ! message.trim() || ! reply.trim() }>
 							{ sending ? __( 'Sending…', 'image-sizes' ) : __( 'Send feedback', 'image-sizes' ) }
 						</button>
-						<button type="button" className={ secondary } onClick={ later }>{ __( 'Maybe later', 'image-sizes' ) }</button>
 					</div>
-					<div className="mt-3">
-						<button type="button" className={ link } onClick={ leaveReview }>{ __( 'Leave a public review instead', 'image-sizes' ) }</button>
-					</div>
-				</>
+				</form>
 			) }
 
 			{ step === 'thanks' && (

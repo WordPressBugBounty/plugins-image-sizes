@@ -11,6 +11,7 @@ use Codexpert\ThumbPress\API\Convert_Webp;
 use Codexpert\ThumbPress\API\Convert_Avif;
 use Codexpert\ThumbPress\API\Settings;
 use Codexpert\ThumbPress\API\Dashboard;
+use Codexpert\ThumbPress\API\NiroHelp;
 use Codexpert\ThumbPress\API\Review;
 use Codexpert\ThumbPress\API\Scan;
 use Codexpert\ThumbPress\API\Setup;
@@ -193,6 +194,7 @@ class API {
 				'methods'             => WP_REST_Server::CREATABLE,
 				'callback'            => function () {
 					update_option( 'thumbpress_regenerate_cancelled', true );
+					delete_option( Thumbnails_Controller::RUN_OPTION );
 					as_unschedule_all_actions( 'thumbpress_regenerate_all_image' );
 					delete_option( Thumbnails_Controller::OFFSET_OPTION );
 					delete_option( Thumbnails_Controller::LAST_ID_OPTION );
@@ -216,6 +218,7 @@ class API {
 				'methods'             => WP_REST_Server::CREATABLE,
 				'callback'            => function () {
 					update_option( 'thumbpress_webp_cancelled', true );
+					delete_option( Convert_Webp_Controller::RUN_OPTION );
 					as_unschedule_all_actions( 'thumbpress_convert_all_image' );
 					delete_option( Convert_Webp_Controller::LAST_ID_OPTION );
 					delete_option( Convert_Webp_Controller::FORMATS_OPTION );
@@ -568,23 +571,6 @@ class API {
 		);
 
 		/**
-		 * Dismiss the BFCM banner on the Pro page. The server stamps the time itself, so the
-		 * browser cannot store anything else; the banner stays hidden for 7 days.
-		 */
-		register_rest_route(
-			$this->namespace,
-			'/promo/banner/dismiss',
-			array(
-				'methods'             => WP_REST_Server::CREATABLE,
-				'callback'            => function () {
-					update_option( 'thumbpress_bfcm_banner_dismissed_at', time(), false );
-					return rest_ensure_response( array( 'success' => true ) );
-				},
-				'permission_callback' => array( $this, 'is_admin' ),
-			)
-		);
-
-		/**
 		 * Dismiss the "What's new" popup. The server stamps the announced version itself, so the
 		 * browser cannot store anything else.
 		 */
@@ -602,7 +588,7 @@ class API {
 		);
 
 		/**
-		 * Review prompt: an answer ("later" / "never" / "reviewed"), and unhappy feedback for our CRM.
+		 * Review prompt: a show or an answer ("shown" / "never" / "reviewed"), and feedback for our CRM.
 		 */
 		register_rest_route(
 			$this->namespace,
@@ -626,10 +612,32 @@ class API {
 				'args'                => array(
 					'message' => array( 'type' => 'string' ),
 					'email'   => array( 'type' => 'string' ),
+					'feature' => array( 'type' => 'string' ),
 				),
 				'permission_callback' => array( $this, 'is_admin' ),
 			)
 		);
+
+		/**
+		 * NiroHelp header button: download, then activate (two calls, so the button can show each
+		 * step), and hide the button.
+		 */
+		$nirohelp = new NiroHelp();
+		foreach ( array(
+			'download'    => 'download',
+			'activate'    => 'activate',
+			'hide-button' => 'hide_button',
+		) as $route => $method ) {
+			register_rest_route(
+				$this->namespace,
+				'/nirohelp/' . $route,
+				array(
+					'methods'             => WP_REST_Server::CREATABLE,
+					'callback'            => array( $nirohelp, $method ),
+					'permission_callback' => array( $this, 'is_admin' ),
+				)
+			);
+		}
 
 		/**
 		 * Dashboard Stats API

@@ -135,6 +135,8 @@ class Regenerate {
 		global $wpdb;
 
 		as_unschedule_all_actions( 'thumbpress_regenerate_all_image' );
+		$run = wp_generate_uuid4();
+		update_option( Thumbnails::RUN_OPTION, $run, false );
 		delete_option( 'thumbpress_regenerate_cancelled' );
 		delete_option( Thumbnails::OFFSET_OPTION );
 		delete_option( Thumbnails::LAST_ID_OPTION );
@@ -159,7 +161,7 @@ class Regenerate {
 		update_option( 'thumbpress_regenerate_total_image', $total_images );
 
 		$offset    = 0;
-		$action_id = as_schedule_single_action( wp_date( 'U' ) - 10, 'thumbpress_regenerate_all_image', array( 'offset' => $offset ) );
+		$action_id = as_schedule_single_action( wp_date( 'U' ) - 10, 'thumbpress_regenerate_all_image', array( 'offset' => $offset, 'last_id' => 0, 'run' => $run ) );
 
 		if ( ! $action_id ) {
 			return $this->response_error( __( 'Failed to schedule action.', 'image-sizes' ) );
@@ -237,11 +239,13 @@ class Regenerate {
 				'deleted'           => $deleted,
 				'created'           => $created,
 				'total'             => $total,
+				'space_saved'       => $space_saved,
 				'space_saved_label' => $space_saved_label,
 				'not_found'         => $not_found,
 				'failed'            => $failed,
 				'failed_images'     => $failed_images,
 				'is_complete'       => $progress >= 100,
+				'cancelled'         => (bool) get_option( 'thumbpress_regenerate_cancelled', false ),
 			)
 		);
 	}

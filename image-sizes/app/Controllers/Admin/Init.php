@@ -3,11 +3,10 @@ namespace Codexpert\ThumbPress\Controllers\Admin;
 
 defined( 'ABSPATH' ) || exit;
 
-use Codexpert\ThumbPress\API\Compression_Check;
 use Codexpert\ThumbPress\API\Dashboard;
+use Codexpert\ThumbPress\API\NiroHelp;
 use Codexpert\ThumbPress\API\Review;
 use Codexpert\ThumbPress\Bootstrap\Activator;
-use Codexpert\ThumbPress\Models\Hash_Index;
 use Codexpert\ThumbPress\Traits\Hook;
 use Codexpert\ThumbPress\Traits\Asset;
 
@@ -34,39 +33,7 @@ class Init {
 	 * Each campaign gets its own option, so dismissing one offer does not
 	 * silently hide every future one. Bump this when the campaign changes.
 	 */
-	const OFFER_DISMISSED_OPTION = 'thumbpress_bfcm_offer_dismissed';
-
-	/**
-	 * Same, for the extended holiday phase. It has its own option so a site that
-	 * dismissed the BFCM bar sees the new message once.
-	 */
-	const HOLIDAY_OFFER_DISMISSED_OPTION = 'thumbpress_holiday_offer_dismissed';
-
-	/**
-	 * Transient caching the two numbers the offer message can quote, so the admin
-	 * bar (every admin and front-end page) never runs a count on its own.
-	 */
-	const OFFER_FACTS_TRANSIENT = 'thumbpress_offer_facts';
-
-	/**
-	 * Images over this many KB count as "large" in the offer message.
-	 */
-	const OFFER_LARGE_KB = 1024;
-
-	/**
-	 * Fewest large images worth quoting; below it the generic message shows.
-	 */
-	const OFFER_MIN_LARGE = 3;
-
-	/**
-	 * In the holiday phase the countdown appears only this close to the end.
-	 */
-	const HOLIDAY_COUNTDOWN_WINDOW = 3 * DAY_IN_SECONDS;
-
-	/**
-	 * Default for how many times a day the offer shakes (filter `thumbpress_offer_shakes_per_day`).
-	 */
-	const OFFER_SHAKES_PER_DAY = 2;
+	const OFFER_DISMISSED_OPTION = 'thumbpress_summer_offer_dismissed';
 
 	/**
 	 * Option recording that the Media Health admin-bar notice was dismissed.
@@ -112,7 +79,7 @@ class Init {
 	}
 
 	/**
-	 * Whether the Black Friday upgrade offer should be shown to the current user.
+	 * Whether the Summer Special upgrade offer should be shown to the current user.
 	 *
 	 * Shown only while the promo campaign is live ({@see thumbpress_promo_active()}).
 	 * Hidden when Pro is active, when the user lacks the manage_options capability,
@@ -133,7 +100,7 @@ class Init {
 			return false;
 		}
 
-		if ( get_option( $this->offer_dismiss_option() ) ) {
+		if ( get_option( self::OFFER_DISMISSED_OPTION ) ) {
 			return false;
 		}
 
@@ -211,209 +178,19 @@ class Init {
 	}
 
 	/**
-	 * The dismissal option for the phase that is running.
-	 *
-	 * @return string
-	 */
-	protected function offer_dismiss_option() {
-		return 'holiday' === thumbpress_promo_phase() ? self::HOLIDAY_OFFER_DISMISSED_OPTION : self::OFFER_DISMISSED_OPTION;
-	}
-
-	/**
-	 * The two numbers the offer message can quote: what the compression check
-	 * estimates Pro would save, and how many images are over 1 MB. Cached for an
-	 * hour, and only read from sources that are already in the database: the
-	 * check's saved result, and the hash index once the scan has populated it.
-	 * Nothing here ever walks the library.
-	 *
-	 * @return array{saved_bytes:int,large:int}
-	 */
-	protected function offer_facts() {
-		$facts = get_transient( self::OFFER_FACTS_TRANSIENT );
-
-		if ( is_array( $facts ) ) {
-			return $facts;
-		}
-
-		$check = Compression_Check::get_result();
-		$facts = array(
-			'saved_bytes' => ( $check && ! empty( $check['worth'] ) ) ? (int) $check['saved_bytes'] : 0,
-			'large'       => Hash_Index::is_ready() ? Hash_Index::large_count( self::OFFER_LARGE_KB ) : 0,
-		);
-
-		set_transient( self::OFFER_FACTS_TRANSIENT, $facts, HOUR_IN_SECONDS );
-
-		return $facts;
-	}
-
-	/**
-	 * Which value line the offer leads with: `saved` (the estimate), `large`
-	 * (images over 1 MB) or `generic`. The sale and its discount are in all three.
-	 *
-	 * @param array $facts Output of {@see offer_facts()}.
-	 * @return string
-	 */
-	protected function offer_variant( $facts ) {
-		if ( ! empty( $facts['saved_bytes'] ) ) {
-			return 'saved';
-		}
-
-		if ( ! empty( $facts['large'] ) && $facts['large'] >= self::OFFER_MIN_LARGE ) {
-			return 'large';
-		}
-
-		return 'generic';
-	}
-
-	/**
-	 * The offer's message, without the countdown.
-	 *
-	 * @param string $variant `saved`, `large` or `generic`.
-	 * @param string $phase   `bfcm` or `holiday`.
-	 * @param array  $facts   Output of {@see offer_facts()}.
-	 * @return string Plain text.
-	 */
-	protected function offer_text( $variant, $phase, $facts ) {
-		if ( 'saved' === $variant ) {
-			/* translators: %s: formatted size, for example "340 MB". */
-			return sprintf( __( 'Pro can save ~%s on your images - up to 70%% OFF', 'image-sizes' ), size_format( (int) $facts['saved_bytes'] ) );
-		}
-
-		if ( 'large' === $variant ) {
-			return sprintf(
-				/* translators: %d: number of images over 1 MB. */
-				_n( '%d image over 1 MB - fix it at up to 70%% OFF', '%d images over 1 MB - fix them at up to 70%% OFF', (int) $facts['large'], 'image-sizes' ),
-				(int) $facts['large']
-			);
-		}
-
-		if ( 'holiday' === $phase ) {
-			return __( 'ThumbPress: Holiday Sale - Up to 70% OFF', 'image-sizes' );
-		}
-
-		return __( 'ThumbPress: BFCM - Up to 70% OFF', 'image-sizes' );
-	}
-
-	/**
-	 * Seconds until the current phase ends.
-	 *
-	 * @param string $phase `bfcm` or `holiday`.
-	 * @return int
-	 */
-	protected function offer_seconds_left( $phase ) {
-		$end = thumbpress_promo_end_timestamp();
-
-		if ( 'bfcm' === $phase ) {
-			$end = min( $end, thumbpress_promo_phase_end_timestamp() );
-		}
-
-		return max( 0, $end - time() );
-	}
-
-	/**
-	 * The unit letters the countdown uses, translated once for PHP and the JS ticker.
-	 *
-	 * @return array{d:string,h:string,m:string,s:string}
-	 */
-	protected static function countdown_units() {
-		return array(
-			'd' => _x( 'd', 'countdown unit: days', 'image-sizes' ),
-			'h' => _x( 'h', 'countdown unit: hours', 'image-sizes' ),
-			'm' => _x( 'm', 'countdown unit: minutes', 'image-sizes' ),
-			's' => _x( 's', 'countdown unit: seconds', 'image-sizes' ),
-		);
-	}
-
-	/**
-	 * Remaining time as the countdown shows it: one pill per unit, "3d 04h 12m 09s".
-	 * Leading units that are zero are left out ("04h 12m 09s", then "12m 09s"); the
-	 * minutes and seconds always show. The JS ticker in render_offer_assets() builds
-	 * the same markup.
-	 *
-	 * @param int $seconds Seconds left.
-	 * @return string HTML, already escaped.
-	 */
-	public static function format_remaining( $seconds ) {
-		$seconds = max( 0, (int) $seconds );
-		$units   = self::countdown_units();
-		$days    = intdiv( $seconds, DAY_IN_SECONDS );
-		$hours   = intdiv( $seconds % DAY_IN_SECONDS, HOUR_IN_SECONDS );
-		$parts   = array();
-
-		if ( $days > 0 ) {
-			$parts[] = array( (string) $days, $units['d'] );
-		}
-
-		if ( $days > 0 || $hours > 0 ) {
-			$parts[] = array( sprintf( '%02d', $hours ), $units['h'] );
-		}
-
-		$parts[] = array( sprintf( '%02d', intdiv( $seconds % HOUR_IN_SECONDS, MINUTE_IN_SECONDS ) ), $units['m'] );
-		$parts[] = array( sprintf( '%02d', $seconds % MINUTE_IN_SECONDS ), $units['s'] );
-
-		$html = array();
-		foreach ( $parts as $part ) {
-			$html[] = '<span class="thumbpress-offer-unit"><b>' . esc_html( $part[0] ) . '</b><i>' . esc_html( $part[1] ) . '</i></span>';
-		}
-
-		return implode( ' ', $html );
-	}
-
-	/**
-	 * The offer's tail: a live countdown, or the end date.
-	 *
-	 * BFCM always counts down to its end. The holiday phase shows the end date
-	 * and only starts the countdown in its last days, so the bar never runs two
-	 * timers back to back.
-	 *
-	 * @param string $phase `bfcm` or `holiday`.
-	 * @return string HTML, already escaped.
-	 */
-	protected function offer_suffix( $phase ) {
-		$left = $this->offer_seconds_left( $phase );
-
-		if ( 'bfcm' === $phase || $left <= self::HOLIDAY_COUNTDOWN_WINDOW ) {
-			return sprintf(
-				'<span class="thumbpress-offer-countdown"><span class="thumbpress-offer-live" aria-hidden="true"></span><span class="thumbpress-offer-timer" data-seconds-left="%1$d">%2$s</span></span>',
-				$left,
-				self::format_remaining( $left )
-			);
-		}
-
-		// The end is exclusive (00:00 UTC of the next day), so the last day is one second earlier.
-		return '&middot; ' . sprintf(
-			/* translators: %s: the last day of the sale, for example "Dec 10". */
-			esc_html__( 'ends %s', 'image-sizes' ),
-			esc_html( wp_date( 'M j', thumbpress_promo_end_timestamp() - 1, new \DateTimeZone( 'UTC' ) ) )
-		);
-	}
-
-	/**
-	 * Add the upgrade offer node to the admin bar.
+	 * Add the Summer Special upgrade offer node to the admin bar.
 	 *
 	 * @param \WP_Admin_Bar $wp_admin_bar The admin bar instance.
 	 * @return void
 	 */
 	protected function add_offer_node( $wp_admin_bar ) {
-		$phase   = thumbpress_promo_phase();
-		$facts   = $this->offer_facts();
-		$variant = $this->offer_variant( $facts );
+		$upgrade_url = admin_url( 'admin.php?page=thumbpress#/pro?src=admin-bar-offer' );
 
-		$upgrade_url = add_query_arg(
-			array(
-				'utm_source'   => 'thumbpress-free',
-				'utm_medium'   => 'plugin',
-				'utm_campaign' => 'bfcm2026',
-				'utm_content'  => 'admin-bar-' . $phase . '-' . $variant,
-			),
-			'https://thumbpress.co/pricing'
-		);
+		$offer_text = esc_html__( 'ThumbPress: Summer Special - Up to 48% OFF', 'image-sizes' );
 
 		$title = sprintf(
-			'<span class="thumbpress-offer-dismiss" role="button" tabindex="0" aria-label="%4$s" title="%4$s">&times;</span><span class="thumbpress-offer-text"><span class="thumbpress-offer-msg">%1$s</span><span class="thumbpress-offer-short">%2$s</span> %3$s</span>',
-			esc_html( $this->offer_text( $variant, $phase, $facts ) ),
-			esc_html__( 'Up to 70% OFF', 'image-sizes' ),
-			$this->offer_suffix( $phase ),
+			'<span class="thumbpress-offer-text">%1$s</span><span class="thumbpress-offer-dismiss" role="button" tabindex="0" aria-label="%2$s" title="%2$s">&times;</span>',
+			$offer_text,
 			esc_attr__( 'Dismiss', 'image-sizes' )
 		);
 
@@ -422,10 +199,7 @@ class Init {
 				'id'    => 'thumbpress-offer',
 				'title' => $title,
 				'href'  => $upgrade_url,
-				'meta'  => array(
-					'class'  => 'thumbpress-offer-node',
-					'target' => '_blank',
-				),
+				'meta'  => array( 'class' => 'thumbpress-offer-node' ),
 			)
 		);
 	}
@@ -474,236 +248,33 @@ class Init {
 	 */
 	protected function render_offer_assets() {
 		$nonce = wp_create_nonce( 'thumbpress_dismiss_offer' );
-
-		/**
-		 * How many times a day the offer shakes to catch the eye, at most (0 turns it off).
-		 * Counted per browser, in localStorage, so the bar never writes to the database.
-		 */
-		$shakes_per_day = max( 0, (int) apply_filters( 'thumbpress_offer_shakes_per_day', self::OFFER_SHAKES_PER_DAY ) );
 		?>
 		<style>
 			#wpadminbar #wp-admin-bar-thumbpress-offer > .ab-item {
-				background: #FA9624;
-				color: #000 !important;
-				font-weight: 500;
-			}
-			/* A short shake, switched on by the script below only a couple of times a day. */
-			#wpadminbar #wp-admin-bar-thumbpress-offer > .ab-item.thumbpress-offer-shaking {
-				animation: thumbpress-offer-shake 0.8s ease-in-out 1;
+				background: #ea580c;
+				color: #fff !important;
+				font-weight: 600;
 			}
 			#wpadminbar #wp-admin-bar-thumbpress-offer:hover > .ab-item {
-				animation: none;
-				background: #E8850F;
-				color: #000 !important;
+				background: #c2410c;
+				color: #fff !important;
 			}
-			/* Core's `#wpadminbar *` sets font-weight 400 on every inner span, so the weight has to be
-			   set on the message spans themselves, not only on their wrapper. */
-			#wpadminbar #wp-admin-bar-thumbpress-offer .thumbpress-offer-text,
-			#wpadminbar #wp-admin-bar-thumbpress-offer .thumbpress-offer-msg,
-			#wpadminbar #wp-admin-bar-thumbpress-offer .thumbpress-offer-short {
-				font-weight: 500;
-			}
-			/* One line, never wrapped: a wrapped item is clipped by the 32px bar. The long message
-			   ellipsizes, and below 1280px it gives way to the short label so the countdown always fits. */
-			#wpadminbar #wp-admin-bar-thumbpress-offer > .ab-item {
-				white-space: nowrap;
-			}
-			#wpadminbar #wp-admin-bar-thumbpress-offer .thumbpress-offer-msg {
-				display: inline-block;
-				max-width: 480px;
-				overflow: hidden;
-				text-overflow: ellipsis;
-				vertical-align: top;
-			}
-			#wpadminbar #wp-admin-bar-thumbpress-offer .thumbpress-offer-short {
-				display: none;
-			}
-			@media ( max-width: 1279px ) {
-				#wpadminbar #wp-admin-bar-thumbpress-offer .thumbpress-offer-msg {
-					display: none;
-				}
-				#wpadminbar #wp-admin-bar-thumbpress-offer .thumbpress-offer-short {
-					display: inline;
-				}
-			}
-			/* One white badge around the whole countdown, like WooCommerce's "Store coming soon". */
-			#wpadminbar #wp-admin-bar-thumbpress-offer .thumbpress-offer-countdown {
-				display: inline-flex;
-				align-items: center;
-				gap: 6px;
-				margin: -4px 0 0 2px;
-				padding: 0 8px;
-				border-radius: 3px;
-				background: #fff;
-				color: #1B2538;
-				font-weight: 600;
-				line-height: 20px;
-				vertical-align: middle;
-				font-variant-numeric: tabular-nums;
-			}
-			/* Core's `#wpadminbar *` sets line-height on every inner element, so the badge's own
-			   line-height never reaches its children and they would stretch it to the full 32px bar. */
-			#wpadminbar #wp-admin-bar-thumbpress-offer .thumbpress-offer-countdown * {
-				line-height: 20px;
-			}
-			#wpadminbar #wp-admin-bar-thumbpress-offer .thumbpress-offer-timer {
-				display: inline-flex;
-				align-items: baseline;
-				gap: 6px;
-			}
-			#wpadminbar #wp-admin-bar-thumbpress-offer .thumbpress-offer-unit {
-				display: inline-flex;
-				align-items: baseline;
-				gap: 1px;
-			}
-			#wpadminbar #wp-admin-bar-thumbpress-offer .thumbpress-offer-unit b {
-				color: #1B2538;
-				font-weight: 800;
-			}
-			#wpadminbar #wp-admin-bar-thumbpress-offer .thumbpress-offer-unit i {
-				color: #40189D;
-				font-size: 10px;
-				font-style: normal;
+			#wpadminbar #wp-admin-bar-thumbpress-offer .thumbpress-offer-text {
 				font-weight: 700;
 			}
-			#wpadminbar #wp-admin-bar-thumbpress-offer .thumbpress-offer-live {
-				width: 7px;
-				height: 7px;
-				border-radius: 50%;
-				background: #16A34A;
-				box-shadow: 0 0 0 2px rgba( 22, 163, 74, 0.25 );
-				animation: thumbpress-offer-pulse 1.2s ease-in-out infinite;
-			}
-			@keyframes thumbpress-offer-shake {
-				0%, 100% { transform: translateX( 0 ); }
-				10%, 30%, 50% { transform: translateX( -4px ); }
-				20%, 40%, 60% { transform: translateX( 4px ); }
-				70% { transform: translateX( -2px ); }
-				80% { transform: translateX( 2px ); }
-				90% { transform: translateX( -1px ); }
-			}
-			@keyframes thumbpress-offer-pulse {
-				0%, 100% { opacity: 1; transform: scale( 1 ); }
-				50% { opacity: 0.25; transform: scale( 0.7 ); }
-			}
-			@media ( prefers-reduced-motion: reduce ) {
-				#wpadminbar #wp-admin-bar-thumbpress-offer .thumbpress-offer-live,
-				#wpadminbar #wp-admin-bar-thumbpress-offer > .ab-item {
-					animation: none;
-				}
-			}
 			#wpadminbar #wp-admin-bar-thumbpress-offer .thumbpress-offer-dismiss {
-				margin-right: 10px;
-				font-size: 13px;
+				margin-left: 8px;
+				font-size: 16px;
 				line-height: 1;
-				opacity: 0.4;
+				opacity: 0.85;
 				cursor: pointer;
 			}
 			#wpadminbar #wp-admin-bar-thumbpress-offer .thumbpress-offer-dismiss:hover {
-				opacity: 0.9;
+				opacity: 1;
 			}
 		</style>
 		<script>
 			( function() {
-				// Countdown. PHP renders the first value; this only keeps it ticking. It
-				// counts from the seconds-left the server sent, so a wrong visitor clock
-				// cannot move the deadline. The bar is not in the DOM yet while the head
-				// is parsed, so it starts on DOMContentLoaded.
-				var started  = Date.now();
-				var units    = <?php echo wp_json_encode( self::countdown_units() ); ?>;
-				var pad      = function( n ) { return ( n < 10 ? '0' : '' ) + n; };
-				var startTimer = function() {
-					var timer = document.querySelector( '#wp-admin-bar-thumbpress-offer .thumbpress-offer-timer' );
-					if ( ! timer ) {
-						return;
-					}
-
-					var endAt  = started + parseInt( timer.getAttribute( 'data-seconds-left' ), 10 ) * 1000;
-					var ticker = null;
-					var tick   = function() {
-						var left  = Math.max( 0, Math.floor( ( endAt - Date.now() ) / 1000 ) );
-						var days  = Math.floor( left / 86400 );
-						var hours = Math.floor( ( left % 86400 ) / 3600 );
-						var parts = [];
-						if ( days > 0 ) {
-							parts.push( [ String( days ), units.d ] );
-						}
-						if ( days > 0 || hours > 0 ) {
-							parts.push( [ pad( hours ), units.h ] );
-						}
-						parts.push( [ pad( Math.floor( ( left % 3600 ) / 60 ) ), units.m ], [ pad( left % 60 ), units.s ] );
-
-						// Digits and the translated unit letters only, built from this script's own values.
-						timer.innerHTML = parts.map( function( p ) {
-							return '<span class="thumbpress-offer-unit"><b>' + p[0] + '</b><i>' + p[1] + '</i></span>';
-						} ).join( ' ' );
-						if ( left <= 0 ) {
-							window.clearInterval( ticker );
-						}
-					};
-					ticker = window.setInterval( tick, 1000 );
-				};
-
-				if ( 'loading' === document.readyState ) {
-					document.addEventListener( 'DOMContentLoaded', startTimer );
-				} else {
-					startTimer();
-				}
-
-				// Shake the offer ~2.5s after load, at most `perDay` times in any 24 hours. The log
-				// lives in localStorage; when it cannot be written (blocked storage) the offer stays
-				// still rather than shaking on every page.
-				var perDay = <?php echo (int) $shakes_per_day; ?>;
-				var shakeKey = 'thumbpress_offer_shakes';
-				var maybeShake = function() {
-					var item = document.querySelector( '#wp-admin-bar-thumbpress-offer > .ab-item' );
-					if ( ! item || perDay < 1 || ( window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) ) {
-						return;
-					}
-
-					var now = Date.now();
-					var raw = '[]';
-					var log = [];
-					try {
-						raw = window.localStorage.getItem( shakeKey ) || '[]';
-					} catch ( err ) {
-						return; // Storage is blocked: stay still rather than shake on every page.
-					}
-					try {
-						log = JSON.parse( raw );
-					} catch ( err ) {
-						log = []; // A damaged value is replaced by the next write.
-					}
-					log = Array.isArray( log ) ? log.filter( function( t ) { return now - t < 86400000; } ) : [];
-
-					if ( log.length >= perDay ) {
-						return;
-					}
-
-					log.push( now );
-					try {
-						window.localStorage.setItem( shakeKey, JSON.stringify( log ) );
-					} catch ( err ) {
-						return;
-					}
-
-					item.classList.add( 'thumbpress-offer-shaking' );
-					item.addEventListener( 'animationend', function( e ) {
-						if ( e.target === item ) {
-							item.classList.remove( 'thumbpress-offer-shaking' );
-						}
-					} );
-				};
-				var armShake = function() {
-					window.setTimeout( maybeShake, 2500 );
-				};
-
-				if ( 'loading' === document.readyState ) {
-					document.addEventListener( 'DOMContentLoaded', armShake );
-				} else {
-					armShake();
-				}
-
 				document.addEventListener( 'click', function( e ) {
 					var btn = e.target.closest( '#wp-admin-bar-thumbpress-offer .thumbpress-offer-dismiss' );
 					if ( ! btn ) {
@@ -803,7 +374,7 @@ class Init {
 	}
 
 	/**
-	 * AJAX handler: persist dismissal of the Black Friday offer.
+	 * AJAX handler: persist dismissal of the Summer Special offer.
 	 *
 	 * @return void
 	 */
@@ -814,7 +385,7 @@ class Init {
 			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'image-sizes' ) ), 403 );
 		}
 
-		update_option( $this->offer_dismiss_option(), 1 );
+		update_option( self::OFFER_DISMISSED_OPTION, 1 );
 
 		wp_send_json_success();
 	}
@@ -931,7 +502,7 @@ class Init {
 				'whats_new_version'  => Activator::announced(),
 				// Every item the site has not seen yet, from app/Config/whats-new.php.
 				'whats_new_items'    => $whats_new_items,
-				// The review prompt: due a while after install, until answered.
+				// The review prompt may open after a good run; the server checks again when it opens.
 				'show_review'        => Review::pending(),
 				// Pre-fills the feedback form's reply address; the admin can change it before sending.
 				'review_email'       => (string) wp_get_current_user()->user_email,
@@ -940,12 +511,10 @@ class Init {
 				// its own deadline, so pricing/popup flip off in sync with PHP.
 				'promo_active'       => thumbpress_promo_active(),
 				'promo_end'          => thumbpress_promo_end_timestamp(), // UTC Unix seconds.
-'promo_phase'        => thumbpress_promo_phase(), // 'bfcm' | 'holiday' | ''.
-'promo_phase_end'    => thumbpress_promo_phase_end_timestamp(), // UTC Unix seconds; the BFCM phase ends here.
-				// The Pro page BFCM banner stays hidden for 7 days after it is dismissed.
-				'bfcm_banner_hidden' => ( time() - (int) get_option( 'thumbpress_bfcm_banner_dismissed_at', 0 ) ) < 7 * DAY_IN_SECONDS,
 				// BCP-47 locale tag for locale-aware number/size formatting in the SPA.
 				'locale'             => str_replace( '_', '-', get_locale() ),
+				// The NiroHelp header button: whether it shows and the message for this site.
+				'nirohelp'           => NiroHelp::promo_data(),
 			)
 		);
 	}

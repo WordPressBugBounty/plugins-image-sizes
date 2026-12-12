@@ -42,6 +42,13 @@ class Hash_Index {
 	const TABLE_GROUPS = 'hash_groups';
 
 	/**
+	 * Per-request answer of tables_exist(), keyed by table prefix.
+	 *
+	 * @var bool[]
+	 */
+	private static $tables_checked = array();
+
+	/**
 	 * Create both tables; dbDelta makes a repeat call a no-op.
 	 */
 	public static function install() {
@@ -82,17 +89,44 @@ class Hash_Index {
 		);
 
 		update_option( self::SCHEMA_OPTION, self::SCHEMA );
+
+		self::$tables_checked[ self::table( '' ) ] = true;
 	}
 
 	/**
 	 * Bring the tables up to the current layout once, the first time anything is about to write to them.
 	 */
 	public static function ensure_schema() {
-		if ( (int) get_option( self::SCHEMA_OPTION ) >= self::SCHEMA ) {
+		$missing = ! self::tables_exist();
+
+		if ( ! $missing && (int) get_option( self::SCHEMA_OPTION ) >= self::SCHEMA ) {
 			return;
 		}
 
 		self::install();
+
+		if ( $missing ) {
+			self::mark_stale();
+		}
+	}
+
+	/**
+	 * Whether both tables exist, asked once per request and table prefix.
+	 *
+	 * @return bool
+	 */
+	private static function tables_exist() {
+		global $wpdb;
+
+		$prefix = self::table( '' );
+
+		if ( ! isset( self::$tables_checked[ $prefix ] ) ) {
+			$found = $wpdb->get_col( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( self::table( 'hash' ) ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+
+			self::$tables_checked[ $prefix ] = ! array_diff( array( self::table( self::TABLE_HASHES ), self::table( self::TABLE_GROUPS ) ), $found );
+		}
+
+		return self::$tables_checked[ $prefix ];
 	}
 
 	/**
@@ -113,7 +147,7 @@ class Hash_Index {
 	 * @return bool
 	 */
 	public static function is_ready() {
-		return (int) get_option( self::VERSION_OPTION ) >= self::VERSION;
+		return (int) get_option( self::VERSION_OPTION ) >= self::VERSION && self::tables_exist();
 	}
 
 	/**

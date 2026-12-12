@@ -7,6 +7,7 @@ import SettingsButton from '../components/ui/settings-button';
 import ScanActionButton from '../components/ui/scan-action-button';
 import { Checkbox } from '../components/ui/checkbox';
 import ConfirmPopup from '../components/ui/confirm-popup';
+import { useReportRun } from '../lib/review';
 import {
 	convertNow,
 	convertBackground,
@@ -66,6 +67,10 @@ export default function ConvertToWebP({ tooltip }: { tooltip?: string } = {}) {
 	const [pendingRun, setPendingRun] = useState<'now' | 'background' | null>(null);
 	const pollRef = useRef<ReturnType<typeof setInterval> | null>(null);
 	const generationRef = useRef(0);
+	const reportRun = useReportRun();
+
+	const reportFinished = (data: { converted: number; failed?: number; not_found?: number; space_saved?: number; cancelled?: boolean }) =>
+		reportRun({ feature: 'webp', handled: data.converted, failed: data.failed || 0, notFound: data.not_found || 0, saved: data.space_saved || 0, cancelled: data.cancelled });
 
 	const circumference = 2 * Math.PI * 80;
 	const strokeDashoffset = circumference - (progress / 100) * circumference;
@@ -111,6 +116,7 @@ export default function ConvertToWebP({ tooltip }: { tooltip?: string } = {}) {
 						if (pr.data.is_complete) {
 							if (pollRef.current) clearInterval(pollRef.current);
 							setConverting(false);
+							reportFinished(pr.data);
 						}
 					}
 				}, 3000);
@@ -238,6 +244,7 @@ export default function ConvertToWebP({ tooltip }: { tooltip?: string } = {}) {
 
 					if (data.is_complete || data.progress === undefined || data.progress >= 100) {
 						setConverting(false);
+						reportFinished(data);
 					} else {
 						setTimeout(processChunk, 500);
 					}
@@ -295,6 +302,7 @@ export default function ConvertToWebP({ tooltip }: { tooltip?: string } = {}) {
 						if (progressRes.data.is_complete) {
 							if (pollRef.current) clearInterval(pollRef.current);
 							setConverting(false);
+							reportFinished(progressRes.data);
 						}
 					}
 				}, 3000);

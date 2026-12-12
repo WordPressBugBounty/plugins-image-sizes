@@ -1,10 +1,13 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { __, sprintf, _n } from '@wordpress/i18n';
 import { Check, X } from 'lucide-react';
 import { numberFormat } from '../../lib/i18n';
 
 /** Shown once, right after the checkup, so the person landing here knows what just happened. */
-export default function CheckupToast( { applied, onDismiss }: { applied: number; onDismiss: () => void } ) {
+export default function CheckupToast( { applied, onDismiss, onShown }: { applied: number; onDismiss: () => void; onShown: () => void } ) {
+	// Seen the moment it renders: a refresh must not show it again, even if it was never dismissed.
+	useEffect( onShown, [] );
+
 	return (
 		<div role="status" className="bg-white border border-[#A7F3D0] rounded-xl px-4 py-3 flex items-center gap-3 shadow-sm">
 			<span className="w-7 h-7 rounded-full bg-[#D1FAE5] text-[#047857] flex items-center justify-center shrink-0"><Check size={ 16 } strokeWidth={ 2 } aria-hidden="true" /></span>

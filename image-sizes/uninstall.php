@@ -10,7 +10,7 @@ foreach ( $deletable_options as $option ) {
 // Hotlink protection: deactivation already strips the .htaccess rules; this catches a plugin
 // removed some other way (files deleted by hand, a deactivation that never ran).
 $software = isset( $_SERVER['SERVER_SOFTWARE'] ) ? strtolower( $_SERVER['SERVER_SOFTWARE'] ) : '';
-if ( false !== strpos( $software, 'apache' ) ) {
+if ( false !== strpos( $software, 'apache' ) || false !== strpos( $software, 'litespeed' ) ) {
     require_once ABSPATH . 'wp-admin/includes/file.php';
     global $wp_filesystem;
     $core_filesystem = $wp_filesystem;
@@ -72,6 +72,9 @@ if ( is_string( $check_dir ) && preg_match( '/^thumbpress-check-[A-Za-z0-9]{20}$
         rmdir( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir
     }
 }
-foreach ( [ 'thumbpress_compression_check', 'thumbpress_compression_check_run', 'thumbpress_compression_check_dir', 'thumbpress_usage_state', 'thumbpress_usage_scanned_at', 'thumbpress_usage_cancelled', 'thumbpress_missed_since', 'thumbpress_missed_kb', 'thumbpress_grade_history', 'thumbpress_setup_state', 'thumbpress_setup_redirect', 'thumbpress_hash_index_schema', 'thumbpress_installed_at', 'thumbpress_review_state', 'thumbpress_bfcm_banner_dismissed_at', 'thumbpress_bfcm_offer_dismissed' ] as $option ) {
+foreach ( [ 'thumbpress_compression_check', 'thumbpress_compression_check_run', 'thumbpress_compression_check_dir', 'thumbpress_usage_state', 'thumbpress_usage_scanned_at', 'thumbpress_usage_cancelled', 'thumbpress_missed_since', 'thumbpress_missed_kb', 'thumbpress_grade_history', 'thumbpress_setup_state', 'thumbpress_setup_redirect', 'thumbpress_hash_index_schema', 'thumbpress_installed_at', 'thumbpress_review_state' ] as $option ) {
     delete_option( $option );
 }
+
+// The NiroHelp header button's per-user "hidden" flag.
+delete_metadata( 'user', 0, 'thumbpress_nirohelp_button_hidden', '', true );

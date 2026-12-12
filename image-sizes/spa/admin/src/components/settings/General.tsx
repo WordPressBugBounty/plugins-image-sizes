@@ -273,6 +273,11 @@ export default function General({ settings, onSave }: GeneralProps) {
 					<p className="2xl:text-sm lg:text-xs text-[#64748B] mt-1">
 						{__( 'Block other websites from embedding your images directly, preventing bandwidth theft from external hotlinking.', 'image-sizes' )}
 					</p>
+					{settings?.hotlink_supported === false && (
+						<p className="2xl:text-sm lg:text-xs text-[#B45309] mt-1">
+							{__( 'Your server does not read .htaccess files, so this setting cannot block other sites here. Ask your host to add hotlink rules to the server configuration.', 'image-sizes' )}
+						</p>
+					)}
 				</div>
 				<Switch
 					checked={hotlinkProtection}

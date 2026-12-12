@@ -104,8 +104,11 @@ export function useScan({ onComplete, onState }: { onComplete?: () => void; onSt
 
 export type Scan = ReturnType<typeof useScan>;
 
-/** Scanning or never scanned: the person needs to see this before anything else. */
-export function ScanBar({ scan, imageCount = 0 }: { scan: Scan; imageCount?: number }) {
+/**
+ * Scanning or stopped: the person needs to see this before anything else. A library that was never
+ * scanned is the hero's job (one first-run action, #600), unless `showIdle` says nothing else offers the scan.
+ */
+export function ScanBar({ scan, imageCount = 0, showIdle = false }: { scan: Scan; imageCount?: number; showIdle?: boolean }) {
 	const { progress, busy, run, stop } = scan;
 
 	if (!progress || (progress.is_ready && !progress.is_running)) {
@@ -116,6 +119,10 @@ export function ScanBar({ scan, imageCount = 0 }: { scan: Scan; imageCount?: num
 	const iconClass = 'w-6 h-6 rounded-full flex items-center justify-center shrink-0';
 	const running = progress.is_running;
 	const failed = !running && progress.failed;
+
+	if (!running && !failed && !showIdle) {
+		return null;
+	}
 
 	return (
 		<section aria-label={__('Library scan', 'image-sizes')} className="bg-white border border-[#E2E8F0] rounded-xl px-5 py-3.5 flex flex-col gap-2.5">

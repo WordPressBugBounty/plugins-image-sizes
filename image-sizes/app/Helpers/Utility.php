@@ -11,6 +11,9 @@ class Utility {
 	const HASH_META_KEY = '_thumbpress_file_hash';
 	const SIZE_META_KEY = '_thumbpress_file_size';
 
+	// Candidate rows the URL rewrite loads per query.
+	const URL_REWRITE_PAGE = 100;
+
 	/**
 	 * Formats a date string according to WordPress settings.
 	 *
@@ -351,7 +354,7 @@ class Utility {
 		foreach ( array_keys( $pairs ) as $from_path ) {
 			$base = self::path_basename( $from_path );
 			if ( '' !== $base ) {
-				$needles[ $base ] = true;
+				$needles[ false === strpos( $from_path, '/' ) ? $base : '/' . $base ] = true;
 			}
 		}
 		$needles = array_keys( $needles );
@@ -360,48 +363,60 @@ class Utility {
 		}
 
 		list( $where, $params ) = self::build_like_filter( 'post_content', $needles );
-		$rows                   = $wpdb->get_results(
-			$wpdb->prepare( "SELECT ID, post_content FROM {$wpdb->posts} WHERE {$where}", $params )
-		);
-		foreach ( (array) $rows as $row ) {
-			$updated = self::apply_replacements( $row->post_content, $search, $replace, false );
-			if ( null !== $updated && $updated !== $row->post_content ) {
-				$wpdb->update( $wpdb->posts, array( 'post_content' => $updated ), array( 'ID' => $row->ID ) );
-				clean_post_cache( $row->ID );
-				++$summary['posts'];
+		$last_id                = 0;
+		do {
+			$rows = (array) $wpdb->get_results(
+				$wpdb->prepare( "SELECT ID, post_content FROM {$wpdb->posts} WHERE ID > %d AND {$where} ORDER BY ID ASC LIMIT %d", array_merge( array( $last_id ), $params, array( self::URL_REWRITE_PAGE ) ) )
+			);
+			foreach ( $rows as $row ) {
+				$last_id = (int) $row->ID;
+				$updated = self::apply_replacements( $row->post_content, $search, $replace, false );
+				if ( null !== $updated && $updated !== $row->post_content ) {
+					$wpdb->update( $wpdb->posts, array( 'post_content' => $updated ), array( 'ID' => $row->ID ) );
+					clean_post_cache( $row->ID );
+					++$summary['posts'];
+				}
 			}
-		}
+		} while ( count( $rows ) === self::URL_REWRITE_PAGE );
 
 		list( $where, $params ) = self::build_like_filter( 'meta_value', $needles );
-		$rows                   = $wpdb->get_results(
-			$wpdb->prepare( "SELECT meta_id, post_id, meta_value FROM {$wpdb->postmeta} WHERE {$where}", $params )
-		);
-		foreach ( (array) $rows as $row ) {
-			$updated = self::apply_replacements( $row->meta_value, $search, $replace );
-			if ( null !== $updated && $updated !== $row->meta_value ) {
-				$wpdb->update( $wpdb->postmeta, array( 'meta_value' => $updated ), array( 'meta_id' => $row->meta_id ) );
-				wp_cache_delete( $row->post_id, 'post_meta' );
-				++$summary['postmeta'];
+		$last_id                = 0;
+		do {
+			$rows = (array) $wpdb->get_results(
+				$wpdb->prepare( "SELECT meta_id, post_id, meta_value FROM {$wpdb->postmeta} WHERE meta_id > %d AND {$where} ORDER BY meta_id ASC LIMIT %d", array_merge( array( $last_id ), $params, array( self::URL_REWRITE_PAGE ) ) )
+			);
+			foreach ( $rows as $row ) {
+				$last_id = (int) $row->meta_id;
+				$updated = self::apply_replacements( $row->meta_value, $search, $replace );
+				if ( null !== $updated && $updated !== $row->meta_value ) {
+					$wpdb->update( $wpdb->postmeta, array( 'meta_value' => $updated ), array( 'meta_id' => $row->meta_id ) );
+					wp_cache_delete( $row->post_id, 'post_meta' );
+					++$summary['postmeta'];
+				}
 			}
-		}
+		} while ( count( $rows ) === self::URL_REWRITE_PAGE );
 
 		list( $where, $params ) = self::build_like_filter( 'option_value', $needles );
-		$rows                   = $wpdb->get_results(
-			$wpdb->prepare( "SELECT option_id, option_name, option_value FROM {$wpdb->options} WHERE {$where}", $params )
-		);
-		$flush_alloptions = false;
-		foreach ( (array) $rows as $row ) {
-			$updated = self::apply_replacements( $row->option_value, $search, $replace );
-			if ( null !== $updated && $updated !== $row->option_value ) {
-				$wpdb->update( $wpdb->options, array( 'option_value' => $updated ), array( 'option_id' => $row->option_id ) );
-				if ( ! empty( $row->option_name ) ) {
-					wp_cache_delete( $row->option_name, 'options' );
-					wp_cache_delete( $row->option_name, 'notoptions' );
+		$last_id                = 0;
+		$flush_alloptions       = false;
+		do {
+			$rows = (array) $wpdb->get_results(
+				$wpdb->prepare( "SELECT option_id, option_name, option_value FROM {$wpdb->options} WHERE option_id > %d AND {$where} ORDER BY option_id ASC LIMIT %d", array_merge( array( $last_id ), $params, array( self::URL_REWRITE_PAGE ) ) )
+			);
+			foreach ( $rows as $row ) {
+				$last_id = (int) $row->option_id;
+				$updated = self::apply_replacements( $row->option_value, $search, $replace );
+				if ( null !== $updated && $updated !== $row->option_value ) {
+					$wpdb->update( $wpdb->options, array( 'option_value' => $updated ), array( 'option_id' => $row->option_id ) );
+					if ( ! empty( $row->option_name ) ) {
+						wp_cache_delete( $row->option_name, 'options' );
+						wp_cache_delete( $row->option_name, 'notoptions' );
+					}
+					$flush_alloptions = true;
+					++$summary['options'];
 				}
-				$flush_alloptions = true;
-				++$summary['options'];
 			}
-		}
+		} while ( count( $rows ) === self::URL_REWRITE_PAGE );
 		if ( $flush_alloptions ) {
 			wp_cache_delete( 'alloptions', 'options' );
 		}
@@ -458,7 +473,37 @@ class Utility {
 			}
 		}
 
-		return $clean;
+		return self::add_alias_pairs( $clean, $new_url );
+	}
+
+	/**
+	 * Map each upload file's link under an alias base (filter `thumbpress_url_rewrite_aliases`, e.g. a CDN) to its new local URL.
+	 *
+	 * @param array  $pairs   Old-path => new-path map.
+	 * @param string $new_url New main image URL; its scheme and host make the new links absolute.
+	 * @return array
+	 */
+	private static function add_alias_pairs( $pairs, $new_url ) {
+		$aliases = array_filter( array_map( 'trim', (array) apply_filters( 'thumbpress_url_rewrite_aliases', array() ) ) );
+		$parts   = wp_parse_url( $new_url );
+		if ( empty( $aliases ) || empty( $parts['host'] ) ) {
+			return $pairs;
+		}
+
+		$origin = ( isset( $parts['scheme'] ) ? $parts['scheme'] . ':' : '' ) . '//' . $parts['host'] . ( isset( $parts['port'] ) ? ':' . $parts['port'] : '' );
+		$prefix = trailingslashit( self::url_path( wp_upload_dir()['baseurl'] ) );
+
+		$alias_pairs = array();
+		foreach ( $pairs as $from => $to ) {
+			if ( 0 !== strpos( $from, $prefix ) ) {
+				continue;
+			}
+			foreach ( $aliases as $alias ) {
+				$alias_pairs[ trailingslashit( $alias ) . substr( $from, strlen( $prefix ) ) ] = $origin . $to;
+			}
+		}
+
+		return array_merge( $pairs, $alias_pairs );
 	}
 
 	/**

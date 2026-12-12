@@ -40,7 +40,7 @@ class Hotlink_Protection {
 
 	private function is_apache() {
 		$software = isset( $_SERVER['SERVER_SOFTWARE'] ) ? strtolower( $_SERVER['SERVER_SOFTWARE'] ) : '';
-		return strpos( $software, 'apache' ) !== false;
+		return strpos( $software, 'apache' ) !== false || strpos( $software, 'litespeed' ) !== false;
 	}
 
 	/**

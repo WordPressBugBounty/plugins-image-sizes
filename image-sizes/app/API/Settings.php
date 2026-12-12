@@ -40,6 +40,7 @@ class Settings {
 				'right_click_disable'     => (bool) $right_click_disable,
 				'lazy_load'               => (bool) $lazy_load,
 				'hotlink_protection'      => (bool) $hotlink_protection,
+				'hotlink_supported'       => $this->is_apache(),
 				'image_editor'            => (bool) $image_editor,
 				'replace_images'          => (bool) $replace_images,
 				'max_size'                => isset( $image_max_size['max-size'] ) ? $image_max_size['max-size'] : '',
@@ -228,7 +229,7 @@ class Settings {
 
 	private function is_apache() {
 		$software = isset( $_SERVER['SERVER_SOFTWARE'] ) ? strtolower( $_SERVER['SERVER_SOFTWARE'] ) : '';
-		return strpos( $software, 'apache' ) !== false;
+		return strpos( $software, 'apache' ) !== false || strpos( $software, 'litespeed' ) !== false;
 	}
 
 	/**

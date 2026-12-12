@@ -193,13 +193,6 @@ export function saveSettings( key: string, value: unknown ) {
 	} );
 }
 
-export function dismissBfcmBanner() {
-	return apiFetch<{ success: boolean }>( {
-		url: `${ BASE_URL }/promo/banner/dismiss`,
-		method: 'POST',
-	} );
-}
-
 export interface RegenerateResponse {
 	success: boolean;
 	data?: {
@@ -255,10 +248,12 @@ export interface ProgressResponse {
 		deleted: number;
 		created: number;
 		total: number;
+		space_saved: number;
 		space_saved_label: string;
 		not_found: number;
 		failed?: number;
 		is_complete: boolean;
+		cancelled?: boolean;
 	};
 }
 
@@ -385,6 +380,7 @@ export interface ConvertProgressResponse {
 		total: number;
 		space_saved: number;
 		is_complete: boolean;
+		cancelled?: boolean;
 		completed_time: string;
 		not_found?: number;
 		failed?: number;
@@ -424,6 +420,7 @@ export interface PluginSettingsResponse {
 		right_click_disable: boolean;
 		lazy_load: boolean;
 		hotlink_protection: boolean;
+		hotlink_supported: boolean;
 		image_editor: boolean;
 		replace_images: boolean;
 		max_size: string;
@@ -449,6 +446,7 @@ export interface PluginSettings {
 	right_click_disable: boolean;
 	lazy_load: boolean;
 	hotlink_protection: boolean;
+	hotlink_supported: boolean;
 	image_editor: boolean;
 	replace_images: boolean;
 	max_size: string;
@@ -617,20 +615,44 @@ export function dismissWhatsNew() {
 	} );
 }
 
-/** Record the answer to the review prompt. The server sets the timestamps and the snooze. */
-export function saveReviewAnswer( action: 'later' | 'never' | 'reviewed' ) {
-	return apiFetch<{ success: boolean }>( {
+/** Record that the review prompt opened, or the answer to it. `show` is false when the server refuses the ask. */
+export function saveReviewAnswer( action: 'shown' | 'never' | 'reviewed' ) {
+	return apiFetch<{ success: boolean; show: boolean }>( {
 		url: `${ BASE_URL }/review/state`,
 		method: 'POST',
 		data: { action },
 	} );
 }
 
-/** Send "not happy" feedback to ThumbPress. Rejects with the server's message when it could not be sent. */
-export function sendReviewFeedback( message: string, email: string ) {
+/** Send feedback to ThumbPress. Rejects with the server's message when it could not be sent. */
+export function sendReviewFeedback( message: string, email: string, feature: string ) {
 	return apiFetch<{ success: boolean }>( {
 		url: `${ BASE_URL }/review/feedback`,
 		method: 'POST',
-		data: { message, email },
+		data: { message, email, feature },
+	} );
+}
+
+/** Download NiroHelp from WordPress.org, without activating it. */
+export function downloadNiroHelp() {
+	return apiFetch<{ success: boolean; status: string }>( {
+		url: `${ BASE_URL }/nirohelp/download`,
+		method: 'POST',
+	} );
+}
+
+/** Activate an installed NiroHelp; resolves with where to open it. */
+export function activateNiroHelp() {
+	return apiFetch<{ success: boolean; status: string; message: string; redirect_url: string }>( {
+		url: `${ BASE_URL }/nirohelp/activate`,
+		method: 'POST',
+	} );
+}
+
+/** Hide the NiroHelp header button for the current user. */
+export function hideNiroHelpButton() {
+	return apiFetch<{ success: boolean }>( {
+		url: `${ BASE_URL }/nirohelp/hide-button`,
+		method: 'POST',
 	} );
 }

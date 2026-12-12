@@ -4,7 +4,7 @@ Tags: image optimization, compress images, thumbnail manager, WebP converter, im
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 6.11.0
+Stable tag: 6.12.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -309,13 +309,27 @@ ThumbPress scans your media library and compares image files using unique hashes
 
 Data is sent only after an explicit admin action, never automatically.
 
-**my.pluggable.io (the CRM)**: if you click "Submit & Deactivate" or "Send feedback" (the "Not really" prompt), your name, email, site URL, plugin slug, deactivation reason and feedback are sent to `https://my.pluggable.io/`. Terms: https://thumbpress.co/terms-of-service/ Privacy: https://thumbpress.co/privacy-policy/
+**my.pluggable.io (the CRM)**: if you click "Submit & Deactivate", or "Send feedback" in the prompt that may follow a successful bulk run (after either "Yes" or "Not really"), your name, email, site URL, plugin slug, deactivation reason, feedback and the name of the feature you used are sent to `https://my.pluggable.io/`. Terms: https://thumbpress.co/terms-of-service/ Privacy: https://thumbpress.co/privacy-policy/
 
 **api.wordpress.org**: standard update checks.
 
 **thumbpress.co**: links only, no data sent.
 
 == Changelog ==
+
+= 6.12.0 - 2026-12-12 =
+* [new] A NiroHelp button in the ThumbPress header introduces NiroHelp, our free AI help desk plugin, and installs it in one click. It stays hidden while ThumbPress Pro is active, once NiroHelp is active, or after you hide it
+* [imp] Regenerate Thumbnails now asks before deleting the existing thumbnail files, on the Regenerate page and on the single-image button in the Media Library, and lists the sizes turned off in Settings
+* [imp] The review request now appears only after a Convert to WebP or Regenerate Thumbnails run finishes well, instead of on a timer whenever a ThumbPress page opens
+* [imp] A dashboard that has never been scanned now shows one "Run your first scan" prompt instead of four
+* [fix] Hotlink Protection now works on LiteSpeed and OpenLiteSpeed hosting, where turning it on saved the setting but wrote no rules. The settings page now says when the server, such as Nginx, cannot enforce the rules
+* [fix] Cancelling a background Regenerate Thumbnails or Convert to WebP run and starting a new one right away no longer leaves the old run going, which could end the new run early or leave images unconverted
+* [fix] Regenerating thumbnails no longer refuses large photos on hosts with a low PHP memory limit when WordPress could have processed them
+* [fix] Converting an image now also updates links to it stored in ThumbPress CDN form, so those images no longer break after conversion
+* [fix] The Compress Images screen now names its setting Compression Percentage and explains that higher values make smaller files, instead of calling it "Quality Level"
+* [fix] Deleting an image or editing its alt text right after updating ThumbPress no longer logs database errors
+* [fix] The "Checkup done" message on the dashboard now shows once instead of on every visit
+* [perf] Updating stored image links after converting or regenerating uses far less memory on large sites
 
 = 6.11.0 - 2026-11-26 =
 * [security] Hotlink Protection no longer lets anyone read images from folders your server keeps closed, such as WooCommerce downloads or form uploads, by sending a made-up Referer header
@@ -393,14 +407,6 @@ Data is sent only after an explicit admin action, never automatically.
 * [imp] The Media Health score is now measured against your scanned library, and figures that haven't been measured yet say so instead of showing zero
 * [fix] Sites that update from an earlier version no longer risk database errors when uploading an image or editing alt text before the first scan has been run
 * [fix] The dashboard header no longer collapses into a single centred column when ThumbPress Pro is active
-
-= 6.8.2 - 2026-09-29 =
-* [fix] Portrait photos taken on a phone no longer turn sideways when converted to WebP or AVIF, whether converted on upload, with the single-image buttons, or in bulk
-* [fix] Converting to WebP no longer leaves broken image links in your posts and settings when the server stops a conversion partway through, or when you cancel a background conversion
-
-= 6.8.1 - 2026-09-22 =
-* [new] "Check my images" on the dashboard shows how much space compression would free on your own images.
-* [imp] The Media Health score in the admin bar now waits for your library scan.
 
 View the full changelog, including every earlier version, [here](https://thumbpress.co/changelog/).
 

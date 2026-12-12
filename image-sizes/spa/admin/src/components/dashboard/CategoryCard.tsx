@@ -117,9 +117,7 @@ export default function CategoryCard( { card, stats, navigate, onScan, busy }: {
 				} ) }
 			</div>
 
-			{ card.fix.scan ? (
-				<button type="button" onClick={ onScan } disabled={ busy } className={ fixClass }>{ fixInner }</button>
-			) : (
+			{ card.fix.scan ? null : (
 				<a href={ card.fix.href ?? `#${ card.fix.to }` } className={ fixClass }>{ fixInner }</a>
 			) }
 		</section>

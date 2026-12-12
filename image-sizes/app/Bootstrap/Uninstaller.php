@@ -26,7 +26,7 @@ class Uninstaller {
 
 		// Nothing was ever written to .htaccess on other servers (see Settings::save()).
 		$software = isset( $_SERVER['SERVER_SOFTWARE'] ) ? strtolower( $_SERVER['SERVER_SOFTWARE'] ) : '';
-		if ( false === strpos( $software, 'apache' ) ) {
+		if ( false === strpos( $software, 'apache' ) && false === strpos( $software, 'litespeed' ) ) {
 			return;
 		}
 
